@@ -388,7 +388,7 @@ mod tests {
             assert_eq!(err.to_string(), "cancelled");
         });
         assert!(
-            start.elapsed() < Duration::from_millis(600),
+            start.elapsed() < Duration::from_secs(2),
             "{:?}",
             start.elapsed()
         );

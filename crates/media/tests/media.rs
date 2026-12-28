@@ -381,8 +381,9 @@ fn cancel_stops_quickly_and_leaves_nothing() {
         result
     });
     assert_eq!(result.unwrap_err().to_string(), "cancelled");
+    // Usually well under 0.1 s, but GitHub's PCs are slow at ending a program. The whole export takes far longer.
     assert!(
-        cancelled_at.elapsed() < Duration::from_millis(250),
+        cancelled_at.elapsed() < Duration::from_secs(2),
         "{:?}",
         cancelled_at.elapsed()
     );

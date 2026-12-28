@@ -1,0 +1,11 @@
+{
+  "name": "Impact",
+  "effects": {
+    "blur": { "on": true, "amount": 60 },
+    "zoom": { "on": true, "amount": 16, "inMs": 60, "holdMs": 50, "outMs": 320 },
+    "shake": { "on": true, "amount": 14, "speed": 20, "lengthMs": 280 },
+    "flash": { "on": true, "amount": 30, "lengthMs": 120 },
+    "split": { "on": true, "amount": 7, "lengthMs": 220 },
+    "colour": { "on": true, "contrast": 12, "saturation": 115 }
+  }
+}

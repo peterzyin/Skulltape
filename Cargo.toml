@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+exclude = ["src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+skulltape-types = { path = "crates/types" }
+skulltape-media = { path = "crates/media" }
+skulltape-effects = { path = "crates/effects" }
+skulltape-library = { path = "crates/library" }
+skulltape-control = { path = "crates/control" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+
+[profile.release]
+debug = 1
+
+# Loops over pixels are too slow to test or preview without optimisation.
+[profile.dev.package.skulltape-effects]
+opt-level = 3

@@ -1,0 +1,17 @@
+[package]
+name = "skulltape-effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+skulltape-types.workspace = true
+# Reads the outlines of the fonts for the key overlay, and fills them and its keys.
+ab_glyph = "0.2"
+ab_glyph_rasterizer = "0.1"
+
+[dev-dependencies]
+serde.workspace = true
+# The files for the UI come out the same, whatever is tested together.
+serde_json = { workspace = true, features = ["preserve_order"] }

@@ -1,0 +1,21 @@
+{
+  "name": "Letters",
+  "effects": {
+    "keys": {
+      "on": true,
+      "fillOpacity": 0,
+      "gap": 0,
+      "rowGap": 0,
+      "textOpacity": 85,
+      "pressedFillOpacity": 0,
+      "autoText": false,
+      "pressedText": "#ffd12e",
+      "font": "barlowCondensed",
+      "textSize": 84,
+      "wordSize": 62,
+      "case": "upper",
+      "glow": 55,
+      "shadow": 100
+    }
+  }
+}

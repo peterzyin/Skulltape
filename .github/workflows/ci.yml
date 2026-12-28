@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Update Rust
+        run: rustup update stable --no-self-update
+
+      # OBS, FFmpeg and NSIS. setup.ps1 skips what is already there.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            runtime
+            target/tools
+          key: runtime-${{ runner.os }}-${{ hashFiles('scripts/setup.ps1') }}
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+            !target/tools
+            src-tauri/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'src-tauri/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+
+      - name: Format
+        run: |
+          cargo fmt --all --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo fmt --manifest-path src-tauri\Cargo.toml --check
+
+      # Fills runtime\, which the media tests need for FFmpeg.
+      - name: Setup
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # GitHub refuses most requests for OBS without one
+        run: scripts\setup.ps1
+
+      # The UI is built first: Tauri needs ui\dist to compile.
+      - name: UI
+        run: |
+          npm --prefix ui ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm --prefix ui run check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm --prefix ui test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm --prefix ui run build
+
+      - name: Clippy
+        run: |
+          cargo clippy --workspace --all-targets -- -D warnings
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo clippy --manifest-path src-tauri\Cargo.toml --all-targets -- -D warnings
+
+      # No test here needs a graphics card or CS2. The stand-in tests in tests\ do, and are run by hand.
+      - name: Test
+        run: |
+          $failed = 0
+          foreach ($manifest in 'Cargo.toml', 'src-tauri\Cargo.toml') {
+              cargo test --workspace --no-fail-fast --manifest-path $manifest 2>&1 | Tee-Object -Variable out
+              if ($LASTEXITCODE) { $failed = 1 }
+              # Shows each failure on the page of the run.
+              $out | Select-String "^thread '.+' .*panicked" -Context 0, 2 |
+                  ForEach-Object { "::error::$($_.Line) $($_.Context.PostContext -join ' ')" }
+          }
+          exit $failed
+
+      - name: Bindings are up to date
+        run: |
+          git add --intent-to-add ui/src/lib/bindings
+          git diff --exit-code ui/src/lib/bindings

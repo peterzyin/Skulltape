@@ -1,0 +1,20 @@
+{
+  "name": "Slant",
+  "effects": {
+    "keys": {
+      "on": true,
+      "slant": 14,
+      "corners": 5,
+      "gap": 9,
+      "rowGap": 9,
+      "fill": "#0c0f15",
+      "fillOpacity": 84,
+      "pressedFill": "#ffd12e",
+      "font": "barlowCondensed",
+      "textSize": 60,
+      "wordSize": 44,
+      "case": "upper",
+      "shadow": 25
+    }
+  }
+}

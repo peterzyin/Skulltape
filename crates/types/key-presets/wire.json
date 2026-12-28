@@ -1,0 +1,13 @@
+{
+  "name": "Wire",
+  "effects": {
+    "keys": {
+      "on": true,
+      "fill": "#000000",
+      "fillOpacity": 30,
+      "lineOpacity": 95,
+      "lineWidth": 5,
+      "shadow": 45
+    }
+  }
+}

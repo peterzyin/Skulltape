@@ -1,0 +1,8 @@
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+node_modules/
+/ui/dist/
+/runtime/
+/out/
+__pycache__/

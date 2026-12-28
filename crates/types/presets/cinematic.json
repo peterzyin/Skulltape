@@ -1,0 +1,10 @@
+{
+  "name": "Cinematic",
+  "effects": {
+    "blur": { "on": true, "amount": 50 },
+    "slow": { "on": true, "speed": 50, "beforeMs": 150, "holdMs": 450, "easeMs": 350, "sound": "keepPitch" },
+    "colour": { "on": true, "exposure": -0.1, "contrast": 14, "saturation": 88, "temperature": 12, "fade": 18 },
+    "vignette": { "on": true, "amount": 40, "size": 55 },
+    "frame": { "bars": 20 }
+  }
+}

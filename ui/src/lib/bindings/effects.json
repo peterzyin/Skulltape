@@ -1,0 +1,1218 @@
+{
+  "sections": [
+    {
+      "key": "timing",
+      "name": "Kills",
+      "hint": "",
+      "switch": false,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "strength",
+          "name": "Strength",
+          "hint": "Turns all effects up or down together.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 200.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "onKills",
+          "name": "Apply to",
+          "hint": "Which kills get the kill effects.",
+          "kind": "choice",
+          "options": [
+            [
+              "all",
+              "Every kill"
+            ],
+            [
+              "headshots",
+              "Headshots"
+            ],
+            [
+              "last",
+              "Last kill"
+            ]
+          ]
+        },
+        {
+          "key": "offsetMs",
+          "name": "Offset",
+          "hint": "Moves the kill effects earlier or later.",
+          "kind": "number",
+          "min": -500.0,
+          "max": 500.0,
+          "step": 5.0,
+          "unit": "ms",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "blur",
+      "name": "Motion blur",
+      "hint": "Blurs what moves, like a camera. Makes exports slower.",
+      "switch": true,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Shutter",
+          "hint": "How long each frame is exposed. 50% is a film camera.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 200.0,
+          "step": 5.0,
+          "unit": "%",
+          "neutral": 0.0
+        },
+        {
+          "key": "method",
+          "name": "Method",
+          "hint": "Smooth follows the motion. Blend mixes frames, best for 120 fps and up.",
+          "kind": "choice",
+          "options": [
+            [
+              "smooth",
+              "Smooth"
+            ],
+            [
+              "blend",
+              "Blend"
+            ]
+          ]
+        },
+        {
+          "key": "weighting",
+          "name": "Weighting",
+          "hint": "Even is a real shutter. Soft fades at both ends. Trail fades behind the motion.",
+          "kind": "choice",
+          "options": [
+            [
+              "even",
+              "Even"
+            ],
+            [
+              "soft",
+              "Soft"
+            ],
+            [
+              "trail",
+              "Trail"
+            ]
+          ]
+        },
+        {
+          "key": "samples",
+          "name": "Samples",
+          "hint": "More is finer and slower.",
+          "kind": "number",
+          "min": 4.0,
+          "max": 32.0,
+          "step": 1.0,
+          "unit": "",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "slow",
+      "name": "Slow motion",
+      "hint": "Slows down around each kill.",
+      "switch": true,
+      "at_kills": true,
+      "values": [
+        {
+          "key": "speed",
+          "name": "Speed",
+          "hint": "",
+          "kind": "number",
+          "min": 10.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 100.0
+        },
+        {
+          "key": "beforeMs",
+          "name": "Before kill",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 2000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "holdMs",
+          "name": "After kill",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 3000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "easeMs",
+          "name": "Ease",
+          "hint": "How gently the speed changes.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 1000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "smooth",
+          "name": "Smooth frames",
+          "hint": "Makes the missing frames in between.",
+          "kind": "switch"
+        },
+        {
+          "key": "sound",
+          "name": "Sound",
+          "hint": "",
+          "kind": "choice",
+          "options": [
+            [
+              "slowed",
+              "Slowed"
+            ],
+            [
+              "keepPitch",
+              "Keep pitch"
+            ],
+            [
+              "mute",
+              "Mute"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zoom",
+      "name": "Punch zoom",
+      "hint": "Zooms in on each kill.",
+      "switch": true,
+      "at_kills": true,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 60.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 0.0
+        },
+        {
+          "key": "inMs",
+          "name": "In",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 1000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "holdMs",
+          "name": "Hold",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 2000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "outMs",
+          "name": "Out",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 2000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "shake",
+      "name": "Shake",
+      "hint": "Shakes the picture on each kill.",
+      "switch": true,
+      "at_kills": true,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 60.0,
+          "step": 1.0,
+          "unit": "px",
+          "neutral": 0.0
+        },
+        {
+          "key": "speed",
+          "name": "Speed",
+          "hint": "",
+          "kind": "number",
+          "min": 2.0,
+          "max": 40.0,
+          "step": 1.0,
+          "unit": "Hz",
+          "neutral": null
+        },
+        {
+          "key": "lengthMs",
+          "name": "Length",
+          "hint": "",
+          "kind": "number",
+          "min": 50.0,
+          "max": 2000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "flash",
+      "name": "Flash",
+      "hint": "A flash of colour on each kill.",
+      "switch": true,
+      "at_kills": true,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 0.0
+        },
+        {
+          "key": "lengthMs",
+          "name": "Length",
+          "hint": "",
+          "kind": "number",
+          "min": 20.0,
+          "max": 1000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "colour",
+          "name": "Colour",
+          "hint": "",
+          "kind": "colour"
+        }
+      ]
+    },
+    {
+      "key": "split",
+      "name": "RGB split",
+      "hint": "Pulls red and blue apart on each kill.",
+      "switch": true,
+      "at_kills": true,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 40.0,
+          "step": 1.0,
+          "unit": "px",
+          "neutral": 0.0
+        },
+        {
+          "key": "lengthMs",
+          "name": "Length",
+          "hint": "",
+          "kind": "number",
+          "min": 50.0,
+          "max": 2000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "always",
+          "name": "Always on",
+          "hint": "For the whole clip, not only on kills.",
+          "kind": "switch"
+        }
+      ]
+    },
+    {
+      "key": "colour",
+      "name": "Colour",
+      "hint": "Changes the colours of the whole clip.",
+      "switch": true,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "exposure",
+          "name": "Exposure",
+          "hint": "",
+          "kind": "number",
+          "min": -2.0,
+          "max": 2.0,
+          "step": 0.05000000074505806,
+          "unit": "",
+          "neutral": 0.0
+        },
+        {
+          "key": "contrast",
+          "name": "Contrast",
+          "hint": "",
+          "kind": "number",
+          "min": -100.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "",
+          "neutral": 0.0
+        },
+        {
+          "key": "saturation",
+          "name": "Saturation",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 200.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 100.0
+        },
+        {
+          "key": "temperature",
+          "name": "Temperature",
+          "hint": "Left is cooler, right is warmer.",
+          "kind": "number",
+          "min": -100.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "",
+          "neutral": 0.0
+        },
+        {
+          "key": "tint",
+          "name": "Tint",
+          "hint": "Left is greener, right is pinker.",
+          "kind": "number",
+          "min": -100.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "",
+          "neutral": 0.0
+        },
+        {
+          "key": "fade",
+          "name": "Fade",
+          "hint": "Lifts the blacks for a washed-out look.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 0.0
+        }
+      ]
+    },
+    {
+      "key": "glow",
+      "name": "Glow",
+      "hint": "Lets bright parts shine.",
+      "switch": true,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 0.0
+        },
+        {
+          "key": "size",
+          "name": "Size",
+          "hint": "",
+          "kind": "number",
+          "min": 0.5,
+          "max": 10.0,
+          "step": 0.5,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "threshold",
+          "name": "Threshold",
+          "hint": "Only what is brighter than this glows.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "sharpen",
+      "name": "Sharpen",
+      "hint": "Makes edges crisper.",
+      "switch": true,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 0.0
+        }
+      ]
+    },
+    {
+      "key": "vignette",
+      "name": "Vignette",
+      "hint": "Darkens the corners.",
+      "switch": true,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "amount",
+          "name": "Amount",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": 0.0
+        },
+        {
+          "key": "size",
+          "name": "Size",
+          "hint": "How far it reaches into the picture.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "frame",
+      "name": "Frame",
+      "hint": "",
+      "switch": false,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "shape",
+          "name": "Shape",
+          "hint": "Crops the sides, for phones.",
+          "kind": "choice",
+          "options": [
+            [
+              "original",
+              "Original"
+            ],
+            [
+              "vertical",
+              "9:16"
+            ],
+            [
+              "portrait",
+              "4:5"
+            ],
+            [
+              "square",
+              "1:1"
+            ]
+          ]
+        },
+        {
+          "key": "bars",
+          "name": "Black bars",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 40.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        }
+      ]
+    },
+    {
+      "key": "keys",
+      "name": "Key overlay",
+      "hint": "Shows the keys you pressed.",
+      "switch": true,
+      "at_kills": false,
+      "values": [
+        {
+          "key": "hidden",
+          "name": "Hidden keys",
+          "hint": "",
+          "kind": "keys"
+        },
+        {
+          "key": "mouse",
+          "name": "Mouse",
+          "hint": "",
+          "kind": "choice",
+          "options": [
+            [
+              "mouse",
+              "Mouse"
+            ],
+            [
+              "keys",
+              "M1 M2"
+            ]
+          ]
+        },
+        {
+          "key": "topOffset",
+          "name": "Top row",
+          "hint": "Sideways, against A S D. -25% is a real keyboard, 0% a grid.",
+          "kind": "number",
+          "min": -100.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "bottomOffset",
+          "name": "Bottom row",
+          "hint": "Sideways, against A S D. -50% is a real keyboard, 0% a grid.",
+          "kind": "number",
+          "min": -100.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "moved",
+          "name": "Moved keys",
+          "hint": "",
+          "kind": "moves"
+        },
+        {
+          "key": "corners",
+          "name": "Corners",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 50.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "gap",
+          "name": "Gap",
+          "hint": "Between keys in a row.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 50.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "rowGap",
+          "name": "Row gap",
+          "hint": "Between the rows.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 50.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "slant",
+          "name": "Slant",
+          "hint": "",
+          "kind": "number",
+          "min": -30.0,
+          "max": 30.0,
+          "step": 1.0,
+          "unit": "°",
+          "neutral": null
+        },
+        {
+          "key": "depth",
+          "name": "Depth",
+          "hint": "Makes them keycaps that go down.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 30.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "fill",
+          "name": "Fill",
+          "hint": "",
+          "kind": "colour"
+        },
+        {
+          "key": "fillOpacity",
+          "name": "Fill opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "pressedFill",
+          "name": "Pressed fill",
+          "hint": "",
+          "kind": "colour"
+        },
+        {
+          "key": "pressedFillOpacity",
+          "name": "Pressed fill opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "line",
+          "name": "Outline",
+          "hint": "",
+          "kind": "colour"
+        },
+        {
+          "key": "lineOpacity",
+          "name": "Outline opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "pressedLine",
+          "name": "Pressed outline",
+          "hint": "",
+          "kind": "colour"
+        },
+        {
+          "key": "pressedLineOpacity",
+          "name": "Pressed outline opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "lineWidth",
+          "name": "Line width",
+          "hint": "",
+          "kind": "number",
+          "min": 0.5,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "text",
+          "name": "Letters",
+          "hint": "",
+          "kind": "colour"
+        },
+        {
+          "key": "textOpacity",
+          "name": "Letters opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "autoText",
+          "name": "Auto",
+          "hint": "Black or white, whichever can be read.",
+          "kind": "switch"
+        },
+        {
+          "key": "pressedText",
+          "name": "Pressed letters",
+          "hint": "",
+          "kind": "colour"
+        },
+        {
+          "key": "pressedTextOpacity",
+          "name": "Pressed letters opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "shadow",
+          "name": "Shadow",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "shadowSize",
+          "name": "Softness",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 40.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "shadowDrop",
+          "name": "Distance",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 40.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "font",
+          "name": "Font",
+          "hint": "",
+          "kind": "choice",
+          "options": [
+            [
+              "inter",
+              "Inter"
+            ],
+            [
+              "barlowCondensed",
+              "Barlow Condensed"
+            ],
+            [
+              "rajdhani",
+              "Rajdhani"
+            ],
+            [
+              "chakraPetch",
+              "Chakra Petch"
+            ],
+            [
+              "nunito",
+              "Nunito"
+            ],
+            [
+              "jetBrainsMono",
+              "JetBrains Mono"
+            ]
+          ]
+        },
+        {
+          "key": "weight",
+          "name": "Weight",
+          "hint": "",
+          "kind": "choice",
+          "options": [
+            [
+              "medium",
+              "Medium"
+            ],
+            [
+              "bold",
+              "Bold"
+            ]
+          ]
+        },
+        {
+          "key": "textSize",
+          "name": "Letters",
+          "hint": "W, A, S and D.",
+          "kind": "number",
+          "min": 15.0,
+          "max": 120.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "wordSize",
+          "name": "Words",
+          "hint": "Shift and Ctrl.",
+          "kind": "number",
+          "min": 15.0,
+          "max": 120.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "spacing",
+          "name": "Spacing",
+          "hint": "Between the letters of a word.",
+          "kind": "number",
+          "min": -20.0,
+          "max": 60.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "case",
+          "name": "Case",
+          "hint": "",
+          "kind": "choice",
+          "options": [
+            [
+              "mixed",
+              "Shift"
+            ],
+            [
+              "upper",
+              "SHIFT"
+            ]
+          ]
+        },
+        {
+          "key": "labels",
+          "name": "Direction",
+          "hint": "",
+          "kind": "choice",
+          "options": [
+            [
+              "keys",
+              "Keys"
+            ],
+            [
+              "arrows",
+              "Arrows"
+            ]
+          ]
+        },
+        {
+          "key": "glow",
+          "name": "Glow",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "glowSize",
+          "name": "Glow size",
+          "hint": "",
+          "kind": "number",
+          "min": 2.0,
+          "max": 60.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "grow",
+          "name": "Grow",
+          "hint": "",
+          "kind": "number",
+          "min": -30.0,
+          "max": 50.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "fadeMs",
+          "name": "Fade",
+          "hint": "How long a key takes to go dark.",
+          "kind": "number",
+          "min": 0.0,
+          "max": 1000.0,
+          "step": 10.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "offsetMs",
+          "name": "Offset",
+          "hint": "Moves the keys earlier or later.",
+          "kind": "number",
+          "min": -500.0,
+          "max": 500.0,
+          "step": 5.0,
+          "unit": "ms",
+          "neutral": null
+        },
+        {
+          "key": "size",
+          "name": "Size",
+          "hint": "Height of a key.",
+          "kind": "number",
+          "min": 1.5,
+          "max": 20.0,
+          "step": 0.10000000149011612,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "opacity",
+          "name": "Opacity",
+          "hint": "",
+          "kind": "number",
+          "min": 5.0,
+          "max": 100.0,
+          "step": 1.0,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "turn",
+          "name": "Turn",
+          "hint": "",
+          "kind": "number",
+          "min": -180.0,
+          "max": 180.0,
+          "step": 1.0,
+          "unit": "°",
+          "neutral": null
+        },
+        {
+          "key": "x",
+          "name": "Across",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 0.10000000149011612,
+          "unit": "%",
+          "neutral": null
+        },
+        {
+          "key": "y",
+          "name": "Down",
+          "hint": "",
+          "kind": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "step": 0.10000000149011612,
+          "unit": "%",
+          "neutral": null
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "timing": {
+      "strength": 100.0,
+      "onKills": "all",
+      "offsetMs": 0.0
+    },
+    "blur": {
+      "on": false,
+      "amount": 60.0,
+      "method": "smooth",
+      "weighting": "even",
+      "samples": 16.0
+    },
+    "slow": {
+      "on": false,
+      "speed": 40.0,
+      "beforeMs": 100.0,
+      "holdMs": 350.0,
+      "easeMs": 200.0,
+      "smooth": true,
+      "sound": "slowed"
+    },
+    "zoom": {
+      "on": false,
+      "amount": 12.0,
+      "inMs": 80.0,
+      "holdMs": 60.0,
+      "outMs": 350.0
+    },
+    "shake": {
+      "on": false,
+      "amount": 12.0,
+      "speed": 18.0,
+      "lengthMs": 300.0
+    },
+    "flash": {
+      "on": false,
+      "amount": 35.0,
+      "lengthMs": 140.0,
+      "colour": "#ffffff"
+    },
+    "split": {
+      "on": false,
+      "amount": 6.0,
+      "lengthMs": 250.0,
+      "always": false
+    },
+    "colour": {
+      "on": false,
+      "exposure": 0.0,
+      "contrast": 0.0,
+      "saturation": 100.0,
+      "temperature": 0.0,
+      "tint": 0.0,
+      "fade": 0.0
+    },
+    "glow": {
+      "on": false,
+      "amount": 30.0,
+      "size": 3.0,
+      "threshold": 60.0
+    },
+    "sharpen": {
+      "on": false,
+      "amount": 30.0
+    },
+    "vignette": {
+      "on": false,
+      "amount": 35.0,
+      "size": 50.0
+    },
+    "frame": {
+      "shape": "original",
+      "bars": 0.0
+    },
+    "keys": {
+      "on": false,
+      "hidden": [
+        "use",
+        "reload"
+      ],
+      "mouse": "mouse",
+      "topOffset": -25.0,
+      "bottomOffset": -50.0,
+      "moved": [],
+      "corners": 22.0,
+      "gap": 8.0,
+      "rowGap": 8.0,
+      "slant": 0.0,
+      "depth": 0.0,
+      "fill": "#0b0d10",
+      "fillOpacity": 64.0,
+      "pressedFill": "#ffffff",
+      "pressedFillOpacity": 100.0,
+      "line": "#ffffff",
+      "lineOpacity": 0.0,
+      "pressedLine": "#ffffff",
+      "pressedLineOpacity": 0.0,
+      "lineWidth": 4.0,
+      "text": "#ffffff",
+      "textOpacity": 92.0,
+      "autoText": true,
+      "pressedText": "#ffffff",
+      "pressedTextOpacity": 100.0,
+      "shadow": 35.0,
+      "shadowSize": 9.0,
+      "shadowDrop": 3.0,
+      "font": "inter",
+      "weight": "bold",
+      "textSize": 42.0,
+      "wordSize": 31.0,
+      "spacing": 0.0,
+      "case": "mixed",
+      "labels": "keys",
+      "glow": 0.0,
+      "glowSize": 16.0,
+      "grow": 0.0,
+      "fadeMs": 80.0,
+      "offsetMs": 0.0,
+      "size": 5.400000095367432,
+      "opacity": 100.0,
+      "turn": 0.0,
+      "x": 50.0,
+      "y": 80.0
+    }
+  },
+  "keyLayout": [
+    "on",
+    "hidden",
+    "mouse",
+    "topOffset",
+    "bottomOffset",
+    "moved",
+    "offsetMs",
+    "size",
+    "opacity",
+    "turn",
+    "x",
+    "y"
+  ],
+  "keyMoves": {
+    "most": 2000.0,
+    "wider": [
+      -70.0,
+      400.0
+    ]
+  }
+}

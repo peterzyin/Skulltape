@@ -1,0 +1,71 @@
+name: Release
+
+# Builds the installer for a tag such as v0.1.0 and makes a draft release. A person publishes it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write # for the draft release
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Update Rust
+        run: rustup update stable --no-self-update
+
+      - name: The tag matches the version
+        run: |
+          $version = (Get-Content src-tauri\tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is $env:GITHUB_REF_NAME, the version is $version" }
+
+      # Installed copies look for updates at this address for good.
+      - name: The update address is this repository
+        run: |
+          $address = (Get-Content src-tauri\tauri.conf.json -Raw | ConvertFrom-Json).plugins.updater.endpoints[0]
+          if ($address -notlike "https://github.com/$env:GITHUB_REPOSITORY/*") { throw "Updates come from $address, but this is $env:GITHUB_REPOSITORY" }
+
+      # No caches: what goes to other PCs is built from nothing.
+      - name: Setup
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # GitHub refuses most requests for OBS without one
+        run: |
+          scripts\setup.ps1
+          npm --prefix ui ci
+
+      - name: Package
+        run: |
+          # Shows the reason on the page of the run.
+          try { scripts\package.ps1 } catch { "::error::$_"; exit 1 }
+
+      # Without the secret there is a release all the same, but installed copies do not hear of it.
+      - name: Sign for the updater
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          try { scripts\sign.ps1 } catch { "::error::$_"; exit 1 }
+
+      - name: Checksums
+        run: |
+          $lines = Get-ChildItem out\Skulltape-*-setup.exe |
+            ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
+          [IO.File]::WriteAllText("$PWD\out\SHA256SUMS", ($lines -join "`n") + "`n")
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem out\* -Include Skulltape-*-setup.exe, SHA256SUMS, latest.json).FullName
+          gh release create $env:GITHUB_REF_NAME $files --draft --verify-tag --title $env:GITHUB_REF_NAME --generate-notes

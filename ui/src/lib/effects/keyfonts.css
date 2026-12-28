@@ -1,0 +1,13 @@
+/* The files that exports use, so that both look alike. */
+@font-face { font-family: 'Keys inter'; font-weight: 500; src: url('../../../../crates/effects/assets/Inter-Medium.ttf'); }
+@font-face { font-family: 'Keys inter'; font-weight: 700; src: url('../../../../crates/effects/assets/Inter-Bold.ttf'); }
+@font-face { font-family: 'Keys barlowCondensed'; font-weight: 500; src: url('../../../../crates/effects/assets/BarlowCondensed-Medium.ttf'); }
+@font-face { font-family: 'Keys barlowCondensed'; font-weight: 700; src: url('../../../../crates/effects/assets/BarlowCondensed-Bold.ttf'); }
+@font-face { font-family: 'Keys rajdhani'; font-weight: 500; src: url('../../../../crates/effects/assets/Rajdhani-Medium.ttf'); }
+@font-face { font-family: 'Keys rajdhani'; font-weight: 700; src: url('../../../../crates/effects/assets/Rajdhani-Bold.ttf'); }
+@font-face { font-family: 'Keys chakraPetch'; font-weight: 500; src: url('../../../../crates/effects/assets/ChakraPetch-Medium.ttf'); }
+@font-face { font-family: 'Keys chakraPetch'; font-weight: 700; src: url('../../../../crates/effects/assets/ChakraPetch-Bold.ttf'); }
+@font-face { font-family: 'Keys nunito'; font-weight: 500; src: url('../../../../crates/effects/assets/Nunito-Medium.ttf'); }
+@font-face { font-family: 'Keys nunito'; font-weight: 700; src: url('../../../../crates/effects/assets/Nunito-Bold.ttf'); }
+@font-face { font-family: 'Keys jetBrainsMono'; font-weight: 500; src: url('../../../../crates/effects/assets/JetBrainsMono-Medium.ttf'); }
+@font-face { font-family: 'Keys jetBrainsMono'; font-weight: 700; src: url('../../../../crates/effects/assets/JetBrainsMono-Bold.ttf'); }

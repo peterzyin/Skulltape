@@ -1,0 +1,276 @@
+:root {
+  color-scheme: dark;
+
+  --gap: #000;
+  --panel: #1d1d1d;
+  --raised: #333;
+  --hover: #2a2a2a;
+  --input: #0e0e0e;
+  --line: #333;
+
+  --text: #d6d6d6;
+  --text-strong: #ededed;
+  --text-2: #9b9b9b;
+  --accent: #2f6bdf;
+  --accent-hover: #2559c2;
+  --value: #6ba4f5;
+  --red: #d2473f;
+  --red-text: #ec7b74;
+  --amber: #e0a63a;
+  --green-text: #74c069;
+
+  --lane-game: #1d4a64;
+  --lane-voice: #3c5a20;
+  --lane-mic: #553a70;
+  --wave-game: #78c0f8;
+  --wave-voice: #a5d07a;
+  --wave-mic: #c4a2e8;
+
+  --raised-hover: #404040;
+  --field-line: #3a3a3a;
+  --popup: #262626;
+  --popup-line: #454545;
+  --text-top: #fff;
+  --on-accent: #fff;
+  --dim: #757575;
+  --icon: #b8b8b8;
+  --knob: #c8c8c8;
+  --rail: #6a6a6a;
+  --selected: #24426f;
+  --picked: #20304a;
+  --selected-text: #b7c3d6;
+  --playhead: #5b9bf0;
+  --lane-off: #2b2b2b;
+  --lane-none: #181818;
+
+  --mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--gap);
+  color: var(--text);
+  font: 12px/1.4 Inter, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  cursor: default;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--value);
+  outline-offset: 1px;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* A folder. The end of the path says more than its start. */
+.folder-path {
+  flex: 1;
+  font: 12px var(--mono);
+  direction: rtl;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 4px;
+  background: var(--raised);
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--raised-hover);
+}
+
+.button.primary {
+  border-radius: 13px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* Takes something away that is work to get back. */
+.button.danger {
+  background: #bf3b34;
+  color: #fff;
+}
+
+.button.danger:hover:not(:disabled) {
+  background: #d2473f;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: var(--icon);
+  flex: none;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--text-top);
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.link {
+  color: var(--value);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  color: var(--text-top);
+}
+
+/* ---- Fields ---- */
+
+.field {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+  background: var(--input);
+}
+
+.field:hover:not(:disabled) {
+  border-color: var(--rail);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.field:disabled {
+  opacity: 0.5;
+}
+
+/* Wherever the pointer is, see lib/drag.ts. */
+.dragging-value * {
+  cursor: none !important;
+}
+
+/* ---- Menus ---- */
+
+.popup {
+  position: absolute;
+  z-index: 20;
+  padding: 4px;
+  border: 1px solid var(--popup-line);
+  border-radius: 5px;
+  background: var(--popup);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 26px;
+  padding: 0 10px 0 4px;
+  border-radius: 3px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.item:focus {
+  background: var(--accent);
+  color: var(--on-accent);
+  outline: none;
+}
+
+.item .keys {
+  padding-left: 24px;
+  color: var(--text-2);
+}
+
+.item:focus .keys {
+  color: var(--on-accent);
+}
+
+.item[aria-disabled='true'],
+.item[aria-disabled='true'] .keys {
+  color: var(--dim);
+}
+
+.popup .line {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--raised-hover);
+}
+
+/* ---- Scrolling ---- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rail) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Only for screen readers. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

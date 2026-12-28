@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Graphite",
+    "background": "#1d1d1d",
+    "accent": "#2f6bdf"
+  },
+  {
+    "name": "Carbon",
+    "background": "#0a0a0a",
+    "accent": "#d6d6d6"
+  },
+  {
+    "name": "Midnight",
+    "background": "#141b2b",
+    "accent": "#4a7dff"
+  },
+  {
+    "name": "Ember",
+    "background": "#221a17",
+    "accent": "#d9622b"
+  },
+  {
+    "name": "Nuke",
+    "background": "#17201c",
+    "accent": "#3f9a5f"
+  },
+  {
+    "name": "Paper",
+    "background": "#f2f1ee",
+    "accent": "#2f6bdf"
+  }
+]

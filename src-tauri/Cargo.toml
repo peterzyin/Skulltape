@@ -1,0 +1,43 @@
+[package]
+name = "skulltape"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = { version = "2.14", default-features = false, features = ["rustls-tls", "system-proxy"] }
+clipboard-win = "5"
+wasapi = "0.28"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+tauri-winrt-notification = "0.9"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["chrono", "fmt", "registry", "std"] }
+windows = { version = "0.62", features = ["UI_Notifications"] }
+windows-registry = "0.6"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console"] }
+skulltape-types = { path = "../crates/types" }
+skulltape-media = { path = "../crates/media" }
+skulltape-library = { path = "../crates/library" }
+skulltape-engine = { path = "../crates/engine" }
+skulltape-control = { path = "../crates/control" }
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Every pixel of a video goes through it.
+[profile.dev.package.skulltape-effects]
+opt-level = 3
+
+[profile.release]
+strip = true

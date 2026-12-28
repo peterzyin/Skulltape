@@ -1,0 +1,20 @@
+{
+  "name": "Dots",
+  "effects": {
+    "keys": {
+      "on": true,
+      "corners": 50,
+      "gap": 10,
+      "rowGap": 10,
+      "fill": "#101216",
+      "fillOpacity": 46,
+      "lineOpacity": 55,
+      "lineWidth": 3,
+      "font": "nunito",
+      "textSize": 44,
+      "wordSize": 33,
+      "glow": 25,
+      "shadow": 20
+    }
+  }
+}

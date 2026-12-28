@@ -1,0 +1,21 @@
+{
+  "name": "Blocks",
+  "effects": {
+    "keys": {
+      "on": true,
+      "corners": 0,
+      "gap": 0,
+      "rowGap": 0,
+      "fill": "#000000",
+      "fillOpacity": 58,
+      "lineOpacity": 28,
+      "lineWidth": 2.5,
+      "pressedFill": "#e8e8e8",
+      "font": "jetBrainsMono",
+      "weight": "medium",
+      "textSize": 38,
+      "wordSize": 28,
+      "shadow": 0
+    }
+  }
+}

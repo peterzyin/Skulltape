@@ -1,0 +1,20 @@
+{
+  "name": "Keycap",
+  "effects": {
+    "keys": {
+      "on": true,
+      "corners": 20,
+      "gap": 5,
+      "rowGap": 5,
+      "depth": 13,
+      "fill": "#efeae0",
+      "fillOpacity": 100,
+      "text": "#2a2a2e",
+      "textOpacity": 100,
+      "pressedFill": "#ff6a3d",
+      "textSize": 38,
+      "wordSize": 28,
+      "shadow": 45
+    }
+  }
+}

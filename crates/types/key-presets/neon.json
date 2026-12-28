@@ -1,0 +1,25 @@
+{
+  "name": "Neon",
+  "effects": {
+    "keys": {
+      "on": true,
+      "corners": 16,
+      "gap": 11,
+      "rowGap": 11,
+      "fill": "#0b0616",
+      "fillOpacity": 72,
+      "line": "#b768ff",
+      "lineOpacity": 100,
+      "text": "#dcb8ff",
+      "textOpacity": 100,
+      "pressedFill": "#b768ff",
+      "pressedLine": "#e9d4ff",
+      "pressedLineOpacity": 100,
+      "font": "chakraPetch",
+      "textSize": 44,
+      "wordSize": 33,
+      "glow": 85,
+      "shadow": 20
+    }
+  }
+}

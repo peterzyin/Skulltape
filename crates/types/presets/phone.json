@@ -1,0 +1,9 @@
+{
+  "name": "Phone",
+  "effects": {
+    "blur": { "on": true, "amount": 50 },
+    "zoom": { "on": true, "amount": 12 },
+    "colour": { "on": true, "contrast": 8, "saturation": 115 },
+    "frame": { "shape": "vertical" }
+  }
+}

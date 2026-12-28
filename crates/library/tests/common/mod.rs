@@ -81,7 +81,7 @@ pub fn add(lib: &Library, m: &Match, round: u32, age_days: u64, gib: u64) -> Cli
         round_file: Some(p.round),
         round_started_at: Some(NOW - age_days * DAY),
         round_duration_ms: Some(2000),
-        favourite: false,
+        favorite: false,
         kept: false,
         trim: None,
         mix: default_mix(),

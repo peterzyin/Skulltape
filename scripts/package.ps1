@@ -39,7 +39,7 @@ Get-ChildItem "$root\runtime" -Force |
 Get-ChildItem $app -Recurse -Filter *.pdb | Remove-Item
 Copy-Item "$built\release\skulltape-rec.exe", "$built\release\skulltape-cli.exe", "$built\release\skulltape.exe", "$root\LICENSE", "$root\src-tauri\icons\icon.png" $app
 
-# What we pass on comes with its licences.
+# What we pass on comes with its licenses.
 $notices = [Text.StringBuilder]::new([IO.File]::ReadAllText("$root\docs\THIRD-PARTY.md"))
 foreach ($font in 'inter', 'jetbrains-mono') {
     [void]$notices.Append("`n`n==== Font: $font`n`n" + [IO.File]::ReadAllText("$root\ui\node_modules\@fontsource\$font\LICENSE"))
@@ -48,7 +48,7 @@ foreach ($file in Get-ChildItem "$root\crates\effects\assets\*-LICENSE.txt") {
     [void]$notices.Append("`n`n==== Font: $($file.Name -replace '-LICENSE.txt')`n`n" + [IO.File]::ReadAllText($file.FullName))
 }
 $registry = Get-ChildItem "$(if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" })\registry\src" -Directory
-$users = [ordered]@{} # licence text -> the crates that have it
+$users = [ordered]@{} # license text -> the crates that have it
 foreach ($manifest in "$root\src-tauri\Cargo.toml", "$root\crates\recorder\Cargo.toml") {
     $tree = cargo tree --manifest-path $manifest -e normal --prefix none --format '{p}'
     if ($LASTEXITCODE -ne 0) { throw 'cargo tree failed' }

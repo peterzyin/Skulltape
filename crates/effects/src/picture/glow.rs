@@ -96,7 +96,7 @@ fn down(from: &[[f32; 4]], width: usize, bell: &[f32], pool: &Pool) -> Vec<[f32;
 }
 
 impl Shine {
-    /// One row at the size of the picture, a list for each colour.
+    /// One row at the size of the picture, a list for each color.
     pub fn row(&self, y: usize, out: &mut [Vec<f32>; 3]) {
         let place = |i: usize, count: usize| {
             let at = ((i as f32 + 0.5) / self.by as f32 - 0.5).clamp(0.0, (count - 1) as f32);

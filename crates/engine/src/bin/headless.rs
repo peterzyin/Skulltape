@@ -33,6 +33,7 @@ fn main() -> Result<()> {
     let engine = Engine::start(paths, Targets::from_env()?, |event| match event {
         EngineEvent::Status(s) => println!("{}", json!({"event": "status", "status": s})),
         EngineEvent::LibraryChanged => println!("{}", json!({"event": "library-changed"})),
+        EngineEvent::Kept(k) => println!("{}", json!({"event": "kept", "round": k.round})),
     })?;
     let _ = stopped.recv();
     engine.shutdown();

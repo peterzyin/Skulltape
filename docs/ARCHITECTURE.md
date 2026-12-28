@@ -66,7 +66,8 @@ microphone, a voice app.
   either is empty, nothing is asked and no button appears. The same goes for a copy without `uninstall.exe` beside it,
   such as one built from source.
 - **When.** 30 s after the start, then every 6 hours, or an hour after an attempt that failed. Never while CS2 runs, before
-  the setup is done or with `Settings::check_updates` off. `Engine::game_running` says whether CS2 runs, also while
+  the setup is done or with `Settings::check_updates` off. **Check for updates** in the Help menu and the about window
+  asks at once, also with the setting off, but not while CS2 runs. `Engine::game_running` says whether CS2 runs, also while
   recording is paused.
 - **A click** downloads the installer, checks its signature and the version in it, and starts it. Skulltape stays open while
   the installer unpacks. If CS2 starts before the new files are complete, the update is dropped and the button comes back
@@ -104,7 +105,7 @@ and fades for 4 ms at each cut, so that it does not click. Under a size limit th
 
 `Settings::limit_gb` is null by default, which keeps every clip. Full rounds are deleted after
 `keep_rounds_days` either way. With a limit, the oldest full rounds go first, then the oldest clips;
-favourites and clips in a montage stay. Exports in the default exports folder count as used space and are never deleted by
+favorites and clips in a montage stay. Exports in the default exports folder count as used space and are never deleted by
 Skulltape, but take at most half of the limit away from clips. When they take more than half, the warning
 `exports-large` says so. Only files that the library itself knows are ever deleted.
 
@@ -155,7 +156,7 @@ be read is left out, but stays in the file.
 - **No lost clip:** before a round is processed its job is written to `work/<session>/jobs/`, and the round
   in progress is saved there on every kill. After a crash, the next start finishes those jobs. Work files
   that no job needs are deleted only once their round is settled.
-- Demos and spectating are recognised by `allplayers`. While a match is ignored for that reason, a warning
+- Demos and spectating are recognized by `allplayers`. While a match is ignored for that reason, a warning
   says so, because a wrong guess would otherwise lose every clip in silence.
 - With `Settings::record_keys` it reads the player's binds from CS2's and Steam's files, never writes them, and tells
   the recorder when CS2 says that the player is typing or in a menu. Each clip gets the keys of its whole round, so a
@@ -168,7 +169,7 @@ be read is left out, but stays in the file.
 shows it to people and scripts as a command line, and to AI agents as an MCP server (`skulltape-cli mcp`). It is off until
 `Settings::agent_control` is switched on, and it can never delete clips or montages, change settings or send anything
 anywhere. When an agent changes a clip or makes a montage the app emits `library-changed`, and the open clip's name, trim, mix
-and favourite follow in the player. The details are in
+and favorite follow in the player. The details are in
 [AGENTS-INTERFACE.md](AGENTS-INTERFACE.md).
 
 ## Logs and statistics
@@ -197,14 +198,15 @@ they choose.
 | `check_system() -> SystemCheck` | What this PC has |
 | `open_window({name})`, `close_settings() -> boolean` | The settings and about windows. `close_settings` acts as the window's own close button and is false if it stays open to ask about unsaved changes |
 | `notifications_allowed() -> boolean`, `open_notification_settings()`, `test_notification()` | Windows notifications |
+| `get_note() -> Kept \| null` | What the note over CS2 says |
 | `requested_clip() -> string \| null` | The clip that something outside asked to show, once |
 | `agent_info() -> { cli }` | Path of `skulltape-cli.exe` |
 | `recent_sessions() -> SessionStats[]`, `open_logs_folder()` | Statistics (newest first, at most 20) and logs |
-| `get_update() -> UpdateOffer \| null`, `install_update()`, `update_failed() -> string \| null` | A newer version, see [Updates](#updates). `install_update` ends the app. `update_failed` says once why the last one was not installed |
+| `get_update() -> UpdateOffer \| null`, `check_update() -> UpdateOffer \| null`, `install_update()`, `update_failed() -> string \| null` | A newer version, see [Updates](#updates). `check_update` asks at once. `install_update` ends the app. `update_failed` says once why the last one was not installed |
 | `copy_diagnostics()`, `app_info() -> { version }`, `quit()` | The rest |
 
 Errors are plain sentences. Events: `status` (Status), `library-changed`, `settings-changed` (Settings),
-`export-progress` (ExportProgress), `update` (UpdateOffer or null), `motion-part` (the file of a finished part) and `open-clip` (a clip id, when
+`export-progress` (ExportProgress), `update` (UpdateOffer or null), `note` (Kept or null), `motion-part` (the file of a finished part) and `open-clip` (a clip id, when
 the main window is already open). Files are loaded through Tauri's asset protocol (`convertFileSrc`).
 
 **Windows.** Settings and about are real windows, loaded from the same page with `?window=settings` or
@@ -213,8 +215,13 @@ unsaved changes. First-run setup stays in the main window. No window has a syste
 its own.
 
 **Theme.** `Settings::theme` names one, or stands for `Settings::custom_theme`. The settings window shows a theme in every
-window while it is only being tried, through `localStorage` (`ui/src/lib/colours.svelte.ts`), and takes it back when it is
-not saved. New windows open in its background colour, so that they do not flash.
+window while it is only being tried, through `localStorage` (`ui/src/lib/colors.svelte.ts`), and takes it back when it is
+not saved. New windows open in its background color, so that they do not flash.
+
+**Note over CS2.** The hotkey, and nothing else, shows for 2 s whether the round will be saved (`EngineEvent::Kept`,
+`src-tauri/src/note.rs`). It is a page of ours (`?window=note`) in a see-through window on top, which lets clicks through
+and never takes the focus. The recorder captures CS2's window alone, so the note is not in the clip. The window is made
+when CS2 starts and stays hidden, and `Settings::hotkey_note` turns it off.
 
 **Notification.** After CS2 closes and the last clip is done, one Windows notification says how many clips
 were made, or why there are none; a click opens the library. Never during play. It can be turned off, and

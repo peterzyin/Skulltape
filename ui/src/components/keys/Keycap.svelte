@@ -13,7 +13,7 @@
 <g transform="matrix({placed(keys, box, level).map((v) => v.toFixed(5)).join(' ')})">
   {#each all as paint (paint.id)}
     {#if 'd' in paint}
-      <path d={paint.d} fill={css(paint.colour)} fill-rule="evenodd" fill-opacity={paint.opacity} style:filter={paint.blur ? `blur(${paint.blur}px)` : null} />
+      <path d={paint.d} fill={css(paint.color)} fill-rule="evenodd" fill-opacity={paint.opacity} style:filter={paint.blur ? `blur(${paint.blur}px)` : null} />
     {:else}
       {const { text, size, x, y, spacing } = $derived(paint.writing)}
       <text
@@ -23,7 +23,7 @@
         font-weight={WEIGHTS[keys.weight]}
         font-size={size}
         letter-spacing={spacing}
-        fill={css(paint.colour)}
+        fill={css(paint.color)}
         fill-opacity={paint.opacity}
         style:filter={paint.blur ? `blur(${paint.blur}px)` : null}>{text}</text
       >

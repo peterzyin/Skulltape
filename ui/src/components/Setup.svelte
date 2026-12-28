@@ -88,7 +88,7 @@
         <div>
           <FolderChoice {draft} {system} {fail} />
           {#if draft.limitGb}
-            <p>Limited to {draft.limitGb} GB. When full, the oldest clips are deleted. Favourites are kept.</p>
+            <p>Limited to {draft.limitGb} GB. When full, the oldest clips are deleted. Favorites are kept.</p>
           {/if}
         </div>
       </section>

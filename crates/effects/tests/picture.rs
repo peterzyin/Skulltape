@@ -64,9 +64,9 @@ fn nothing_on_changes_nothing() {
 }
 
 #[test]
-fn colours_follow_the_formula() {
+fn colors_follow_the_formula() {
     let e = Effects {
-        colour: Colour {
+        color: Color {
             on: true,
             exposure: 0.4,
             contrast: 25.0,
@@ -89,7 +89,7 @@ fn colours_follow_the_formula() {
         let far = |i: usize, n: usize| (2.0 * i as f64 + 1.0) / n as f64 - 1.0;
         let r = (far(x, WIDTH).powi(2) / 2.0 + far(y, HEIGHT).powi(2) / 2.0).sqrt();
         let by = grade::vignette(&e.vignette, r) as f32;
-        let right = grade::Grade::new(&e.colour)
+        let right = grade::Grade::new(&e.color)
             .apply(p)
             .map(|c| (c * by * 255.0).round() as i32);
         close(out.at(x, y), right, 1);
@@ -101,10 +101,10 @@ fn a_kill_flashes_and_zooms() {
     let mut e = Effects::default();
     e.flash.on = true;
     e.flash.amount = 50.0;
-    e.flash.colour = "#ff0000".into();
-    let grey = picture(|_, _| [100; 3]);
-    close(draw(&e, &grey, 0.0, None).at(300, 200), [178, 50, 50], 1);
-    close(draw(&e, &grey, -1.0, None).at(300, 200), [100; 3], 0);
+    e.flash.color = "#ff0000".into();
+    let gray = picture(|_, _| [100; 3]);
+    close(draw(&e, &gray, 0.0, None).at(300, 200), [178, 50, 50], 1);
+    close(draw(&e, &gray, -1.0, None).at(300, 200), [100; 3], 0);
 
     let mut e = Effects::default();
     e.zoom.on = true;
@@ -162,7 +162,7 @@ fn sharpening_keeps_flat_parts_and_lifts_edges() {
     let out = draw(&e, &edge, 0.0, None);
     close(out.at(0, 0), [100; 3], 0);
     close(out.at(600, 359), [160; 3], 0);
-    // 0.75 of what a pixel differs from its mean: a third of its neighbours are 60 away.
+    // 0.75 of what a pixel differs from its mean: a third of its neighbors are 60 away.
     close(out.at(299, 50), [85; 3], 1);
     close(out.at(300, 50), [175; 3], 1);
 }
@@ -261,9 +261,9 @@ fn inside(e: &Effects, action: KeyAction, x: f64, y: f64) -> (usize, usize) {
 
 #[test]
 fn keys_light_up_while_they_are_held() {
-    let grey = picture(|_, _| [200; 3]);
+    let gray = picture(|_, _| [200; 3]);
     let e = keys();
-    let at = |t: f64, (x, y): (usize, usize)| draw(&e, &grey, t, Some(&log())).at(x, y);
+    let at = |t: f64, (x, y): (usize, usize)| draw(&e, &gray, t, Some(&log())).at(x, y);
     let forward = inside(&e, KeyAction::Forward, 0.2, 0.2);
     close(at(-5.0, forward), [100; 3], 1);
     close(at(10.0, forward), [255, 0, 0], 1);
@@ -284,12 +284,12 @@ fn keys_light_up_while_they_are_held() {
 
 #[test]
 fn an_outline_lies_inside_its_key() {
-    let grey = picture(|_, _| [50; 3]);
+    let gray = picture(|_, _| [50; 3]);
     let mut e = keys();
     e.keys.fill_opacity = 0.0;
     e.keys.line_opacity = 100.0;
     e.keys.line_width = 10.0;
-    let out = draw(&e, &grey, -5.0, Some(&log()));
+    let out = draw(&e, &gray, -5.0, Some(&log()));
     let at = |x, y| {
         let (x, y) = inside(&e, KeyAction::Reload, x, y);
         out.at(x, y)
@@ -319,12 +319,12 @@ fn labels_fit_in_their_keys() {
 
 #[test]
 fn a_moved_key_leaves_the_others() {
-    let grey = picture(|_, _| [200; 3]);
+    let gray = picture(|_, _| [200; 3]);
     let mut e = keys();
     let before = inside(&e, KeyAction::Reload, 0.2, 0.2);
     e.set("keys.moved", "reload 0 550").unwrap();
     let after = inside(&e, KeyAction::Reload, 0.2, 0.2);
-    let out = draw(&e, &grey, -5.0, Some(&log()));
+    let out = draw(&e, &gray, -5.0, Some(&log()));
     close(out.at(before.0, before.1), [200; 3], 0);
     close(out.at(after.0, after.1), [100; 3], 1);
     let (x, y) = inside(&e, KeyAction::Walk, 0.1, 0.1);
@@ -333,7 +333,7 @@ fn a_moved_key_leaves_the_others() {
 
 #[test]
 fn a_shadow_and_a_glow_reach_out_of_the_keys() {
-    let grey = picture(|_, _| [128; 3]);
+    let gray = picture(|_, _| [128; 3]);
     let mut e = keys();
     e.keys.x = 50.0;
     e.keys.y = 50.0;
@@ -342,7 +342,7 @@ fn a_shadow_and_a_glow_reach_out_of_the_keys() {
         .filter(|a| *a != KeyAction::Forward)
         .collect();
     // One key of 36 pixels in the middle, and a place just above it.
-    let above = |e: &Effects, t| draw(e, &grey, t, Some(&log())).at(WIDTH / 2, HEIGHT / 2 - 21);
+    let above = |e: &Effects, t| draw(e, &gray, t, Some(&log())).at(WIDTH / 2, HEIGHT / 2 - 21);
     close(above(&e, 10.0), [128; 3], 0);
     e.keys.shadow = 100.0;
     e.keys.shadow_drop = 0.0;

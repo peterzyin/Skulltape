@@ -37,16 +37,18 @@ export function reachesEnd(before: number, now: number, range: Span, duration: n
 /** Jumping lands a little before the kill, so that it can be seen. */
 const LEAD_MS = 1000;
 
+export const beforeKill = (kill: number) => Math.max(0, kill - LEAD_MS);
+
 /** `kills` in ascending order. */
 export function nextKill(at: number, kills: number[]): number | null {
   const kill = kills.find((k) => k - LEAD_MS > at + 50);
-  return kill === undefined ? null : Math.max(0, kill - LEAD_MS);
+  return kill === undefined ? null : beforeKill(kill);
 }
 
 export function previousKill(at: number, kills: number[]): number | null {
   // Pressing twice must go back two kills, also while playing.
   const kill = kills.findLast((k) => k - LEAD_MS < at - 700);
-  return kill === undefined ? null : Math.max(0, kill - LEAD_MS);
+  return kill === undefined ? null : beforeKill(kill);
 }
 
 /** Loudest sample in each of `count` equal parts. */
@@ -95,7 +97,7 @@ export function columns(peaks: Float32Array, count: number): Float32Array {
  * between 0 and `width`. `at` in ascending order.
  */
 export function spread(at: number[], gap: number, width: number): number[] {
-  // Without the gaps, neighbours only have to stay in order: those that do not share their middle.
+  // Without the gaps, neighbors only have to stay in order: those that do not share their middle.
   const groups: { sum: number; count: number }[] = [];
   at.forEach((x, i) => {
     let group = { sum: x - i * gap, count: 1 };

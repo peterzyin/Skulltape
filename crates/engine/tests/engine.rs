@@ -9,7 +9,7 @@ use skulltape_types::{
     keys::KeyAction,
     now_ms,
     recorder::{Config, Key, KEYS_FILE},
-    ClipPatch, MatchResult, Montage, MontagePart, RecordingState, Settings, Span,
+    ClipPatch, Kept, MatchResult, Montage, MontagePart, RecordingState, Settings, Span,
 };
 use std::{
     fs,
@@ -129,6 +129,12 @@ fn a_match_becomes_clips() {
     assert!(events
         .iter()
         .any(|e| matches!(e, EngineEvent::Status(s) if s.round == Some(3) && s.kills == 2)));
+    // Four clips, but only the hotkey says so in the game.
+    let kept: Vec<_> = events
+        .iter()
+        .filter(|e| matches!(e, EngineEvent::Kept(_)))
+        .collect();
+    assert_eq!(kept, [&EngineEvent::Kept(Kept { round: Some(5) })]);
 }
 
 #[test]
@@ -431,7 +437,7 @@ fn a_storage_limit_warns_about_what_only_the_user_can_delete() {
     *w.usage.lock().unwrap() = Usage {
         used_bytes: gb(90),
         exports_bytes: gb(60),
-        favourites_bytes: gb(30),
+        favorites_bytes: gb(30),
         free_bytes: 0,
     };
     let engine = w.start();
@@ -446,7 +452,7 @@ fn a_storage_limit_warns_about_what_only_the_user_can_delete() {
     *w.usage.lock().unwrap() = Usage {
         used_bytes: gb(91),
         exports_bytes: gb(20),
-        favourites_bytes: gb(81),
+        favorites_bytes: gb(81),
         free_bytes: 0,
     };
     engine.refresh_usage();
@@ -467,10 +473,10 @@ fn changes_to_a_clip_count_while_cs2_is_closed() {
     cs2.menu();
     wait_for("the clip", || clips(&engine).len() == 1);
     let clip = clips(&engine).remove(0);
-    let uses = |used_bytes: u64, favourites_bytes: u64| {
+    let uses = |used_bytes: u64, favorites_bytes: u64| {
         *w.usage.lock().unwrap() = Usage {
             used_bytes,
-            favourites_bytes,
+            favorites_bytes,
             ..Usage::default()
         };
     };
@@ -485,7 +491,7 @@ fn changes_to_a_clip_count_while_cs2_is_closed() {
 
     uses(2 << 30, 0);
     let patch = ClipPatch {
-        favourite: Some(false),
+        favorite: Some(false),
         ..ClipPatch::default()
     };
     engine.patch(&clip.id, &patch).unwrap();
@@ -500,7 +506,7 @@ fn changes_to_a_clip_count_while_cs2_is_closed() {
     engine.recut(&clip.id, whole).unwrap();
     wait_for("the new size", || engine.status().used_bytes == 5 << 30);
 
-    // A clip in a montage stays like a favourite.
+    // A clip in a montage stays like a favorite.
     uses(6 << 30, 6 << 30);
     let part = MontagePart {
         id: 1,
@@ -725,11 +731,11 @@ fn says_what_is_wrong_with_the_sources() {
     for code in ["mic-missing", "no-picture", "no-game-audio", "no-keys"] {
         wait_for(code, || warns(&engine, code));
     }
-    w.seen.lock().unwrap().game.as_mut().unwrap().minimised = true;
-    wait_for("minimised", || {
-        warns(&engine, "minimised") && !warns(&engine, "no-picture")
+    w.seen.lock().unwrap().game.as_mut().unwrap().minimized = true;
+    wait_for("minimized", || {
+        warns(&engine, "minimized") && !warns(&engine, "no-picture")
     });
-    w.seen.lock().unwrap().game.as_mut().unwrap().minimised = false;
+    w.seen.lock().unwrap().game.as_mut().unwrap().minimized = false;
     w.health(json!({}));
     wait_for("all well", || engine.status().warnings.is_empty());
     engine.shutdown();

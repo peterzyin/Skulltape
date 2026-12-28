@@ -174,7 +174,7 @@
       { label: 'Move single keys', checked: look.movingKeys, run: () => (look.movingKeys = !look.movingKeys) },
       { label: 'Put all keys back', disabled: !keys.moved.length, run: () => look.patch('keys', { moved: [], ...steady(keys, { ...keys, moved: [] }, width, height) }, 'keys.back') },
       '-',
-      { label: 'Centre', run: () => look.patch('keys', { x: 50 }, 'keys.move') },
+      { label: 'Center', run: () => look.patch('keys', { x: 50 }, 'keys.move') },
       { label: 'Straighten', disabled: !keys.turn, run: () => look.patch('keys', { turn: 0 }, 'keys.turn') },
       '-',
       { label: 'Hide the key overlay', run: () => look.showKeys(false) },

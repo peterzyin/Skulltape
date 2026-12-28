@@ -13,7 +13,7 @@
   import Segments from '../effects/Segments.svelte';
   import Icon from '../Icon.svelte';
   import Toggle from '../Toggle.svelte';
-  import ColourChip from './ColourChip.svelte';
+  import ColorChip from './ColorChip.svelte';
   import Fold from './Fold.svelte';
   import KeyPicker from './KeyPicker.svelte';
   import KeyPresets from './KeyPresets.svelte';
@@ -95,18 +95,18 @@
           {@render row('slant')}
           {@render row('depth')}
         </Fold>
-        <Fold id="colour" title="Colour">
-          <div class="colours">
+        <Fold id="color" title="Color">
+          <div class="colors">
             <span></span><em>Normal</em><em>Pressed</em>
             <span>Fill</span>
-            <ColourChip {section} colour={param.fill} opacity={param.fillOpacity} label="Fill" {resting} />
-            <ColourChip {section} colour={param.pressedFill} opacity={param.pressedFillOpacity} label="Pressed fill" {resting} />
+            <ColorChip {section} color={param.fill} opacity={param.fillOpacity} label="Fill" {resting} />
+            <ColorChip {section} color={param.pressedFill} opacity={param.pressedFillOpacity} label="Pressed fill" {resting} />
             <span>Outline</span>
-            <ColourChip {section} colour={param.line} opacity={param.lineOpacity} label="Outline" {resting} />
-            <ColourChip {section} colour={param.pressedLine} opacity={param.pressedLineOpacity} label="Pressed outline" {resting} />
+            <ColorChip {section} color={param.line} opacity={param.lineOpacity} label="Outline" {resting} />
+            <ColorChip {section} color={param.pressedLine} opacity={param.pressedLineOpacity} label="Pressed outline" {resting} />
             <span>Letters</span>
-            <ColourChip {section} colour={param.text} opacity={param.textOpacity} label="Letters" {resting} />
-            <ColourChip {section} colour={param.pressedText} opacity={param.pressedTextOpacity} auto={param.autoText} label="Pressed letters" {resting} />
+            <ColorChip {section} color={param.text} opacity={param.textOpacity} label="Letters" {resting} />
+            <ColorChip {section} color={param.pressedText} opacity={param.pressedTextOpacity} auto={param.autoText} label="Pressed letters" {resting} />
           </div>
           {@render row('lineWidth')}
           {@render row('shadow')}
@@ -209,7 +209,7 @@
     opacity: 0.55;
   }
 
-  .colours {
+  .colors {
     display: grid;
     grid-template-columns: 78px 1fr 1fr;
     align-items: center;

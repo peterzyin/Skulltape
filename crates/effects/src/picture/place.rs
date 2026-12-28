@@ -45,7 +45,7 @@ pub struct Place {
     pub y: f64,
 }
 
-/// The part of the picture that a shape keeps, moved and enlarged around its centre.
+/// The part of the picture that a shape keeps, moved and enlarged around its center.
 pub fn draw(
     from: &[u8],
     (width, height): (usize, usize),
@@ -63,7 +63,7 @@ pub fn draw(
         });
         return;
     }
-    // Pixel centres lie half a pixel in.
+    // Pixel centers lie half a pixel in.
     let side = |offset: f64, size: usize, by: f64| {
         let middle = size as f64 / 2.0;
         move |i: f64| offset + middle + (i + 0.5 - middle - by) / place.scale - 0.5

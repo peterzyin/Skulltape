@@ -295,7 +295,7 @@
     {
       "key": "flash",
       "name": "Flash",
-      "hint": "A flash of colour on each kill.",
+      "hint": "A flash of color on each kill.",
       "switch": true,
       "at_kills": true,
       "values": [
@@ -322,10 +322,10 @@
           "neutral": null
         },
         {
-          "key": "colour",
-          "name": "Colour",
+          "key": "color",
+          "name": "Color",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         }
       ]
     },
@@ -367,9 +367,9 @@
       ]
     },
     {
-      "key": "colour",
-      "name": "Colour",
-      "hint": "Changes the colours of the whole clip.",
+      "key": "color",
+      "name": "Color",
+      "hint": "Changes the colors of the whole clip.",
       "switch": true,
       "at_kills": false,
       "values": [
@@ -694,7 +694,7 @@
           "key": "fill",
           "name": "Fill",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         },
         {
           "key": "fillOpacity",
@@ -711,7 +711,7 @@
           "key": "pressedFill",
           "name": "Pressed fill",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         },
         {
           "key": "pressedFillOpacity",
@@ -728,7 +728,7 @@
           "key": "line",
           "name": "Outline",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         },
         {
           "key": "lineOpacity",
@@ -745,7 +745,7 @@
           "key": "pressedLine",
           "name": "Pressed outline",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         },
         {
           "key": "pressedLineOpacity",
@@ -773,7 +773,7 @@
           "key": "text",
           "name": "Letters",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         },
         {
           "key": "textOpacity",
@@ -796,7 +796,7 @@
           "key": "pressedText",
           "name": "Pressed letters",
           "hint": "",
-          "kind": "colour"
+          "kind": "color"
         },
         {
           "key": "pressedTextOpacity",
@@ -1107,7 +1107,7 @@
       "on": false,
       "amount": 35.0,
       "lengthMs": 140.0,
-      "colour": "#ffffff"
+      "color": "#ffffff"
     },
     "split": {
       "on": false,
@@ -1115,7 +1115,7 @@
       "lengthMs": 250.0,
       "always": false
     },
-    "colour": {
+    "color": {
       "on": false,
       "exposure": 0.0,
       "contrast": 0.0,

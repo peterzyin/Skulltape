@@ -8,6 +8,7 @@
   import CommandButton from './CommandButton.svelte';
   import MontageRow from './MontageRow.svelte';
   import Picked from './Picked.svelte';
+  import StateDot from './StateDot.svelte';
   import Undo from './Undo.svelte';
 
   const RESULTS: Record<MatchResult, string> = { win: 'Win', loss: 'Loss', tie: 'Tie', unfinished: '' };
@@ -50,7 +51,7 @@
         </button>
       {/each}
     </div>
-    <span class={{ on: app.filter.favourites }}><CommandButton id="showFavourites" icon={app.filter.favourites ? 'starred' : 'star'} /></span>
+    <span class={{ on: app.filter.favorites }}><CommandButton id="showFavorites" icon={app.filter.favorites ? 'starred' : 'star'} /></span>
   </div>
 
   {#if app.libraryError}
@@ -85,7 +86,11 @@
             <span class="line">
               <span class="map">{mapTitle(match.map)}</span>
               {#if match.score}<span>{match.score[0]}:{match.score[1]}</span>{/if}
-              <span class={match.result}>{RESULTS[match.result]}</span>
+              {#if match.result === 'unfinished' && match.id === app.status?.matchId}
+                <span class="live"><StateDot state="recording" />Live</span>
+              {:else}
+                <span class={match.result}>{RESULTS[match.result]}</span>
+              {/if}
               <span class="when">{when(match.startedAt)}</span>
             </span>
             {#if match.stats}
@@ -256,6 +261,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+  }
+
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-strong);
   }
 
   .win {

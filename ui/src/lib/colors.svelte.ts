@@ -5,7 +5,7 @@ import { dress } from './theme';
 
 const KEY = 'theme';
 
-class Colours {
+class Colors {
   now = $state.raw<Theme | null>(null);
 
   show(theme: Theme) {
@@ -27,4 +27,4 @@ class Colours {
   }
 }
 
-export const colours = new Colours();
+export const colors = new Colors();

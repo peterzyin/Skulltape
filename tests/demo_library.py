@@ -110,7 +110,7 @@ def make(folder):
                 startedAt=at + offset, durationMs=duration, bytes=clip.stat().st_size,
                 file=f"clips/{match}/{stem}.mp4", thumbnail=f"clips/{match}/{stem}.jpg",
                 roundFile=f"rounds/{match}/R{number}.mp4", roundStartedAt=at, roundDurationMs=length * 1000,
-                favourite=len(kills) == 5, kept=False, trim=None, keys=f"clips/{match}/{stem}.keys",
+                favorite=len(kills) == 5, kept=False, trim=None, keys=f"clips/{match}/{stem}.keys",
                 mix=[dict(track=t, on=True, gain=1.0) for t in ("game", "voice", "mic")])))
     for file, clip, thumbnail, *_ in made:
         file.unlink(), clip.unlink(), thumbnail.unlink()

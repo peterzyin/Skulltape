@@ -62,12 +62,12 @@
     return { slope, intercept: -threshold * slope, blur: (look.glow.size / 100) * high };
   });
 
-  const colour = $derived.by(() => {
-    if (!look?.colour.on) return null;
+  const color = $derived.by(() => {
+    if (!look?.color.on) return null;
     const { slope, intercept } = levels(look);
     return { slope, intercept, matrix: [...saturation(look).map((row) => [...row, 0, 0]), [0, 0, 0, 1, 0]].flat().map((n) => n.toFixed(5)).join(' ') };
   });
-  const filtered = $derived(splits || sharp > 0 || glow !== null || colour !== null);
+  const filtered = $derived(splits || sharp > 0 || glow !== null || color !== null);
   /**
    * A filter that changes nothing while the picture moves: without one, Windows shows the video on a plane of
    * its own, and one frame in eight is lost whenever its size changes.
@@ -103,13 +103,13 @@
         <feGaussianBlur stdDeviation={glow.blur} />
         <feBlend in2="picture" mode="screen" />
       {/if}
-      {#if colour}
+      {#if color}
         <feComponentTransfer>
-          <feFuncR type="linear" slope={colour.slope[0]} intercept={colour.intercept} />
-          <feFuncG type="linear" slope={colour.slope[1]} intercept={colour.intercept} />
-          <feFuncB type="linear" slope={colour.slope[2]} intercept={colour.intercept} />
+          <feFuncR type="linear" slope={color.slope[0]} intercept={color.intercept} />
+          <feFuncG type="linear" slope={color.slope[1]} intercept={color.intercept} />
+          <feFuncB type="linear" slope={color.slope[2]} intercept={color.intercept} />
         </feComponentTransfer>
-        <feColorMatrix values={colour.matrix} />
+        <feColorMatrix values={color.matrix} />
       {/if}
     </filter>
   {/if}
@@ -136,7 +136,7 @@
     </div>
     {#if look && picture}
       {#if look.vignette.on}<div class="over" style:background={vignetteGradient(look)}></div>{/if}
-      {#if look.flash.on}<div class="over flash" style:background={look.flash.colour} style:opacity={flashed.toFixed(3)}></div>{/if}
+      {#if look.flash.on}<div class="over flash" style:background={look.flash.color} style:opacity={flashed.toFixed(3)}></div>{/if}
       {#if look.frame.bars}
         <div class="bar" style:height="{look.frame.bars / 2}%"></div>
         <div class="bar bottom" style:height="{look.frame.bars / 2}%"></div>

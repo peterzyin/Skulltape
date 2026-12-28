@@ -6,6 +6,7 @@ mod control;
 mod exports;
 mod logs;
 mod motion;
+mod note;
 mod notify;
 mod presets;
 mod system;
@@ -148,6 +149,7 @@ fn start(app: &AppHandle) -> Result<()> {
     let tools = Tools::find()?;
     commands::clear_cache(&paths);
     tray::create(app)?;
+    app.manage(note::Note::default());
     app.manage(notify::Playing::default());
     app.manage(windows::Requested::default());
     app.manage(update::Updates::default());
@@ -159,11 +161,13 @@ fn start(app: &AppHandle) -> Result<()> {
             EngineEvent::Status(s) => {
                 tray::update(&handle, &s);
                 notify::update(&handle, &s);
+                note::prepare(&handle);
                 let _ = handle.emit("status", s);
             }
             EngineEvent::LibraryChanged => {
                 let _ = handle.emit("library-changed", ());
             }
+            EngineEvent::Kept(kept) => note::show(&handle, kept),
         },
     )?;
     tray::update(app, &engine.status());
@@ -201,6 +205,7 @@ pub fn apply(app: &AppHandle, s: &Settings) -> Result<()> {
     let scope = app.asset_protocol_scope();
     scope.allow_directory(&s.folder, true)?;
     scope.allow_directory(state.paths.cache(), true)?;
+    note::prepare(app);
 
     // Not before the setup has shown this setting. And Windows must not start a copy made for development or
     // a test, in place of the installed one.

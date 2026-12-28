@@ -4,9 +4,10 @@
 //   ?clip=missing|broken|no-sound|silent|no-voice|no-mic|mixed   ?source=none   ?export=fails   ?settings=fails   ?slow
 //   ?setup   ?cs2=missing|running   ?mic=none   ?gpu=none   ?voice=none   ?sessions=none
 //   ?effects=<preset name>|none   ?keys=none|off|<preset name>   ?newkeys   ?motion=fails|slow|game   ?presets=many
-//   ?update   ?update=fails|refused|exporting|0.4
+//   ?update   ?update=fails|refused|exporting|0.4   ?check=found|fails
 //   ?montages=<number>   ?kills=none   ?notifications=blocked   ?agent   ?limit=100   ?unsaved   ?theme=<name>|Custom   ?background   ?accent   ?open=<clip id>
-//   ?names=<name>|<name>, for the first clips of the list
+//   ?names=<name>|<name>, for the first clips of the list   ?live, the first match is being played
+//   ?window=note&note=<round>|none
 // `mock` in the console plays what comes from outside: mock.agent(id, { trim }), mock.show(id).
 import type { Backend, PresetKind } from './api';
 import type { Clip } from './bindings/Clip';
@@ -61,7 +62,7 @@ function moreMatches(real: MatchGroup, clipCount: number): MatchGroup[] {
       return {
         ...c, id: `${id}_r${i}`, matchId: id, map, round: 2 + i * 4, kills, mix: c.mix.map((m) => ({ ...m })),
         lateKills: kills.length === 2 ? 1 : 0, startedAt: c.startedAt + shift, roundStartedAt: c.roundStartedAt! + shift,
-        roundFile: n < 2 ? c.roundFile : null, favourite: (n + i) % 4 === 1,
+        roundFile: n < 2 ? c.roundFile : null, favorite: (n + i) % 4 === 1,
       };
     });
     made += clips.length;
@@ -88,6 +89,10 @@ async function demoLibrary(): Promise<MatchGroup[]> {
     if (params.get('kills') === 'none') clip.kills = [];
   }
   const all = [...real, ...moreMatches(real[0], Number(kind) || 4)];
+  if (params.has('live')) {
+    Object.assign(all[0].match, { score: [12, 7], result: 'unfinished' });
+    setStatus({ matchId: all[0].match.id });
+  }
   // Within a match, the newest is the last one.
   const newest = all.flatMap((g) => g.clips.toReversed());
   params.get('names')?.split('|').forEach((name, i) => (newest[i].name = name || null));
@@ -109,8 +114,8 @@ async function allPresets(kind: PresetKind): Promise<Preset[]> {
     ...many.map((n) => ({ name: `Try ${n}`, effects: { keys: { on: true, corners: n, pressedFill: '#ff7ac2' } } })),
   ];
   const own: { name: string; effects: Look }[] = kind === 'keys' ? ownKeys : [
-    { name: 'Friday montage', effects: { zoom: { on: true, amount: 22 }, flash: { on: true, colour: '#ffd9a0' }, vignette: { on: true } } },
-    { name: 'Night, warm and slow', effects: { slow: { on: true }, colour: { on: true, temperature: 28, exposure: 0.25 }, glow: { on: true } } },
+    { name: 'Friday montage', effects: { zoom: { on: true, amount: 22 }, flash: { on: true, color: '#ffd9a0' }, vignette: { on: true } } },
+    { name: 'Night, warm and slow', effects: { slow: { on: true }, color: { on: true, temperature: 28, exposure: 0.25 }, glow: { on: true } } },
     { name: 'The one with a really long name for 2027', effects: { split: { on: true, always: true }, sharpen: { on: true } } },
     ...many.map((n) => ({ name: `Try ${n}`, effects: { zoom: { on: true, amount: n + 24 } } })),
   ];
@@ -229,6 +234,7 @@ let status: Status = {
   state,
   map: playing ? 'de_mirage' : null,
   round: playing ? 14 : null,
+  matchId: null,
   kills: playing ? 2 : 0,
   keeping: false,
   voiceApp: params.get('voice') === 'none' ? null : 'Mumble',
@@ -254,7 +260,7 @@ let settings: Settings = {
   onboarded: !params.has('setup'), cs2Folder: null, voiceApp: params.get('source') === 'none' ? 'none' : 'auto',
   folder: 'D:\\Skulltape', limitGb: Number(params.get('limit')) || null, keepRoundsDays: 7, minKills: 1, beforeMs: 6000, afterMs: 4000,
   recordMic: params.get('source') !== 'none', micDevice: 'default', recordKeys: params.get('keys') !== 'none', width: 1920, height: 1080, fps: 60, bitrateKbps: 30_000,
-  maxBitrateKbps: 50_000, encoder: 'auto', stretch: false, keepHotkey: 'Ctrl+Shift+F9', exportFolder: null,
+  maxBitrateKbps: 50_000, encoder: 'auto', stretch: false, keepHotkey: 'Ctrl+Shift+F9', hotkeyNote: true, exportFolder: null,
   shareLimitMb: 10, startWithWindows: true, checkUpdates: true, notify: true, agentControl: params.has('agent'),
   theme: params.get('theme') ?? 'Graphite', customTheme: { background: params.get('background') ?? '#1b1a26', accent: params.get('accent') ?? '#e0558f' },
   newClipKeys: params.has('newkeys') ? DEFAULTS.keys : null,
@@ -422,7 +428,7 @@ const commands: Record<string, (args: Args) => unknown> = {
   },
   delete_preset: async ({ kind, name }) => (presets[kind] = Promise.resolve((await presets[kind]).filter((p) => !sameName(p.name, name)))),
   import_preset: async ({ kind }) => {
-    const look: Look = kind === 'keys' ? { keys: { on: true, corners: 50, pressedFill: '#2ed3c6', y: 20 } } : { colour: { on: true, saturation: 0, contrast: 25 }, zoom: { on: true } };
+    const look: Look = kind === 'keys' ? { keys: { on: true, corners: 50, pressedFill: '#2ed3c6', y: 20 } } : { color: { on: true, saturation: 0, contrast: 25 }, zoom: { on: true } };
     const preset = { name: 'From a friend', builtIn: false, effects: complete(look) };
     presets[kind] = Promise.resolve([...(await presets[kind]).filter((p) => !sameName(p.name, preset.name)), preset]);
     return preset;
@@ -450,6 +456,13 @@ const commands: Record<string, (args: Args) => unknown> = {
     return id;
   },
   get_update: () => update,
+  check_update: async () => {
+    await wait(900);
+    if (params.get('check') === 'fails') throw 'No answer. Check your connection.';
+    if (params.get('check') === 'found') emit('update', (update = { version: '0.3.0', progress: null, exporting: false }));
+    return update;
+  },
+  get_note: () => (params.has('note') ? { round: Number(params.get('note')) || null } : null),
   install_update: installUpdate,
   update_failed: () => (params.get('update') === 'refused' ? 'The update was not installed. Restart your PC and try again.' : null),
   notifications_allowed: () => params.get('notifications') !== 'blocked',
@@ -464,7 +477,7 @@ const commands: Record<string, (args: Args) => unknown> = {
   },
   open_clips_folder: () => console.info(`Explorer would show ${settings.folder}`),
   quit: () => console.info('Skulltape would quit'),
-  app_info: () => ({ version: '0.1.0' }),
+  app_info: () => ({ version: '0.1.1' }),
   pick_folder: () => 'E:\\Games\\Skulltape',
 };
 
@@ -478,8 +491,8 @@ Object.assign(window, {
   },
 });
 
-let maximised = false;
-let onMaximised = (_: boolean) => {};
+let maximized = false;
+let onMaximized = (_: boolean) => {};
 let mayClose = async () => true;
 
 export const mock: Backend = {
@@ -493,13 +506,13 @@ export const mock: Backend = {
   },
   url: (path) => `/media/${path.split('/').map(encodeURIComponent).join('/')}`,
   window: {
-    minimise: async () => console.info('The window would be minimised'),
-    toggleMaximise: async () => onMaximised((maximised = !maximised)),
+    minimize: async () => console.info('The window would be minimized'),
+    toggleMaximize: async () => onMaximized((maximized = !maximized)),
     close: async () => {
       if (await mayClose()) window.close();
     },
     onClose: (handler) => (mayClose = handler),
-    onMaximised: (handler) => (onMaximised = handler),
+    onMaximized: (handler) => (onMaximized = handler),
     setFullscreen: (on) => (on ? document.documentElement.requestFullscreen() : document.exitFullscreen()),
   },
 };

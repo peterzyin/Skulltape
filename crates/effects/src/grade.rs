@@ -1,8 +1,8 @@
-//! Colour and the shape of the picture as plain formulas.
+//! Color and the shape of the picture as plain formulas.
 use crate::moments::smooth;
-use skulltape_types::effects::{Colour, Shape, Vignette};
+use skulltape_types::effects::{Color, Shape, Vignette};
 
-/// The part of the colour formula that works on each channel alone, and the saturation that mixes them.
+/// The part of the color formula that works on each channel alone, and the saturation that mixes them.
 #[derive(Debug, Clone, Copy)]
 pub struct Grade {
     gain: [f32; 3],
@@ -12,7 +12,7 @@ pub struct Grade {
 }
 
 impl Grade {
-    pub fn new(e: &Colour) -> Self {
+    pub fn new(e: &Color) -> Self {
         let exposure = 2f32.powf(e.exposure / 2.2);
         let white = [
             1.0 + 0.2 * e.temperature / 100.0,
@@ -43,7 +43,7 @@ impl Grade {
     }
 }
 
-/// What the picture is multiplied by at a distance `r` from its centre, which is 1 in the corners.
+/// What the picture is multiplied by at a distance `r` from its center, which is 1 in the corners.
 pub fn vignette(e: &Vignette, r: f64) -> f64 {
     let inner = 0.95 * (1.0 - f64::from(e.size) / 100.0);
     1.0 - f64::from(e.amount) / 100.0 * smooth((r - inner) / (1.0 - inner))

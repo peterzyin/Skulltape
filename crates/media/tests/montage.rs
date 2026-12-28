@@ -18,7 +18,7 @@ use std::{
 
 const FRAME: f64 = 1000.0 / 60.0;
 
-/// 3 s of grey whose brightness is 40 plus the number of the 60th of a second, with a lamp on the right that
+/// 3 s of gray whose brightness is 40 plus the number of the 60th of a second, with a lamp on the right that
 /// goes on at 1.5 s, when a beep of 50 ms comes over a quiet tone.
 fn make(name: &str, (width, height): (u32, u32), fps: u32) -> PathBuf {
     let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("montage-{name}.mp4"));
@@ -62,7 +62,7 @@ struct Made {
     frames: Vec<Vec<u8>>,
     /// Mono.
     sound: Vec<f32>,
-    /// How the colours of each frame are said to be stored.
+    /// How the colors of each frame are said to be stored.
     tags: Vec<String>,
     /// Of every packet of the video in the order they are shown, in seconds.
     times: Vec<f64>,
@@ -331,9 +331,9 @@ fn drawn_and_plain_parts_fit_together() {
 }
 
 #[test]
-fn colours_do_not_depend_on_how_a_clip_stores_them() {
+fn colors_do_not_depend_on_how_a_clip_stores_them() {
     let mix = game();
-    let colour = |name: &str, matrix: &str, tag: &str| {
+    let color = |name: &str, matrix: &str, tag: &str| {
         let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("montage-{name}.mp4"));
         let filter = format!(
             "scale=out_color_matrix={matrix}:out_range=tv,format=yuv420p,\
@@ -346,16 +346,16 @@ fn colours_do_not_depend_on_how_a_clip_stores_them() {
         run(&tools().ffmpeg, &args);
         file
     };
-    let old = colour("601", "bt601", "smpte170m");
-    let new = colour("709", "bt709", "bt709");
-    let untold = colour("untold", "bt709", "unknown");
+    let old = color("601", "bt601", "smpte170m");
+    let new = color("709", "bt709", "bt709");
+    let untold = color("untold", "bt709", "unknown");
     let pieces = [&old, &new, &untold].map(|from| Piece {
         from,
         trim: None,
         mix: &mix,
         look: None,
     });
-    let made = export("colours", &pieces, None);
+    let made = export("colors", &pieces, None);
     whole(&made, 180);
     assert_eq!(made.tags.len(), 180);
     let one = |tags: &String| tags == "tv,bt709,bt709,bt709";
@@ -454,7 +454,7 @@ fn problems_name_the_clip_and_leave_nothing() {
     assert_eq!(says(&[], None), "a montage needs at least one clip");
     assert_eq!(dir.files().len(), 0);
 
-    // A crash leaves files that are recognised later. Ours are in use until then.
+    // A crash leaves files that are recognized later. Ours are in use until then.
     let stop = AtomicBool::new(false);
     thread::scope(|s| {
         let pieces = [good(), good(), good()];

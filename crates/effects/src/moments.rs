@@ -98,7 +98,7 @@ pub fn split(e: &Split, kills: &[f64], t: f64, height: f64) -> f64 {
     f64::from(e.amount) * height / 1080.0 * level
 }
 
-/// Share of the flash's colour, 0 to 1.
+/// Share of the flash's color, 0 to 1.
 pub fn flash(e: &Flash, kills: &[f64], t: f64) -> f64 {
     let length = f64::from(e.length_ms);
     f64::from(e.amount) / 100.0 * largest(kills, t, |d| fall(d, length))

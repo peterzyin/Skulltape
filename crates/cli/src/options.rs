@@ -231,8 +231,8 @@ mod tests {
             Ok(json!(["set_tracks", {"clip": "x", "voice": false, "mic": true}]))
         );
         assert_eq!(
-            args("favourite x on"),
-            Ok(json!(["set_favourite", {"clip": "x", "favourite": true}]))
+            args("favorite x on"),
+            Ok(json!(["set_favorite", {"clip": "x", "favorite": true}]))
         );
         assert_eq!(
             args("montage a b,c --name Best d"),

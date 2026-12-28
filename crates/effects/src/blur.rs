@@ -295,8 +295,8 @@ pub fn draw<'a>(
     let at = |t: &Tap| t.frame as f32 + t.after;
     let first = taps.iter().map(at).fold(f32::MAX, f32::min);
     let last = taps.iter().map(at).fold(f32::MIN, f32::max);
-    let centre: f32 = taps.iter().map(|t| at(t) * t.weight).sum();
-    let home = steps.iter().position(|s| *s == centre.round() as i64);
+    let center: f32 = taps.iter().map(|t| at(t) * t.weight).sum();
+    let home = steps.iter().position(|s| *s == center.round() as i64);
     let home = home.unwrap_or(steps.len().saturating_sub(1));
     // Games repeat a frame now and then. Between the two nothing moves, and nothing can be told apart.
     let far = |p: &Path| {

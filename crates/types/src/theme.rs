@@ -1,4 +1,4 @@
-//! The colours of the windows. A theme is two of them; `ui/src/lib/theme.ts` works out all others.
+//! The colors of the windows. A theme is two of them; `ui/src/lib/theme.ts` works out all others.
 use crate::Settings;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -35,8 +35,8 @@ impl Default for Theme {
 }
 
 /// Red, green and blue of `#rrggbb`.
-pub fn rgb(colour: &str) -> Option<[u8; 3]> {
-    let hex = colour
+pub fn rgb(color: &str) -> Option<[u8; 3]> {
+    let hex = color
         .strip_prefix('#')
         .filter(|h| h.len() == 6 && h.bytes().all(|b| b.is_ascii_hexdigit()))?;
     let n = u32::from_str_radix(hex, 16).ok()?;
@@ -47,12 +47,12 @@ impl Settings {
     /// What a window shows until its page is there.
     pub fn background(&self) -> [u8; 3] {
         let preset = THEMES.iter().find(|(name, ..)| *name == self.theme);
-        let colour = match preset {
+        let color = match preset {
             Some((_, background, _)) => background,
             None if self.theme == CUSTOM => self.custom_theme.background.as_str(),
             None => THEMES[0].1,
         };
-        rgb(colour).unwrap_or([0x1d; 3])
+        rgb(color).unwrap_or([0x1d; 3])
     }
 }
 
@@ -61,7 +61,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn themes_are_colours_and_reach_the_window() {
+    fn themes_are_colors_and_reach_the_window() {
         let list: Vec<_> = THEMES
             .iter()
             .map(|(name, background, accent)| {
@@ -89,7 +89,7 @@ mod tests {
     }
 
     #[test]
-    fn only_whole_colours_count() {
+    fn only_whole_colors_count() {
         for bad in ["", "1d1d1d", "#1d1d1", "#1d1d1g", "#+d1d1d", "red"] {
             assert_eq!(rgb(bad), None, "{bad}");
         }

@@ -5,6 +5,6 @@
     "slow": { "on": true, "speed": 30, "beforeMs": 80, "holdMs": 300, "easeMs": 260 },
     "zoom": { "on": true, "amount": 14, "inMs": 140, "holdMs": 350, "outMs": 500 },
     "glow": { "on": true, "amount": 22 },
-    "colour": { "on": true, "contrast": 10, "saturation": 120 }
+    "color": { "on": true, "contrast": 10, "saturation": 120 }
   }
 }

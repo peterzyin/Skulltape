@@ -327,7 +327,7 @@ impl Recorder {
     }
 
     /// Size of the captured picture, 0 x 0 before its first frame. Keeps its last value while the
-    /// window is minimised, and for about a second after it closed.
+    /// window is minimized, and for about a second after it closed.
     pub fn window_size(&self) -> Result<(u32, u32)> {
         Ok(self.context.runtime().run_with_obs_result(|| unsafe {
             let source = sys::obs_get_source_by_name(WINDOW.as_ptr());

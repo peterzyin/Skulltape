@@ -2,7 +2,7 @@
 //! sharp while the world behind them moves.
 use super::{
     field::{inside, Field, BLOCK},
-    look::{colour, look, Proof, Seen, COLOURS, WAYS},
+    look::{color, look, Proof, Seen, COLORS, WAYS},
     luma::Luma,
     patches::Grid,
     world::World,
@@ -195,32 +195,32 @@ fn stillness(mut stays: Field, mut moves: Field) -> Field {
     Field::new(out, stays.columns, stays.rows)
 }
 
-/// For each colour, from the proof in the blocks around: above 0 it stands still, below it moves.
+/// For each color, from the proof in the blocks around: above 0 it stands still, below it moves.
 #[inline(always)]
 fn leaning(
     blocks: &[Seen],
     (columns, rows): (usize, usize),
     column: usize,
     row: usize,
-) -> [f32; COLOURS] {
+) -> [f32; COLORS] {
     let mut sum = Proof {
-        stays: [0; COLOURS],
-        moves: [0; COLOURS],
+        stays: [0; COLORS],
+        moves: [0; COLORS],
     };
     let mut any = false;
     for r in row.saturating_sub(1)..(row + 2).min(rows) {
         for c in column.saturating_sub(1)..(column + 2).min(columns) {
             let b = &blocks[r * columns + c];
             any |= b.stays > 0.0;
-            for i in 0..COLOURS {
-                sum.stays[i] += b.colours.stays[i];
-                sum.moves[i] += b.colours.moves[i];
+            for i in 0..COLORS {
+                sum.stays[i] += b.colors.stays[i];
+                sum.moves[i] += b.colors.moves[i];
             }
         }
     }
-    let mut out = [0.0; COLOURS];
+    let mut out = [0.0; COLORS];
     if any {
-        for i in 0..COLOURS {
+        for i in 0..COLORS {
             let (s, m) = (f32::from(sum.stays[i]), f32::from(sum.moves[i]));
             // A few pixels of proof are enough.
             out[i] = (s - m) / (s + m).max(128.0);
@@ -268,7 +268,7 @@ fn guess(
     i: &Inputs,
     block: &Seen,
     (column, row): (usize, usize),
-    (known, leaning): ([f32; 4], &[f32; COLOURS]),
+    (known, leaning): ([f32; 4], &[f32; COLORS]),
     (trust, before): ([f32; 4], [f32; 4]),
     hud: &[u8],
     out: &mut [Guess],
@@ -331,8 +331,8 @@ fn guess(
 
             let levels = |d: i16| f32::from(d) / 4.0;
             let alone = levels(block.alone[y][x]);
-            let leaning = leaning[colour(i.a, place)];
-            // What the pixels of its colour do counts where it has not changed itself.
+            let leaning = leaning[color(i.a, place)];
+            // What the pixels of its color do counts where it has not changed itself.
             let unchanged = if alone < 4.0 { 1.0 } else { 0.0 };
             let front = levels(block.front.misfit[y][x]);
             let share = (2.0 * leaning).clamp(0.0, 1.0) * unchanged;

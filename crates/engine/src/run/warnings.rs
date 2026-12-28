@@ -63,11 +63,11 @@ impl Loop {
                 format!("Exports use {exports:.0} GB of your {limit} GB storage limit. Delete some, or raise the limit in Settings."),
             );
         }
-        if clip_budget(limit_gb, exports).is_some_and(|b| self.usage.favourites_bytes > b) {
+        if clip_budget(limit_gb, exports).is_some_and(|b| self.usage.favorites_bytes > b) {
             // The sweep deletes everything else first, new clips too.
             warn(
                 "limit-reached",
-                "Favourites and clips in montages fill your storage limit, so new clips are deleted. Raise the limit in Settings, or remove some of them.".into(),
+                "Favorites and clips in montages fill your storage limit, so new clips are deleted. Raise the limit in Settings, or remove some of them.".into(),
             );
         }
         let Some(game_since) = self.game_since else {
@@ -125,11 +125,11 @@ impl Loop {
             );
         }
         let Some(h) = &r.health else { return out };
-        let minimised = self
+        let minimized = self
             .seen
             .as_ref()
             .and_then(|s| s.game.as_ref())
-            .is_some_and(|g| g.minimised);
+            .is_some_and(|g| g.minimized);
         let launched = game_since.elapsed() > timing.launch;
         let bad = |s: SourceState| matches!(s, SourceState::Missing | SourceState::Failed);
         let silent_mic = h.mic == SourceState::Ok
@@ -138,10 +138,10 @@ impl Loop {
 
         let now = Instant::now();
         let checks = [
-            ("minimised", minimised, "CS2 is minimised, so it is not being recorded."),
+            ("minimized", minimized, "CS2 is minimized, so it is not being recorded."),
             (
                 "no-picture",
-                !minimised && launched && bad(h.picture),
+                !minimized && launched && bad(h.picture),
                 "CS2 is not being recorded. Set it to Fullscreen Windowed.",
             ),
             (

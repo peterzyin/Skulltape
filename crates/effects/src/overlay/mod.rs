@@ -15,7 +15,7 @@ struct Cap {
     drawn: [Option<Sprite>; 2],
 }
 
-/// A part of the canvas. Colours are already multiplied with the opacity, which comes last.
+/// A part of the canvas. Colors are already multiplied with the opacity, which comes last.
 struct Sprite {
     left: usize,
     top: usize,
@@ -173,7 +173,7 @@ impl Overlay {
             if paint.blur > 0.0 {
                 path::blur(&mut cover, width, paint.blur * self.unit, 0.0);
             }
-            let [r, g, b] = paint.colour;
+            let [r, g, b] = paint.color;
             for (out, cover) in pixels.iter_mut().zip(cover).filter(|(_, c)| *c > 0.0) {
                 let a = cover * paint.opacity;
                 over(out, [r * a, g * a, b * a, a]);

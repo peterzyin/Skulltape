@@ -72,7 +72,7 @@ export function frameAt({ times, endMs }: MotionPart, ms: number, before: number
   return i;
 }
 
-/** Neighbours that are alike become one, for the bar in the timeline. */
+/** Neighbors that are alike become one, for the bar in the timeline. */
 export function stretches(parts: MotionPart[], ready: ReadonlySet<string>): { startMs: number; endMs: number; ready: boolean }[] {
   const out: { startMs: number; endMs: number; ready: boolean }[] = [];
   for (const { startMs, endMs, file } of parts) {

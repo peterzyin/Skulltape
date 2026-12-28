@@ -109,8 +109,8 @@ const fn part(key: &'static str, name: &'static str, hint: &'static str) -> Para
     number(key, name, hint, PERCENT, "%")
 }
 
-const fn colour(key: &'static str, name: &'static str) -> Param {
-    other(key, name, "", Kind::Colour)
+const fn color(key: &'static str, name: &'static str) -> Param {
+    other(key, name, "", Kind::Color)
 }
 
 pub(super) const SECTION: Section = section(
@@ -166,16 +166,16 @@ pub(super) const SECTION: Section = section(
             (0.0, 30.0, 1.0),
             "%",
         ),
-        colour("fill", "Fill"),
+        color("fill", "Fill"),
         part("fillOpacity", "Fill opacity", ""),
-        colour("pressedFill", "Pressed fill"),
+        color("pressedFill", "Pressed fill"),
         part("pressedFillOpacity", "Pressed fill opacity", ""),
-        colour("line", "Outline"),
+        color("line", "Outline"),
         part("lineOpacity", "Outline opacity", ""),
-        colour("pressedLine", "Pressed outline"),
+        color("pressedLine", "Pressed outline"),
         part("pressedLineOpacity", "Pressed outline opacity", ""),
         number("lineWidth", "Line width", "", (0.5, 20.0, 0.5), "%"),
-        colour("text", "Letters"),
+        color("text", "Letters"),
         part("textOpacity", "Letters opacity", ""),
         other(
             "autoText",
@@ -183,7 +183,7 @@ pub(super) const SECTION: Section = section(
             "Black or white, whichever can be read.",
             Kind::Switch,
         ),
-        colour("pressedText", "Pressed letters"),
+        color("pressedText", "Pressed letters"),
         part("pressedTextOpacity", "Pressed letters opacity", ""),
         part("shadow", "Shadow", ""),
         number("shadowSize", "Softness", "", (0.0, 40.0, 1.0), "%"),
@@ -274,7 +274,7 @@ pub(super) const SECTION: Section = section(
 );
 
 impl Keys {
-    /// Each key once, and nothing out of reach. The numbers and colours are checked with those of the effects.
+    /// Each key once, and nothing out of reach. The numbers and colors are checked with those of the effects.
     pub(super) fn tidy(&mut self) {
         let mut seen = Vec::new();
         self.hidden.retain(|a| {

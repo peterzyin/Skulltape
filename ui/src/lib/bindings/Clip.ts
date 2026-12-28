@@ -36,7 +36,7 @@ roundFile: string | null,
 /**
  * Wall clock of the round file's first frame.
  */
-roundStartedAt: number | null, roundDurationMs: number | null, favourite: boolean, 
+roundStartedAt: number | null, roundDurationMs: number | null, favorite: boolean, 
 /**
  * Kept with the hotkey.
  */

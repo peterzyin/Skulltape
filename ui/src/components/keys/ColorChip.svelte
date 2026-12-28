@@ -1,13 +1,13 @@
 <script lang="ts">
-  // One colour of the keys with its opacity. A click opens what changes them.
+  // One color of the keys with its opacity. A click opens what changes them.
   import { app } from '../../lib/app.svelte';
   import type { Effects } from '../../lib/bindings/Effects';
   import type { Param, Section, Value } from '../../lib/effects/table';
   import ParamRow from '../effects/ParamRow.svelte';
 
-  let { section, colour, opacity, auto, label, resting }: {
+  let { section, color, opacity, auto, label, resting }: {
     section: Section;
-    colour: Param;
+    color: Param;
     opacity: Param;
     /** Chooses black or white by itself. */
     auto?: Param;
@@ -22,7 +22,7 @@
 
   const look = app.look;
   const values = $derived(look.values.keys as unknown as Record<string, Value>);
-  const now = $derived(values[colour.key] as string);
+  const now = $derived(values[color.key] as string);
   const seen = $derived(values[opacity.key] as number);
   const own = $derived(!auto || values[auto.key] === false);
 
@@ -30,9 +30,9 @@
   let button = $state<HTMLElement>();
   let open = $state(false);
 
-  /** A colour that nobody would see is meant to be seen. */
+  /** A color that nobody would see is meant to be seen. */
   function set(to: string, more = false) {
-    look.patch('keys', { [colour.key]: to, ...(seen < 1 && { [opacity.key]: 100 }), ...(auto && { [auto.key]: false }) }, `keys.${colour.key}`, more);
+    look.patch('keys', { [color.key]: to, ...(seen < 1 && { [opacity.key]: 100 }), ...(auto && { [auto.key]: false }) }, `keys.${color.key}`, more);
   }
 
   /** `#6be36b`, `6be36b` or `#6e6`. */
@@ -66,14 +66,14 @@
         {/each}
       </div>
       <div class="custom">
-        <input type="color" value={now} aria-label="{label}: any colour" oninput={(e) => set(e.currentTarget.value, true)} onchange={() => look.settle()} />
+        <input type="color" value={now} aria-label="{label}: any color" oninput={(e) => set(e.currentTarget.value, true)} onchange={() => look.settle()} />
         <input
           class="field"
           type="text"
           value={now}
           maxlength="9"
           spellcheck="false"
-          aria-label="{label}: colour code"
+          aria-label="{label}: color code"
           onchange={(e) => type(e.currentTarget)}
           onkeydown={(e) => e.key === 'Enter' && type(e.currentTarget)}
         />

@@ -6,7 +6,7 @@ import type { SessionStats } from './bindings/SessionStats';
 import type { Status } from './bindings/Status';
 import { bytes, clipLabel, clipTitle, killsTitle, length, longTime, mapTitle, plural, roundTitle, sentence, skipped, statusTitle, timecode, when } from './format';
 import { keyName } from './keys';
-import { ALL, between, changes, killTimes, moveEnd, neighbour, readFilter, replaceClip, visible, withoutClips } from './library';
+import { ALL, between, changes, killTimes, moveEnd, neighbor, readFilter, replaceClip, visible, withoutClips } from './library';
 import { Saver } from './saver';
 import {
   accelerator, agentCommand, agentConfig, cs2FolderProblem, encoderName, exportsFolder, firstChoices, hotkeyProblem, LIMITS, mergeSettings, problems,
@@ -20,7 +20,7 @@ const clip = (id: string, kills: number, more: Partial<Clip> = {}): Clip => ({
   id, matchId: 'm', name: null, map: 'de_mirage', round: 1, lateKills: 0, startedAt: 1000, durationMs: 10_000, bytes: 1,
   kills: Array.from({ length: kills }, (_, i) => ({ at: 7000 + i * 1000, weapon: 'ak47', headshot: false })),
   file: '', thumbnail: null, roundFile: null, roundStartedAt: null, roundDurationMs: null,
-  favourite: false, kept: false, trim: null, mix: [], effects: null, keys: null, ...more,
+  favorite: false, kept: false, trim: null, mix: [], effects: null, keys: null, ...more,
 });
 const group = (...clips: Clip[]): MatchGroup => ({
   match: { id: 'm', map: 'de_mirage', mode: 'premier', startedAt: 0, score: [13, 9], result: 'win', stats: null },
@@ -59,7 +59,7 @@ describe('format', () => {
   });
   it('says what the recorder does', () => {
     const status: Status = {
-      state: 'recording', map: 'de_mirage', round: 14, kills: 2, keeping: false, voiceApp: null, encoder: null, warnings: [], usedBytes: 0, freeBytes: 0,
+      state: 'recording', map: 'de_mirage', round: 14, matchId: null, kills: 2, keeping: false, voiceApp: null, encoder: null, warnings: [], usedBytes: 0, freeBytes: 0,
     };
     expect(statusTitle(status)).toBe('Recording Mirage R14, 2 kills');
     expect(statusTitle({ ...status, kills: 1, keeping: true })).toBe('Recording Mirage R14, 1 kill, keeping this round');
@@ -100,21 +100,21 @@ describe('format', () => {
 });
 
 describe('library', () => {
-  const groups = [group(clip('a', 1), clip('b', 3, { favourite: true }), clip('c', 2, { lateKills: 1 }))];
+  const groups = [group(clip('a', 1), clip('b', 3, { favorite: true }), clip('c', 2, { lateKills: 1 }))];
   const ids = (g: MatchGroup[]) => g.flatMap((m) => m.clips.map((c) => c.id));
 
   it('shows the newest round first', () => {
-    expect(ids(visible(groups, { minKills: 0, favourites: false }))).toEqual(['c', 'b', 'a']);
+    expect(ids(visible(groups, { minKills: 0, favorites: false }))).toEqual(['c', 'b', 'a']);
   });
   it('counts late kills when filtering', () => {
-    expect(ids(visible(groups, { minKills: 3, favourites: false }))).toEqual(['c', 'b']);
-    expect(ids(visible(groups, { minKills: 0, favourites: true }))).toEqual(['b']);
-    expect(visible(groups, { minKills: 5, favourites: false })).toEqual([]);
+    expect(ids(visible(groups, { minKills: 3, favorites: false }))).toEqual(['c', 'b']);
+    expect(ids(visible(groups, { minKills: 0, favorites: true }))).toEqual(['b']);
+    expect(visible(groups, { minKills: 5, favorites: false })).toEqual([]);
   });
   it('steps through the list', () => {
-    expect(neighbour(groups, 'a', 1)?.id).toBe('b');
-    expect(neighbour(groups, 'c', 1)).toBeUndefined();
-    expect(neighbour(groups, 'gone', 1)?.id).toBe('a');
+    expect(neighbor(groups, 'a', 1)?.id).toBe('b');
+    expect(neighbor(groups, 'c', 1)).toBeUndefined();
+    expect(neighbor(groups, 'gone', 1)?.id).toBe('a');
   });
   it('replaces one clip', () => {
     expect(replaceClip(groups, clip('a', 4))[0].clips.map((c) => c.kills.length)).toEqual([4, 3, 2]);
@@ -127,13 +127,13 @@ describe('library', () => {
     expect([between(groups, 'a', 'c'), between(groups, 'c', 'b'), between(groups, null, 'b'), between(groups, 'gone', 'b')]).toEqual([['a', 'b', 'c'], ['b', 'c'], ['b'], ['b']]);
   });
   it('reads a stored filter, and ignores what it does not know', () => {
-    expect(readFilter('{"minKills":3,"favourites":true}')).toEqual({ minKills: 3, favourites: true });
+    expect(readFilter('{"minKills":3,"favorites":true}')).toEqual({ minKills: 3, favorites: true });
     expect(readFilter('{"minKills":99}')).toEqual(ALL);
     expect([null, '', 'null', '7'].map(readFilter)).toEqual([ALL, ALL, ALL, ALL]);
   });
   it('sees what somebody else changed in a clip', () => {
     const before = clip('a', 1, { mix: [{ track: 'game', on: true, gain: 1 }] });
-    expect(changes(before, { ...before, favourite: true })).toEqual({ file: false, trim: false, mix: false, effects: false });
+    expect(changes(before, { ...before, favorite: true })).toEqual({ file: false, trim: false, mix: false, effects: false });
     expect(changes(before, { ...before, trim: { startMs: 1, endMs: 2 } })).toEqual({ file: false, trim: true, mix: false, effects: false });
     expect(changes(before, { ...before, mix: [{ track: 'game', on: false, gain: 1 }] }).mix).toBe(true);
     expect(changes(before, { ...before, startedAt: 0, durationMs: 11_000 }).file).toBe(true);
@@ -155,32 +155,32 @@ describe('Saver', () => {
   it('saves once after a burst of edits', () => {
     const save = vi.fn(async () => {});
     const saver = new Saver(save);
-    saver.add('a', { favourite: true });
+    saver.add('a', { favorite: true });
     vi.advanceTimersByTime(300);
     saver.add('a', { trim: null });
     vi.advanceTimersByTime(300);
     expect(save).not.toHaveBeenCalled();
     vi.advanceTimersByTime(200);
-    expect(save.mock.calls).toEqual([['a', { favourite: true, trim: null }]]);
+    expect(save.mock.calls).toEqual([['a', { favorite: true, trim: null }]]);
   });
   it('keeps an edit visible until the backend has it', async () => {
     let done = () => {};
     const saver = new Saver(() => new Promise<void>((r) => (done = r)));
-    saver.add('a', { favourite: true });
+    saver.add('a', { favorite: true });
     const saved = saver.flush();
-    expect(saver.apply(clip('a', 1)).favourite).toBe(true);
-    saver.add('a', { favourite: false });
-    expect(saver.apply(clip('a', 1)).favourite).toBe(false);
+    expect(saver.apply(clip('a', 1)).favorite).toBe(true);
+    saver.add('a', { favorite: false });
+    expect(saver.apply(clip('a', 1)).favorite).toBe(false);
     saver.forget('a');
     done();
     await saved;
-    expect(saver.apply(clip('a', 1, { favourite: false })).favourite).toBe(false);
+    expect(saver.apply(clip('a', 1, { favorite: false })).favorite).toBe(false);
   });
   it('keeps waiting edits visible, and forgets those of a deleted clip', () => {
     const save = vi.fn(async () => {});
     const saver = new Saver(save);
-    saver.add('a', { favourite: true });
-    expect(saver.apply(clip('a', 1)).favourite).toBe(true);
+    saver.add('a', { favorite: true });
+    expect(saver.apply(clip('a', 1)).favorite).toBe(true);
     saver.forget('a');
     void saver.flush();
     expect(save).not.toHaveBeenCalled();
@@ -192,7 +192,7 @@ describe('settings', () => {
     onboarded: true, cs2Folder: null, voiceApp: 'auto',
     folder: 'D:\\Skulltape', limitGb: 100, keepRoundsDays: 7, minKills: 1, beforeMs: 6000, afterMs: 4000,
     recordMic: true, micDevice: 'default', recordKeys: false, width: 1920, height: 1080, fps: 60, bitrateKbps: 30_000,
-    maxBitrateKbps: 50_000, encoder: 'auto', stretch: false, keepHotkey: 'Ctrl+Shift+F9', exportFolder: null, shareLimitMb: 10,
+    maxBitrateKbps: 50_000, encoder: 'auto', stretch: false, keepHotkey: 'Ctrl+Shift+F9', hotkeyNote: true, exportFolder: null, shareLimitMb: 10,
     startWithWindows: false, checkUpdates: true, notify: true, agentControl: false,
     theme: 'Graphite', customTheme: { background: '#1b1a26', accent: '#e0558f' }, newClipKeys: null,
   };

@@ -27,7 +27,7 @@ pub fn create(app: &AppHandle) -> Result<()> {
         &[&status, &line()?, &open, &pause, &settings, &line()?, &quit],
     )?;
     TrayIconBuilder::with_id("main")
-        .icon(skull(GREY))
+        .icon(skull(GRAY))
         .tooltip("Skulltape")
         .menu(&menu)
         .show_menu_on_left_click(false)
@@ -70,7 +70,7 @@ pub fn create(app: &AppHandle) -> Result<()> {
     Ok(())
 }
 
-const GREY: [u8; 3] = [0x9a, 0x9a, 0x9a];
+const GRAY: [u8; 3] = [0x9a, 0x9a, 0x9a];
 const RED: [u8; 3] = [0xe5, 0x48, 0x4d];
 const AMBER: [u8; 3] = [0xe8, 0xa3, 0x3d];
 
@@ -86,14 +86,14 @@ fn draw(app: &AppHandle, s: &Status) {
         return;
     };
     let text = describe(s);
-    let colour = match s.state {
+    let color = match s.state {
         RecordingState::Failed => AMBER,
         RecordingState::Recording if s.warnings.is_empty() => RED,
         RecordingState::Recording => AMBER,
-        _ => GREY,
+        _ => GRAY,
     };
     let _ = items.pause.set_checked(s.state == RecordingState::Paused);
-    let next = Some((text.clone(), colour));
+    let next = Some((text.clone(), color));
     let mut shown = items.shown.lock().unwrap();
     if *shown == next {
         return;
@@ -106,7 +106,7 @@ fn draw(app: &AppHandle, s: &Status) {
         None => format!("Skulltape: {text}"),
     };
     let _ = tray.set_tooltip(Some(tip.chars().take(127).collect::<String>()));
-    let _ = tray.set_icon(Some(skull(colour)));
+    let _ = tray.set_icon(Some(skull(color)));
 }
 
 fn describe(s: &Status) -> String {
@@ -122,12 +122,15 @@ fn describe(s: &Status) -> String {
     }
 }
 
-/// The skull of the logo in one colour, readable at tray size on light and dark taskbars.
+/// The skull of the logo in one color, readable on light and dark taskbars.
 fn skull([r, g, b]: [u8; 3]) -> Image<'static> {
     const N: u32 = 32;
     /// Points per pixel and direction, for smooth edges.
-    const FINE: u32 = 4;
-    let point = |at: u32, i: u32| (at as f32 + (i as f32 + 0.5) / FINE as f32) / 2.0;
+    const FINE: u32 = 8;
+    /// The skull is 200 wide in the logo, and leaves one pixel free on both sides here.
+    const SCALE: f32 = 200.0 / (N - 2) as f32;
+    let point =
+        |at: u32, i: u32| (at as f32 + (i as f32 + 0.5) / FINE as f32 - N as f32 / 2.0) * SCALE;
     let mut px = Vec::with_capacity((N * N * 4) as usize);
     for y in 0..N {
         for x in 0..N {
@@ -140,13 +143,22 @@ fn skull([r, g, b]: [u8; 3]) -> Image<'static> {
     Image::new_owned(px, N, N)
 }
 
-/// On a square of 16 by 16, so that the edges fall on whole pixels.
+/// The shapes and measures of ui/src/assets/logo.svg, from the middle of the skull.
 fn in_skull(x: f32, y: f32) -> bool {
-    let x = (x - 8.0).abs(); // both halves are the same
-    let near = |cx: f32, cy: f32, r: f32| (x - cx).hypot(y - cy) < r;
-    let corner = x > 5.5 && !(3.5..8.5).contains(&y);
-    let head =
-        x < 7.0 && (2.0..10.0).contains(&y) && (!corner || near(5.5, y.clamp(3.5, 8.5), 1.5));
-    let jaw = x < 4.5 && (10.0..14.0).contains(&y) && !(x < 1.0 && y > 11.5);
-    (head || jaw) && !near(3.0, 6.0, 2.0)
+    let (x, y) = (x.abs(), y + 129.0); // both halves are the same
+    let corner = (x - 78.0)
+        .max(0.0)
+        .hypot((y - 108.0).abs().max(40.0) - 40.0);
+    let head = corner < 22.0;
+    let jaw = (160.0..212.0).contains(&y) && x < 62.0 - (y - 160.0) * 0.25;
+    // The eye is a reel: a hole with six teeth.
+    let (dx, dy) = (x - 48.0, y - 106.0);
+    let tooth = (0..6).any(|n| {
+        let (sin, cos) = (n as f32 * 60.0).to_radians().sin_cos();
+        (dx * cos + dy * sin).abs() < 5.0 && dx * sin - dy * cos > 22.0
+    });
+    let eye = dx.hypot(dy) < 33.0 && !tooth;
+    let nose = (131.0..155.0).contains(&y) && x < 3.0 + (y - 131.0) * 0.45;
+    let gap = y > 180.0 && (x < 4.5 || (17.5..26.5).contains(&x));
+    (head || jaw) && !(eye || nose || gap)
 }

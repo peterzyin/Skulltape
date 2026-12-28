@@ -32,14 +32,14 @@ describe('the table', () => {
   });
   it('scales with the strength, like the backend', () => {
     let e = withValue(zoomed(20), 'timing', 'strength', 50);
-    e = withValue(withValue(e, 'slow', 'speed', 40), 'colour', 'saturation', 140);
+    e = withValue(withValue(e, 'slow', 'speed', 40), 'color', 'saturation', 140);
     const half = effective(e);
-    expect([half.zoom.amount, half.slow.speed, half.colour.saturation, half.zoom.inMs]).toEqual([10, 70, 120, 80]);
+    expect([half.zoom.amount, half.slow.speed, half.color.saturation, half.zoom.inMs]).toEqual([10, 70, 120, 80]);
     expect(effective(half)).toEqual(half);
     expect(effective(withValue(zoomed(50), 'timing', 'strength', 200)).zoom.amount).toBe(60);
   });
   it('compares what 32 bits make of a number', () => {
-    expect(sameEffects(withValue(DEFAULTS, 'colour', 'exposure', 0.35), withValue(DEFAULTS, 'colour', 'exposure', 0.3499999940395355))).toBe(true);
+    expect(sameEffects(withValue(DEFAULTS, 'color', 'exposure', 0.35), withValue(DEFAULTS, 'color', 'exposure', 0.3499999940395355))).toBe(true);
     expect(sameEffects(null, DEFAULTS)).toBe(true);
     expect(sameEffects(null, zoomed(12))).toBe(false);
   });
@@ -145,7 +145,7 @@ describe('the key overlay', () => {
     expect(names(keys({ case: 'upper' }), log)).toEqual(['W', 'WHEEL DOWN', 'M1']);
     expect(labelOf(keys(), null, 'use')).toBe('');
   });
-  it('writes in black on a light colour', () => {
+  it('writes in black on a light color', () => {
     expect(['#ffffff', '#2f6bdf', '#ffee00', '#ff0000'].map((c) => isLight(rgb(c)))).toEqual([true, false, true, false]);
   });
   it('moves the rows by any amount', () => {

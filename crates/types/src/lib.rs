@@ -122,7 +122,8 @@ pub struct Clip {
     pub round_started_at: Option<u64>,
     #[ts(type = "number | null")]
     pub round_duration_ms: Option<u64>,
-    pub favourite: bool,
+    #[serde(alias = "favourite")]
+    pub favorite: bool,
     /// Kept with the hotkey.
     pub kept: bool,
     /// Marks inside the clip file. Applied on export only.
@@ -200,7 +201,7 @@ pub struct ClipPatch {
     #[serde(deserialize_with = "present", skip_serializing_if = "Option::is_none")]
     #[ts(as = "Option<Option<String>>", optional)]
     pub name: Option<Option<String>>,
-    pub favourite: Option<bool>,
+    pub favorite: Option<bool>,
     pub mix: Option<Vec<TrackMix>>,
     /// `Some(None)` clears the trim.
     #[serde(deserialize_with = "present", skip_serializing_if = "Option::is_none")]
@@ -362,6 +363,8 @@ pub struct Status {
     pub state: RecordingState,
     pub map: Option<String>,
     pub round: Option<u32>,
+    /// The match that is being played. `None` once it was left.
+    pub match_id: Option<String>,
     pub kills: u32,
     /// The hotkey was pressed this round.
     pub keeping: bool,
@@ -373,6 +376,14 @@ pub struct Status {
     pub used_bytes: u64,
     #[ts(type = "number")]
     pub free_bytes: u64,
+}
+
+/// What the hotkey did.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Kept {
+    /// The round that will become a clip. `None` if there was nothing to save.
+    pub round: Option<u32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -409,6 +420,8 @@ pub struct Settings {
     pub stretch: bool,
     /// Tauri accelerator, for example `Ctrl+Shift+F9`. Empty turns it off.
     pub keep_hotkey: String,
+    /// Say over CS2 what the hotkey did.
+    pub hotkey_note: bool,
     /// Where exports and copies go. `None` is `exports` in `folder`.
     pub export_folder: Option<PathBuf>,
     /// Size limit of a copy made for sharing.
@@ -422,7 +435,7 @@ pub struct Settings {
     pub agent_control: bool,
     /// The name of one of `theme::THEMES`, or `theme::CUSTOM`.
     pub theme: String,
-    /// The user's own colours, kept while another theme is in use.
+    /// The user's own colors, kept while another theme is in use.
     pub custom_theme: Theme,
     /// The key overlay that new clips start with, if their keys were recorded.
     pub new_clip_keys: Option<effects::Keys>,
@@ -489,6 +502,7 @@ impl Default for Settings {
             encoder: "auto".into(),
             stretch: false,
             keep_hotkey: "Ctrl+Shift+F9".into(),
+            hotkey_note: true,
             export_folder: None,
             share_limit_mb: 10,
             start_with_windows: true,
@@ -670,6 +684,23 @@ mod tests {
     fn old_settings_files_still_load() {
         let s: Settings = serde_json::from_str(r#"{"minKills":2,"gone":1}"#).unwrap();
         assert_eq!((s.min_kills, s.share_limit_mb), (2, 10));
+    }
+
+    #[test]
+    fn clips_from_before_the_american_spelling_still_load() {
+        let clip: Clip = serde_json::from_str(
+            r##"{"id":"a","matchId":"m","name":null,"map":"de_nuke","round":1,"kills":[],"lateKills":0,"startedAt":0,
+            "durationMs":0,"bytes":0,"file":"a.mp4","thumbnail":null,"roundFile":null,"roundStartedAt":null,
+            "roundDurationMs":null,"favourite":true,"kept":false,"trim":null,"mix":[],"keys":null,
+            "effects":{"flash":{"colour":"#ff8800"},"colour":{"on":true,"contrast":12}}}"##,
+        )
+        .unwrap();
+        let effects = clip.effects.unwrap();
+        assert!(clip.favorite && effects.color.on);
+        assert_eq!(
+            (effects.color.contrast, effects.flash.color.as_str()),
+            (12.0, "#ff8800")
+        );
     }
 
     #[test]

@@ -5,7 +5,7 @@ import type { KeyLog } from '../bindings/KeyLog';
 import type { Shape } from '../bindings/Shape';
 import type { Span } from '../bindings/Span';
 import type { KeyAction } from '../bindings/KeyAction';
-import { colour, cropWidth, fall, flash, hold, shake, split, starts, vignette, zoom } from './formulas';
+import { color, cropWidth, fall, flash, hold, shake, split, starts, vignette, zoom } from './formulas';
 import { block, boxes, light, presses } from './keys';
 import { paints, placed, type Pen } from './keycap';
 import samples from './samples.json';
@@ -43,8 +43,8 @@ describe('the live picture is that of the export', () => {
     for (const s of atKills.split) near(split(look(s.effects), s.t, s.kills, s.height), s.result);
     for (const s of atKills.flash) near(flash(look(s.effects), s.t, s.kills), s.result);
   });
-  it('has the same colours', () => {
-    for (const s of samples.colour) near(colour(look(s.effects), s.rgb as [number, number, number]), s.result);
+  it('has the same colors', () => {
+    for (const s of samples.color) near(color(look(s.effects), s.rgb as [number, number, number]), s.result);
     for (const s of samples.vignette) near(vignette(look(s.effects), s.r), s.result);
   });
   it('runs slower at the same places', () => {
@@ -74,7 +74,7 @@ describe('the live picture is that of the export', () => {
     for (const s of samples.keys.paints) {
       const { keys } = look(s.effects);
       const box = boxes(keys)[s.key];
-      const parts = paints(keys, box, 'Ab', s.level, pen).map((p) => [...p.colour, p.opacity, p.blur]);
+      const parts = paints(keys, box, 'Ab', s.level, pen).map((p) => [...p.color, p.opacity, p.blur]);
       expect(parts.length).toBe(s.result.paints.length);
       near({ place: placed(keys, box, s.level), paints: parts }, s.result);
     }

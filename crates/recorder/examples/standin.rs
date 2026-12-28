@@ -42,7 +42,7 @@ fn take_due(at: &mut Option<Instant>) -> bool {
 struct App {
     end: Option<Instant>,
     show: Option<Instant>,
-    minimise: Option<Instant>,
+    minimize: Option<Instant>,
     restore: Option<Instant>,
     freeze: Option<Instant>,
     frozen: bool,
@@ -83,7 +83,7 @@ impl ApplicationHandler for App {
         if take_due(&mut self.show) {
             window.set_visible(true);
         }
-        if take_due(&mut self.minimise) {
+        if take_due(&mut self.minimize) {
             window.set_minimized(true);
         }
         if take_due(&mut self.restore) {
@@ -167,7 +167,7 @@ fn main() {
     let mut app = App {
         end: after("--secs"),
         show: after("--show-after"),
-        minimise: after("--minimise-after"),
+        minimize: after("--minimize-after"),
         restore: after("--restore-after"),
         freeze: after("--freeze-after"),
         frozen: false,

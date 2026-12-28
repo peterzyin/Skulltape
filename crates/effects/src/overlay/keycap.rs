@@ -9,10 +9,10 @@ use skulltape_types::{
     keys::{KeyAction, KeyLog},
 };
 
-/// A shape in one colour. With `blur` (in units) it is a glow.
+/// A shape in one color. With `blur` (in units) it is a glow.
 pub struct Paint {
     pub path: Path,
-    pub colour: [f32; 3],
+    pub color: [f32; 3],
     pub opacity: f32,
     pub blur: f64,
 }
@@ -100,12 +100,12 @@ fn arrow(middle: (f64, f64), way: (f64, f64), size: f64, bold: bool) -> Path {
     Path::polygon(&all)
 }
 
-/// Dark writing on a light colour.
+/// Dark writing on a light color.
 fn is_light(c: [f32; 3]) -> bool {
     0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.45
 }
 
-fn colour(text: &str) -> [f32; 3] {
+fn color(text: &str) -> [f32; 3] {
     rgb(text).unwrap_or_default().map(|c| f32::from(c) / 255.0)
 }
 
@@ -162,12 +162,12 @@ pub fn paints(e: &Keys, k: &KeyBox, label: &str, level: f64, fonts: &[FontRef; 2
         Path::rounded(x + by, y + by + down, w - 2.0 * by, h - 2.0 * by, round)
     };
 
-    let (fill, pressed) = (colour(&e.fill), colour(&e.pressed_fill));
-    let text = colour(&e.text);
+    let (fill, pressed) = (color(&e.fill), color(&e.pressed_fill));
+    let text = color(&e.text);
     let pressed_text = if !e.auto_text {
-        colour(&e.pressed_text)
+        color(&e.pressed_text)
     } else if e.pressed_fill_opacity >= FAINT && is_light(pressed) {
-        colour("#0b0d10")
+        color("#0b0d10")
     } else {
         [1.0; 3]
     };
@@ -197,12 +197,12 @@ pub fn paints(e: &Keys, k: &KeyBox, label: &str, level: f64, fonts: &[FontRef; 2
     };
 
     let mut all = Vec::new();
-    let mut add = |path: Path, colour, percent: f32, share: f32, blur| {
+    let mut add = |path: Path, color, percent: f32, share: f32, blur| {
         let opacity = percent / 100.0 * share;
         if opacity > 0.002 {
             all.push(Paint {
                 path,
-                colour,
+                color,
                 opacity,
                 blur,
             });
@@ -213,8 +213,8 @@ pub fn paints(e: &Keys, k: &KeyBox, label: &str, level: f64, fonts: &[FontRef; 2
         Some(writing) => Some((writing.clone(), pressed_text)),
         None => None,
     };
-    if let Some((path, colour)) = glow {
-        add(path, colour, e.glow, on, part(e.glow_size));
+    if let Some((path, color)) = glow {
+        add(path, color, e.glow, on, part(e.glow_size));
     }
     if depth > 0.0 {
         let lift = depth * 0.4;
@@ -239,10 +239,10 @@ pub fn paints(e: &Keys, k: &KeyBox, label: &str, level: f64, fonts: &[FontRef; 2
             empty()
         })
     };
-    add(ring(), colour(&e.line), e.line_opacity, off, 0.0);
+    add(ring(), color(&e.line), e.line_opacity, off, 0.0);
     add(
         ring(),
-        colour(&e.pressed_line),
+        color(&e.pressed_line),
         e.pressed_line_opacity,
         on,
         0.0,
@@ -275,7 +275,7 @@ fn write(e: &Keys, text: &str, at: (f64, f64), room: f64, fonts: &[FontRef; 2]) 
     };
     let wide = letters.iter().map(|(f, c)| width(f, *c)).sum::<f64>() + space * gaps;
     let size = size.min(room.max(0.05) / wide.max(0.01));
-    // The capitals must look centred.
+    // The capitals must look centered.
     let base = at.1 + capital(&fonts[0]) * size / 2.0;
     let mut x = at.0 - wide * size / 2.0;
     let mut path = Path::default();

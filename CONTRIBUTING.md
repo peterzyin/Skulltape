@@ -28,8 +28,8 @@ Small, focused changes are easiest to review. For something large, open an issue
 | A share size | `ExportRequest::limit_mb` and `Settings::share_limit_mb` in `crates/types`; the choices are in `ui/`, the encoding in `crates/media/src/export.rs` |
 | An effect | [docs/EFFECTS.md](docs/EFFECTS.md) says how. Its values go into `TABLE` in `crates/types/src/effects.rs`, and the panel, presets and agents follow |
 | A preset | One file in `crates/types/presets` and its line in `effects::built_in`, or for the key overlay in `key-presets` and `effects::built_in_keys`. The app saves the same files |
-| A theme | One line in `THEMES`, `crates/types/src/theme.rs`: a background and an accent. `ui/src/lib/theme.ts` works out the other colours |
-| A colour in the window | A name in `:root` of `ui/src/app.css` and how it follows from a theme in `themeVars`. A test checks that both know it |
+| A theme | One line in `THEMES`, `crates/types/src/theme.rs`: a background and an accent. `ui/src/lib/theme.ts` works out the other colors |
+| A color in the window | A name in `:root` of `ui/src/app.css` and how it follows from a theme in `themeVars`. A test checks that both know it |
 | A weapon | Its name in `ui/src/lib/weapons.ts` and its icon in `ui/src/assets/cs2`, which a test checks |
 | An agent operation | Add an entry to `ops::OPS` in `crates/control`, which both the command line and the MCP server show; describe it in [docs/AGENTS-INTERFACE.md](docs/AGENTS-INTERFACE.md). It must not delete, change settings, update Skulltape or send anything |
 | A setting | `Settings` and its `Default` in `crates/types`, `cargo test -p skulltape-types`, then the settings window and `ui/src/lib/settings.ts` |
@@ -98,7 +98,7 @@ Commit changes to `ui/src/lib/bindings/` together with the type change that caus
   `hint`. Only what can cost clips, FPS or privacy stays visible.
 - Small files. No new dependency without a real reason.
 - Assume nothing about one PC: drives, folders, graphics card, microphone, voice app.
-- Do not copy or translate code from projects whose licence does not allow it here. One is
+- Do not copy or translate code from projects whose license does not allow it here. One is
   [Segra](https://github.com/Segergren/Segra) (GPL 2), another recorder: we studied how it behaves and used none of its code.
 
 ## Reporting a bug
@@ -108,7 +108,7 @@ Use **Copy diagnostics** (Help menu, or Settings) and paste it into a
 what happened. It leaves out user and PC names, Steam IDs and tokens, but read it before you post it. Do not
 attach recordings or game data logs that hold other people's voices, names or Steam IDs.
 
-## Licence of contributions
+## License of contributions
 
 Contributions are under GPL-3.0-only; sign your commits off with `git commit -s` to say you may give them
 under it.

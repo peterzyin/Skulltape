@@ -5,7 +5,7 @@
   import type { Kill } from '../lib/bindings/Kill';
   import { length, timecode } from '../lib/format';
   import { ICONS } from '../lib/icons';
-  import { spread } from '../lib/player/logic';
+  import { beforeKill, spread } from '../lib/player/logic';
   import { follow } from '../lib/pointer';
   import { killTitle } from '../lib/weapons';
   import GameIcon from './GameIcon.svelte';
@@ -72,7 +72,7 @@
           title="{name}, {timecode(time)}"
           aria-label="Kill: {name}, {timecode(time)}"
           onpointerdown={(e) => e.stopPropagation()}
-          onclick={() => app.seekTo(time)}
+          onclick={() => app.seekTo(beforeKill(time))}
         >
           <GameIcon url={ICONS[headshot ? 'kill_headshot' : 'kill']} height={16} />
         </button>

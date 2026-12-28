@@ -24,7 +24,7 @@
   </div>
   {#if status?.state === 'paused'}<CommandButton id="pause" look="plain" label="Resume" />{/if}
   <div class="end">
-    <UpdateButton />
+    <UpdateButton offer={app.update} exporting={app.jobRunning} install={() => app.installUpdate()} />
     <CommandButton id="sidebar" icon="sidebar" />
     <CommandButton id="settings" icon="gear" />
     <WindowButtons closeHint="Close to tray" />

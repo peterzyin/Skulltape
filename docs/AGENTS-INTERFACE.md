@@ -53,14 +53,14 @@ MCP 2026-07-28, and 2025-11-25, 2025-06-18 and 2024-11-05 for clients that open 
 | MCP tool | Command | Does |
 |---|---|---|
 | `status` | `status` | Recording state, map, warnings, number of clips, disk space |
-| `list_clips` | `list` | Clips, newest first; by name, map, kills, headshots, weapon, favourites, date |
+| `list_clips` | `list` | Clips, newest first; by name, map, kills, headshots, weapon, favorites, date |
 | `get_clip` | `get` | Kills with their second, match, trim, tracks, how far it can be extended, file |
 | `clip_frame` | `frame` | A picture at a given second |
 | `trim_clip` | `trim` | Sets the trim by kills or by seconds, or clears it |
 | `extend_clip` | `extend` | Makes the clip longer from the full round, while that is kept |
 | `set_tracks` | `tracks` | Game, voice and microphone on or off, and their volume |
 | `rename_clip` | `rename` | Names a clip in the app and its exports, or takes the name away. Answers with the name from before |
-| `set_favourite` | `favourite` | Marks a favourite, or not |
+| `set_favorite` | `favorite` | Marks a favorite, or not |
 | `list_effects` | `presets` | The presets of effects and of the key overlay, and every effect with its values and limits |
 | `set_effects` | `effects` | Sets the effects of a clip: a preset, a look for the key overlay, single values, or none |
 | `export_clip` | `export` | Writes a new file with trim, tracks and effects, under a size limit or in original quality; can put it on the clipboard |

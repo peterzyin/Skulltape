@@ -85,7 +85,7 @@ describe('what to make', () => {
     expect(nextPart(parts, new Set(), 0, { startMs: 1200, endMs: 2500 })).toBe(1);
     expect(nextPart(parts, new Set(['1000']), 0, { startMs: 1200, endMs: 2500 })).toBe(-1);
   });
-  it('makes one line of neighbours', () => {
+  it('makes one line of neighbors', () => {
     expect(stretches(parts, new Set())).toEqual([{ startMs: 0, endMs: 2000, ready: false }, { startMs: 3000, endMs: 4000, ready: false }]);
     expect(stretches(parts, new Set(['0'])).map((s) => s.ready)).toEqual([true, false, false]);
   });

@@ -40,6 +40,8 @@ struct State {
     found: Option<Update>,
     /// A request is on its way.
     asking: bool,
+    /// The user has asked, so what was found is shown also with the setting off.
+    by_hand: bool,
     /// When we last had an answer or gave up, and whether it worked.
     asked: Option<(Instant, bool)>,
     /// 0 to 1 from the click on.
@@ -168,9 +170,13 @@ pub fn start(app: &AppHandle) {
     let app = app.clone();
     let started = Instant::now();
     thread::spawn(move || {
-        thread::sleep(FIRST);
-        clean();
+        let mut cleaned = false;
         loop {
+            // Not while the user's own click has a new one on its way.
+            if !cleaned && started.elapsed() >= FIRST && state(&app).progress.is_none() {
+                clean();
+                cleaned = true;
+            }
             look(&app, started);
             show(&app);
             thread::sleep(Duration::from_secs(1));
@@ -198,7 +204,10 @@ fn look(app: &AppHandle, started: Instant) {
     }
     if !now.wanted {
         // Switched on again, it asks at once.
-        (s.found, s.asked) = (None, None);
+        s.asked = None;
+        if !s.by_hand {
+            s.found = None;
+        }
         return;
     }
     let asked = s.asked.map(|(at, worked)| (at.elapsed(), worked));
@@ -208,26 +217,50 @@ fn look(app: &AppHandle, started: Instant) {
     s.asking = true;
     drop(s);
     let app = app.clone();
-    async_runtime::spawn(async move {
-        let answer = match updater(&app) {
-            Ok(updater) => updater.check().await,
-            Err(e) => Err(e),
-        };
-        let mut s = state(&app);
-        s.asking = false;
-        s.asked = Some((Instant::now(), answer.is_ok()));
-        match answer {
-            Ok(found) => {
-                let version = found.as_ref().map(|u| u.version.as_str());
-                info!("newest version: {}", version.unwrap_or("this one"));
-                // The download that runs keeps what it began with.
-                if s.progress.is_none() {
-                    s.found = found;
-                }
+    async_runtime::spawn(async move { ask(&app).await });
+}
+
+/// False when there was no answer.
+async fn ask(app: &AppHandle) -> bool {
+    let answer = match updater(app) {
+        Ok(updater) => updater.check().await,
+        Err(e) => Err(e),
+    };
+    let worked = answer.is_ok();
+    let mut s = state(app);
+    s.asking = false;
+    s.asked = Some((Instant::now(), worked));
+    match answer {
+        Ok(found) => {
+            let version = found.as_ref().map(|u| u.version.as_str());
+            info!("newest version: {}", version.unwrap_or("this one"));
+            // The download that runs keeps what it began with.
+            if s.progress.is_none() {
+                s.found = found;
             }
-            Err(e) => warn!("could not ask for a newer version: {e}"),
         }
-    });
+        Err(e) => warn!("could not ask for a newer version: {e}"),
+    }
+    worked
+}
+
+/// The user asks, whatever the setting says. None when this is the newest version.
+pub async fn check(app: &AppHandle) -> Result<Option<UpdateOffer>> {
+    if !configured(config(app)) || installed_in().is_none() {
+        bail!("This copy does not update itself.");
+    }
+    if now(app).game {
+        bail!("Close CS2 to check.");
+    }
+    {
+        let mut s = state(app);
+        (s.asking, s.by_hand) = (true, true);
+    }
+    if !ask(app).await {
+        bail!("No answer. Check your connection.");
+    }
+    show(app);
+    Ok(offered(app))
 }
 
 fn updater(app: &AppHandle) -> std::result::Result<Updater, Error> {
@@ -247,23 +280,23 @@ fn updater(app: &AppHandle) -> std::result::Result<Updater, Error> {
 
 pub fn offered(app: &AppHandle) -> Option<UpdateOffer> {
     let now = now(app);
-    let s = state(app);
-    offer(
-        now,
-        s.found.as_ref().map(|u| u.version.as_str()),
-        s.progress,
-    )
+    current(&state(app), now)
+}
+
+fn current(s: &State, now: Now) -> Option<UpdateOffer> {
+    let now = Now {
+        wanted: now.wanted || s.by_hand,
+        ..now
+    };
+    let version = s.found.as_ref().map(|u| u.version.as_str());
+    offer(now, version, s.progress)
 }
 
 /// Tells the window, if anything has changed.
 fn show(app: &AppHandle) {
     let now = now(app);
     let mut s = state(app);
-    let next = offer(
-        now,
-        s.found.as_ref().map(|u| u.version.as_str()),
-        s.progress,
-    );
+    let next = current(&s, now);
     if s.shown != next {
         s.shown = next;
         let _ = app.emit("update", &s.shown);

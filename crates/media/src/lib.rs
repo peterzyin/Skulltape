@@ -78,8 +78,8 @@ struct Info {
     audio_streams: usize,
     /// Frames per second, as a fraction like `60/1`.
     rate: (u32, u32),
-    /// Says how its colours are stored. Without it, players take the matrix for HD, and so do we.
-    knows_colours: bool,
+    /// Says how its colors are stored. Without it, players take the matrix for HD, and so do we.
+    knows_colors: bool,
     /// Name of every video and audio stream, in the order `-map 0:v -map 0:a` writes them.
     names: Vec<Option<String>>,
 }
@@ -90,9 +90,9 @@ impl Info {
         (self.video_start - self.file_start + offset).max(0.0)
     }
 
-    /// Of its colours, for the filter `scale`.
+    /// Of its colors, for the filter `scale`.
     fn matrix(&self) -> &'static str {
-        if self.knows_colours {
+        if self.knows_colors {
             "auto"
         } else {
             "bt709"
@@ -126,7 +126,7 @@ fn inspect(tools: &Tools, file: &Path) -> Result<Info> {
         height: video.and_then(|v| v["height"].as_u64()).unwrap_or(0) as u32,
         audio_streams: of_type("audio").count(),
         rate: video.map_or((60, 1), rate),
-        knows_colours: video
+        knows_colors: video
             .and_then(|v| v["color_space"].as_str())
             .is_some_and(|c| c != "unknown"),
         names: of_type("video")

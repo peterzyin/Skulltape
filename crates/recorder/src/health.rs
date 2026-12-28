@@ -97,7 +97,7 @@ impl Monitor {
         Ok(Some(health))
     }
 
-    /// Updates `picture` and returns the size to report: 0 x 0 when missing or minimised.
+    /// Updates `picture` and returns the size to report: 0 x 0 when missing or minimized.
     fn check_picture(&mut self, size: (u32, u32)) -> (u32, u32) {
         // SAFETY: these accept any value, also the handle of a window that is gone.
         let usable = unsafe { IsWindow(self.window) != 0 && IsWindowVisible(self.window) != 0 };

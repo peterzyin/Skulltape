@@ -26,8 +26,8 @@ pub struct Usage {
     pub used_bytes: u64,
     /// The part in the library's own `exports` folder, which only the user cleans up.
     pub exports_bytes: u64,
-    /// The part that is clips the sweep never deletes: favourites, and those in a montage.
-    pub favourites_bytes: u64,
+    /// The part that is clips the sweep never deletes: favorites, and those in a montage.
+    pub favorites_bytes: u64,
     pub free_bytes: u64,
 }
 
@@ -40,7 +40,7 @@ pub fn clip_budget(limit_gb: Option<u32>, exports_bytes: u64) -> Option<u64> {
 
 impl Library {
     /// Removes full rounds older than `keep_rounds_days`. Then, while over the `clip_budget`, the oldest
-    /// full rounds and after them the oldest clips, but never a favourite clip or one in a montage, and never
+    /// full rounds and after them the oldest clips, but never a favorite clip or one in a montage, and never
     /// an export. A file in use stays for next time.
     pub fn sweep(&self, now: u64, settings: &Settings) -> Result<Sweep> {
         // With the drive unplugged every file looks deleted.
@@ -78,7 +78,7 @@ impl Library {
             if used <= limit {
                 break;
             }
-            if state.clips[id].favourite || in_montages.contains(id) {
+            if state.clips[id].favorite || in_montages.contains(id) {
                 continue;
             }
             let before = clip_bytes(&state);
@@ -121,12 +121,12 @@ impl Library {
         let exports_bytes = self.exports_bytes();
         let state = self.lock();
         let in_montages = clips_used(&state);
-        let stays = |c: &&Clip| c.favourite || in_montages.contains(&c.id);
-        let favourites = state.clips.values().filter(stays);
+        let stays = |c: &&Clip| c.favorite || in_montages.contains(&c.id);
+        let favorites = state.clips.values().filter(stays);
         Usage {
             used_bytes: clip_bytes(&state) + exports_bytes,
             exports_bytes,
-            favourites_bytes: favourites.map(|c| file_size(&c.file)).sum(),
+            favorites_bytes: favorites.map(|c| file_size(&c.file)).sum(),
             free_bytes: free_bytes(&self.folder),
         }
     }

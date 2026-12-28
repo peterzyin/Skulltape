@@ -22,7 +22,7 @@ const KILL: u64 = 1500;
 /// Wall clock of the first frame.
 const STARTED: u64 = 1_700_000_000_000;
 
-/// 3 s of a grey picture whose brightness is 40 plus the number of the frame, so that a frame says which one
+/// 3 s of a gray picture whose brightness is 40 plus the number of the frame, so that a frame says which one
 /// it is, with a bright square in the middle and a lamp on the right that goes on at the kill. The game track beeps for 50 ms at the kill, over a quiet tone.
 fn make(name: &str, fps: u32, tracks: usize) -> PathBuf {
     let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("{name}.mp4"));
@@ -374,15 +374,15 @@ fn the_player_gets_the_blur_in_parts() {
     let mut e = Effects::default();
     e.blur.on = true;
     // Drawn by the player itself.
-    e.colour.on = true;
-    e.colour.saturation = 0.0;
+    e.color.on = true;
+    e.color.saturation = 0.0;
     let (plan, all) = parts("parts", source(), &e, 0..3);
     assert_eq!(plan.parts.len(), 3);
     for (i, part) in plan.parts.iter().enumerate() {
         assert_eq!(part.span, (i as f64 * 1000.0, (i + 1) as f64 * 1000.0));
         assert_eq!(part.times.len(), 60);
         for (time, frame) in part.times.iter().zip(&all[i]) {
-            // Against the first one, which can only be the beginning: colours come back one darker.
+            // Against the first one, which can only be the beginning: colors come back one darker.
             close(number(frame) - number(&all[0][0]), time * 0.06, 1.01);
         }
     }
@@ -406,8 +406,8 @@ fn slow_motion_only_renews_its_own_parts() {
     };
     let plain = keys(&e);
     assert_eq!(plain, keys(&e));
-    e.colour.on = true;
-    assert_eq!(plain, keys(&e), "the player draws the colours");
+    e.color.on = true;
+    assert_eq!(plain, keys(&e), "the player draws the colors");
     e.slow.on = true;
     e.slow.before_ms = 100.0;
     e.slow.hold_ms = 100.0;

@@ -93,7 +93,8 @@ effect!(Flash {
     on: bool = false,
     amount: f32 = 35.0,
     length_ms: f32 = 140.0,
-    colour: String = "#ffffff".into(),
+    #[serde(alias = "colour")]
+    color: String = "#ffffff".into(),
 });
 effect!(Shake {
     on: bool = false,
@@ -110,7 +111,7 @@ effect!(Split {
     /// All the time instead of on kills.
     always: bool = false,
 });
-effect!(Colour {
+effect!(Color {
     on: bool = false,
     /// Stops.
     exposure: f32 = 0.0,
@@ -151,7 +152,8 @@ effect!(
         shake: Shake = Shake::default(),
         flash: Flash = Flash::default(),
         split: Split = Split::default(),
-        colour: Colour = Colour::default(),
+        #[serde(alias = "colour")]
+        color: Color = Color::default(),
         glow: Glow = Glow::default(),
         sharpen: Sharpen = Sharpen::default(),
         vignette: Vignette = Vignette::default(),
@@ -196,7 +198,7 @@ pub enum Kind {
     },
     Switch,
     /// `#rrggbb`
-    Colour,
+    Color,
     Choice {
         /// Value and name.
         options: &'static [(&'static str, &'static str)],
@@ -409,12 +411,12 @@ pub const TABLE: &[Section] = &[
     section(
         "flash",
         "Flash",
-        "A flash of colour on each kill.",
+        "A flash of color on each kill.",
         (true, true),
         &[
             amount("amount", "Amount", "", PERCENT, "%", 0.0),
             number("lengthMs", "Length", "", (20.0, 1000.0, 10.0), "ms"),
-            other("colour", "Colour", "", Kind::Colour),
+            other("color", "Color", "", Kind::Color),
         ],
     ),
     section(
@@ -434,9 +436,9 @@ pub const TABLE: &[Section] = &[
         ],
     ),
     section(
-        "colour",
-        "Colour",
-        "Changes the colours of the whole clip.",
+        "color",
+        "Color",
+        "Changes the colors of the whole clip.",
         (true, false),
         &[
             amount("exposure", "Exposure", "", (-2.0, 2.0, 0.05), "", 0.0),
@@ -604,9 +606,9 @@ impl Effects {
                         .map(|v| json!(v))
                         .ok_or(format!("a number from {min} to {max}")),
                     Kind::Switch => truth.map(Value::from).ok_or("on or off".into()),
-                    Kind::Colour => rgb(text)
+                    Kind::Color => rgb(text)
                         .map(|_| text.into())
-                        .ok_or("a colour such as #ff8800".into()),
+                        .ok_or("a color such as #ff8800".into()),
                     Kind::Choice { options } => options
                         .iter()
                         .find(|(value, name)| [plain(value), plain(name)].contains(&plain(text)))
@@ -650,19 +652,19 @@ impl Effects {
                     let number = v.as_f64().or(default[s.key][p.key].as_f64());
                     *v = json!(change(number.unwrap_or(0.0) as f32, min, max, neutral));
                 }
-                Kind::Colour if rgb(v.as_str().unwrap_or_default()).is_none() => {
+                Kind::Color if rgb(v.as_str().unwrap_or_default()).is_none() => {
                     *v = default[s.key][p.key].clone();
                 }
                 _ => {}
             }
         }
-        serde_json::from_value(value).expect("only numbers and colours changed")
+        serde_json::from_value(value).expect("only numbers and colors changed")
     }
 }
 
 /// `#rrggbb`
-pub fn rgb(colour: &str) -> Option<[u8; 3]> {
-    let hex = colour
+pub fn rgb(color: &str) -> Option<[u8; 3]> {
+    let hex = color
         .strip_prefix('#')
         .filter(|h| h.len() == 6 && h.is_ascii())?;
     let part = |i| u8::from_str_radix(&hex[i..i + 2], 16).ok();
@@ -778,7 +780,7 @@ mod tests {
                     }
                     Kind::Switch => assert!(v.is_boolean(), "{name}"),
                     Kind::Keys | Kind::Moves => assert!(v.is_array(), "{name}"),
-                    Kind::Colour => assert!(rgb(v.as_str().unwrap()).is_some(), "{name}"),
+                    Kind::Color => assert!(rgb(v.as_str().unwrap()).is_some(), "{name}"),
                     Kind::Choice { options } => {
                         for (option, _) in options {
                             let mut e = defaults.clone();
@@ -799,12 +801,12 @@ mod tests {
     #[test]
     fn values_from_outside_are_limited() {
         let e: Effects = serde_json::from_str(
-            r#"{"zoom":{"on":true,"amount":9999},"flash":{"colour":"red; x"},"new":1}"#,
+            r#"{"zoom":{"on":true,"amount":9999},"flash":{"color":"red; x"},"new":1}"#,
         )
         .unwrap();
         let e = e.checked();
         assert_eq!((e.zoom.amount, e.zoom.in_ms), (60.0, 80.0));
-        assert_eq!(e.flash.colour, "#ffffff");
+        assert_eq!(e.flash.color, "#ffffff");
         let mut e = Effects::default();
         e.shake.amount = f32::NAN;
         assert_eq!(e.checked().shake.amount, Shake::default().amount);
@@ -816,13 +818,13 @@ mod tests {
         e.timing.strength = 50.0;
         e.zoom.amount = 20.0;
         e.slow.speed = 40.0;
-        e.colour.saturation = 140.0;
+        e.color.saturation = 140.0;
         let half = e.effective();
         assert_eq!(
             (
                 half.zoom.amount,
                 half.slow.speed,
-                half.colour.saturation,
+                half.color.saturation,
                 half.zoom.in_ms
             ),
             (10.0, 70.0, 120.0, 80.0)
@@ -838,7 +840,7 @@ mod tests {
             ("zoom.in_ms", "120 ms"),
             ("Slow.sound", "keep pitch"),
             ("frame.shape", "9:16"),
-            ("flash.colour", "#FF8800"),
+            ("flash.color", "#FF8800"),
             ("blur.samples", "20"),
             ("keys.hidden", "use altFire use"),
             ("keys.moved", "forward 0 -20; jump 10 0 9999"),
@@ -851,7 +853,7 @@ mod tests {
         assert!(e.keys.moved.is_empty());
         assert!(e.zoom.on && e.zoom.in_ms == 120.0 && e.slow.sound == SlowSound::KeepPitch);
         assert_eq!(
-            (e.frame.shape, e.flash.colour.as_str()),
+            (e.frame.shape, e.flash.color.as_str()),
             (Shape::Vertical, "#FF8800")
         );
         for (name, text, says) in [

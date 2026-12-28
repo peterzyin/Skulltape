@@ -5,7 +5,11 @@ import type { Warning } from "./Warning";
 /**
  * Event `status`, and the answer to `get_status`.
  */
-export type Status = { state: RecordingState, map: string | null, round: number | null, kills: number, 
+export type Status = { state: RecordingState, map: string | null, round: number | null, 
+/**
+ * The match that is being played. `None` once it was left.
+ */
+matchId: string | null, kills: number, 
 /**
  * The hotkey was pressed this round.
  */

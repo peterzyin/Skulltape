@@ -15,7 +15,7 @@ export type NumberParam = Named & {
   neutral: number | null;
 };
 type ChoiceParam = Named & { kind: 'choice'; options: [string, string][] };
-export type Param = NumberParam | ChoiceParam | (Named & { kind: 'switch' | 'colour' | 'keys' | 'moves' });
+export type Param = NumberParam | ChoiceParam | (Named & { kind: 'switch' | 'color' | 'keys' | 'moves' });
 export type SectionKey = keyof Effects;
 export type Section = Omit<Named, 'key'> & {
   key: SectionKey;

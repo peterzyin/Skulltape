@@ -5,15 +5,15 @@ import type { Span } from './bindings/Span';
 import { sameEffects } from './effects/table';
 import { killCount } from './format';
 
-export type Filter = { minKills: number; favourites: boolean };
+export type Filter = { minKills: number; favorites: boolean };
 
-export const ALL: Filter = { minKills: 0, favourites: false };
+export const ALL: Filter = { minKills: 0, favorites: false };
 
 /** The filter as it was stored, or none if that cannot be read. */
 export function readFilter(stored: string | null): Filter {
   try {
-    const { minKills, favourites } = JSON.parse(stored ?? '');
-    return { minKills: [2, 3, 4, 5].includes(minKills) ? minKills : 0, favourites: favourites === true };
+    const { minKills, favorites } = JSON.parse(stored ?? '');
+    return { minKills: [2, 3, 4, 5].includes(minKills) ? minKills : 0, favorites: favorites === true };
   } catch {
     return ALL;
   }
@@ -34,17 +34,17 @@ export function changes(before: Clip, now: Clip) {
 }
 
 /** Newest match first, and newest round first within it. Matches without a clip to show are left out. */
-export function visible(groups: MatchGroup[], { minKills, favourites }: Filter): MatchGroup[] {
+export function visible(groups: MatchGroup[], { minKills, favorites }: Filter): MatchGroup[] {
   return groups
     .map(({ match, clips }) => ({
       match,
-      clips: clips.filter((c) => killCount(c) >= minKills && (c.favourite || !favourites)).toReversed(),
+      clips: clips.filter((c) => killCount(c) >= minKills && (c.favorite || !favorites)).toReversed(),
     }))
     .filter((g) => g.clips.length > 0);
 }
 
 /** The clip `step` places further down, or the first one if `id` is not in the list. */
-export function neighbour(groups: MatchGroup[], id: string | null, step: number): Clip | undefined {
+export function neighbor(groups: MatchGroup[], id: string | null, step: number): Clip | undefined {
   const clips = groups.flatMap((g) => g.clips);
   const at = clips.findIndex((c) => c.id === id);
   return at < 0 ? clips[0] : clips[at + step];

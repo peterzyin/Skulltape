@@ -22,7 +22,7 @@ pub struct Seen {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Game {
     pub exe: Option<PathBuf>,
-    pub minimised: bool,
+    pub minimized: bool,
 }
 
 /// Looks once per call.
@@ -47,7 +47,7 @@ pub fn watcher(game: String) -> Result<impl FnMut(&[String]) -> Seen + Send> {
             let exe = sys.process(pid).and_then(|p| p.exe()).map(PathBuf::from);
             Game {
                 exe,
-                minimised: is_minimised(pid.as_u32()),
+                minimized: is_minimized(pid.as_u32()),
             }
         });
         Seen { game, voice }
@@ -56,17 +56,17 @@ pub fn watcher(game: String) -> Result<impl FnMut(&[String]) -> Seen + Send> {
 
 struct Search {
     pid: u32,
-    minimised: bool,
+    minimized: bool,
 }
 
-fn is_minimised(pid: u32) -> bool {
+fn is_minimized(pid: u32) -> bool {
     let mut search = Search {
         pid,
-        minimised: false,
+        minimized: false,
     };
     // SAFETY: the callback only runs during this call, while `search` is alive.
     unsafe { EnumWindows(Some(check_window), &mut search as *mut Search as LPARAM) };
-    search.minimised
+    search.minimized
 }
 
 unsafe extern "system" fn check_window(window: HWND, search: LPARAM) -> BOOL {
@@ -74,7 +74,7 @@ unsafe extern "system" fn check_window(window: HWND, search: LPARAM) -> BOOL {
     let mut pid = 0;
     GetWindowThreadProcessId(window, &mut pid);
     if pid == search.pid && IsWindowVisible(window) != 0 {
-        search.minimised |= IsIconic(window) != 0;
+        search.minimized |= IsIconic(window) != 0;
     }
     1
 }

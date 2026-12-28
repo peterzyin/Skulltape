@@ -666,9 +666,9 @@ fn a_lost_and_a_tied_match() {
 #[test]
 fn the_hotkey_keeps_the_round_being_played() {
     let mut sim = Sim::new();
-    assert!(!sim.tracker.keep());
+    assert_eq!(sim.tracker.keep(), None);
     sim.step(0, st("live", 0, "live", true, 0));
-    assert!(sim.tracker.keep());
+    assert_eq!(sim.tracker.keep(), Some(1));
     sim.step(1_000, st("live", 1, "freezetime", true, 0));
     sim.step(9_000, st("live", 2, "freezetime", true, 0));
     sim.step(9_100, menu());
@@ -676,6 +676,20 @@ fn the_hotkey_keeps_the_round_being_played() {
         sim.out.done.iter().map(|r| r.kept).collect::<Vec<_>>(),
         [true, false, false]
     );
+}
+
+#[test]
+fn a_match_is_on_until_it_is_left() {
+    let mut sim = Sim::new();
+    assert_eq!(sim.tracker.match_id(), None);
+    sim.step(0, st("live", 0, "live", true, 0));
+    let id = sim.tracker.match_id().map(str::to_owned);
+    assert_eq!(id, sim.out.matches.last().map(|m| m.id.clone()));
+    sim.step(1_000, menu());
+    assert_eq!(sim.tracker.match_id(), None);
+    // Back after a disconnect: the same one goes on.
+    sim.step(9_000, st("live", 0, "live", true, 0));
+    assert_eq!(sim.tracker.match_id().map(str::to_owned), id);
 }
 
 #[test]

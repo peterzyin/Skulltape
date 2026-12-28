@@ -240,7 +240,7 @@ fn blur_is_as_long_as_the_shutter_is_open() {
     let to = (from..540).find(|x| part(*x) > 0.9).unwrap();
     let wide = (to - from) as f64 / 0.8;
     assert!((wide - 16.0).abs() < 3.0, "{wide} pixels wide");
-    // Centred on where the edge is in the frame.
+    // Centered on where the edge is in the frame.
     assert!(
         ((from + to) as f64 / 2.0 - 464.0).abs() < 2.5,
         "{from} to {to}"

@@ -259,7 +259,7 @@ def working_set(p):
 
 def window(tmp):
     """Picture warnings, lines that make no sense, and stdin closing."""
-    game = standin(tmp, "win", 500, 18, "--minimise-after", 9, "--restore-after", 10, "--freeze-after", 11)
+    game = standin(tmp, "win", 500, 18, "--minimize-after", 9, "--restore-after", 10, "--freeze-after", 11)
     r = Recorder(start_line(tmp / "window", "win"))
     if r.wait("started", 30)[0] is None:
         return check(False, f"window: did not start: {r.events} {r.log()}")
@@ -267,7 +267,7 @@ def window(tmp):
     check(r.health(0, picture="ok", window=[1280, 960]) is not None, "window: ok at first")
     did = lambda: int(game.stdout.readline())  # the stand-in says when it does something
     ms = r.health(did(), picture="failed", window=[0, 0])
-    check(ms is not None and ms < 1000, f"minimised: reported after {ms} ms")
+    check(ms is not None and ms < 1000, f"minimized: reported after {ms} ms")
     ms = r.health(did(), picture="ok", window=[1280, 960])
     check(ms is not None and ms < 1000, f"restored: ok again after {ms} ms")
     ms = r.health(did(), timeout=8, picture="failed", window=[1280, 960])

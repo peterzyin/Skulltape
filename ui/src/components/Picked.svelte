@@ -15,7 +15,7 @@
     <button type="button" class="button" title="Export each into a file of its own, in original quality" aria-label="Export each" disabled={app.jobRunning} onclick={() => void app.exportEach(clips)}>
       <span class="short"><Icon name="export" /></span><span class="long">Export each</span>
     </button>
-    <CommandButton id="favourite" icon="star" />
+    <CommandButton id="favorite" icon="star" />
     <CommandButton id="delete" icon="trash" />
   </div>
 {/if}

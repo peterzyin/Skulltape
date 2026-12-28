@@ -127,7 +127,7 @@ fn chosen_kills() -> Value {
     json!(out)
 }
 
-fn colour() -> Value {
+fn color() -> Value {
     let inputs = [
         [0.0, 0.0, 0.0],
         [1.0, 1.0, 1.0],
@@ -150,7 +150,7 @@ fn colour() -> Value {
         let grade = grade::Grade::new(&read(&e));
         for rgb in inputs {
             let result = grade.apply(rgb.map(|c: f64| c as f32));
-            out.push(json!({ "effects": { "colour": e }, "rgb": rgb,
+            out.push(json!({ "effects": { "color": e }, "rgb": rgb,
                 "result": result.map(|c| n(f64::from(c))) }));
         }
     }
@@ -281,7 +281,7 @@ fn keys() -> Value {
                 let list: Vec<_> = keycap::paints(&e, &k, "Ab", level, &keycap::fonts(&e))
                     .iter()
                     .map(|p| {
-                        let [r, g, b] = p.colour.map(|c| n(f64::from(c)));
+                        let [r, g, b] = p.color.map(|c| n(f64::from(c)));
                         json!([r, g, b, n(f64::from(p.opacity)), n(p.blur)])
                     })
                     .collect();
@@ -302,11 +302,11 @@ fn write_samples_for_the_window() {
             Times are ms. In `kills.chosen`, results are offsets in the file; elsewhere `kills` and `t` are \
             in the finished video, and in `slow` `kills` and `u` are in the recording. In `keys.block`, x and \
             y are the middle in pixels, and `boxes` hold action, x, y, width and height in units. In \
-            `keys.paints`, `key` is the place in that list, and each paint is colour, opacity and blur.",
+            `keys.paints`, `key` is the place in that list, and each paint is color, opacity and blur.",
         "envelopes": envelopes(),
         "kills": { "chosen": chosen_kills() },
         "atKills": at_kills(),
-        "colour": colour(),
+        "color": color(),
         "vignette": vignette(),
         "frame": shapes(),
         "slow": slow(),

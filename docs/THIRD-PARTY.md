@@ -4,7 +4,7 @@ Skulltape itself is under the GNU General Public License, version 3 only (see LI
 CS2's weapon and kill icons: they are © Valve Corporation, and Skulltape cannot license them to you.
 Skulltape is not affiliated with or endorsed by Valve.
 
-| What | Licence | Source code |
+| What | License | Source code |
 |---|---|---|
 | OBS Studio 32.1.0, with its own libraries | GPL 2 or later, used here under version 3 | https://github.com/obsproject/obs-studio/tree/32.1.0 |
 | FFmpeg 8.1.2, build "full_build-shared" by gyan.dev | GPL 3 or later | https://github.com/GyanD/codexffmpeg/releases/tag/8.1.2 |

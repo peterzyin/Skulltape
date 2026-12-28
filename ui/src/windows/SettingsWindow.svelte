@@ -4,7 +4,7 @@
   import type { Settings } from '../lib/bindings/Settings';
   import type { Status } from '../lib/bindings/Status';
   import type { SystemCheck } from '../lib/bindings/SystemCheck';
-  import { colours } from '../lib/colours.svelte';
+  import { colors } from '../lib/colors.svelte';
   import { bytes, sentence } from '../lib/format';
   import { ENCODERS, footage, LIMITS, mergeSettings, problems, shareSizes, type LimitedKey, type SettingsSection } from '../lib/settings';
   import { themeOf } from '../lib/theme';
@@ -73,7 +73,7 @@
 
   // Tried at once in every window. `discard` takes it back.
   $effect(() => {
-    if (draft) colours.show(themeOf(draft));
+    if (draft) colors.show(themeOf(draft));
   });
 
   const fail = (e: unknown) => (error = sentence(e));
@@ -128,7 +128,7 @@
     if (saved) {
       draft = { ...saved };
       // The effect would come after the window is gone.
-      colours.show(themeOf(saved));
+      colors.show(themeOf(saved));
     }
     void api.win.close();
   }
@@ -147,7 +147,7 @@
   {#if found[key]}<p class="problem" id="problem-{key}">{found[key]}</p>{/if}
 {/snippet}
 
-{#snippet toggle(key: 'stretch' | 'recordKeys' | 'startWithWindows' | 'checkUpdates' | 'notify' | 'agentControl', label: string, hint = '')}
+{#snippet toggle(key: 'stretch' | 'hotkeyNote' | 'recordKeys' | 'startWithWindows' | 'checkUpdates' | 'notify' | 'agentControl', label: string, hint = '')}
   <div class="row">
     <Label id={key} text={label} {hint} />
     <Toggle id={key} on={draft[key]} {label} describedby={hint ? `${key}-hint` : undefined} change={(on) => (draft[key] = on)} />
@@ -230,6 +230,7 @@
         </div>
         <!-- This is the place that the warning sends people to. -->
         {#if keyProblem}<p class="problem">{keyProblem.replace(' in Settings', '')}</p>{/if}
+        {@render toggle('hotkeyNote', 'Show note in CS2', 'After the hotkey, says for 2 seconds whether the round will be saved.')}
       {:else if section === 'Audio'}
         {#if system}
           <div class="row">
@@ -262,7 +263,7 @@
             <NumberField id="limitGb" unit="GB" limits={LIMITS.limitGb} perPixel={1} hint bind:value={draft.limitGb} problem={found.limitGb} />
           </div>
           {#if found.limitGb}<p class="problem" id="problem-limitGb">{found.limitGb}</p>{/if}
-          <p class="note">When full, the oldest clips are deleted. Favourites are kept.</p>
+          <p class="note">When full, the oldest clips are deleted. Favorites are kept.</p>
         {/if}
         {@render number('keepRoundsDays', 'Keep full rounds for', 'days', 1, `Lets you extend a clip later. Takes ${perMinute || 'more space'}.`)}
       {:else if section === 'Export'}

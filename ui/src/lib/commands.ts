@@ -111,14 +111,14 @@ const list = {
   clearTrim: { label: 'Clear trim', enabled: () => editing() && !!app.clip!.trim, run: () => app.resetTrim() },
   extend: { label: 'Extend', keys: 'E', enabled: () => alone() && !!app.clip!.roundFile, run: () => app.extend() },
   rename: { label: 'Rename', keys: 'F2', enabled: () => !app.fullscreen && (inMontage() || alone()), run: () => app.startNaming() },
-  favourite: {
-    label: 'Favourite',
+  favorite: {
+    label: 'Favorite',
     keys: 'S',
     enabled: () => liked().length > 0,
-    checked: () => liked().length > 0 && liked().every((c) => c.favourite),
+    checked: () => liked().length > 0 && liked().every((c) => c.favorite),
     run: () => {
-      const favourite = !liked().every((c) => c.favourite);
-      for (const { id } of liked()) app.edit({ favourite }, id);
+      const favorite = !liked().every((c) => c.favorite);
+      for (const { id } of liked()) app.edit({ favorite }, id);
     },
   },
   delete: {
@@ -168,11 +168,11 @@ const list = {
   show3: filter('3K and up', 3),
   show4: filter('4K and up', 4),
   show5: filter('Aces only', 5),
-  showFavourites: {
-    label: 'Only favourites',
+  showFavorites: {
+    label: 'Only favorites',
     enabled: hasClips,
-    checked: () => app.filter.favourites,
-    run: () => (app.filter = { ...app.filter, favourites: !app.filter.favourites }),
+    checked: () => app.filter.favorites,
+    run: () => (app.filter = { ...app.filter, favorites: !app.filter.favorites }),
   },
   previousClip: { label: 'Previous clip', keys: 'Up', enabled: hasClips, run: () => app.step(-1) },
   nextClip: { label: 'Next clip', keys: 'Down', enabled: hasClips, run: () => app.step(1) },
@@ -201,6 +201,7 @@ const list = {
 
   shortcuts: { label: 'Keyboard shortcuts', keys: 'F1', run: () => openAbout('shortcuts') },
   diagnostics: { label: 'Copy diagnostics', run: () => app.do(api.copyDiagnostics()) },
+  checkUpdates: { label: 'Check for updates', run: () => app.do(api.openUpdates()) },
   about: { label: 'About Skulltape', run: () => openAbout('about') },
 
   // Not in a menu.
@@ -233,16 +234,16 @@ export const MENUS: { label: string; items: (CommandId | '-')[] }[] = [
     label: 'File',
     items: ['copy', 'copyOriginal', 'export', '-', 'reveal', 'openFolder', '-', 'pause', 'settings', '-', 'close', 'quit'],
   },
-  { label: 'Edit', items: ['undo', 'redo', '-', 'setStart', 'setEnd', 'clearTrim', 'extend', '-', 'rename', 'favourite', 'pickAll', 'delete'] },
+  { label: 'Edit', items: ['undo', 'redo', '-', 'setStart', 'setEnd', 'clearTrim', 'extend', '-', 'rename', 'favorite', 'pickAll', 'delete'] },
   { label: 'Montage', items: ['newMontage', '-', 'split', 'duplicate', 'moveEarlier', 'moveLater', 'spreadEffects', '-', 'deleteMontage'] },
   {
     label: 'View',
     items: [
-      'showAll', 'show2', 'show3', 'show4', 'show5', '-', 'showFavourites', '-',
+      'showAll', 'show2', 'show3', 'show4', 'show5', '-', 'showFavorites', '-',
       'previousClip', 'nextClip', 'previousKill', 'nextKill', '-', 'sidebar', 'effects', 'keys', 'compare', '-', 'fullscreen', 'resetView',
     ],
   },
-  { label: 'Help', items: ['shortcuts', 'diagnostics', '-', 'about'] },
+  { label: 'Help', items: ['shortcuts', 'diagnostics', '-', 'checkUpdates', 'about'] },
 ];
 
 const inMenus = new Set<string>(MENUS.flatMap((m) => m.items));

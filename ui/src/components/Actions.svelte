@@ -19,7 +19,7 @@
   const early = $derived(!drawn && clip?.trim?.startMs ? 'May start up to 1 second early.' : '');
   const doing = $derived.by(() => {
     if (!job) return '';
-    if (job.phase === 'cancelling') return 'Cancelling';
+    if (job.phase === 'cancelling') return 'Canceling';
     if (job.drawn) return 'Rendering';
     if (job.limitMb) return `Making a copy under ${job.limitMb} MB`;
     return job.copy ? 'Copying' : 'Exporting';

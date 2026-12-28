@@ -2,7 +2,10 @@
   import { onMount } from 'svelte';
   import Logo from '../components/Logo.svelte';
   import TitleBar from '../components/TitleBar.svelte';
+  import UpdateButton from '../components/UpdateButton.svelte';
   import * as api from '../lib/api';
+  import type { Status } from '../lib/bindings/Status';
+  import type { UpdateOffer } from '../lib/bindings/UpdateOffer';
   import { SHORTCUTS } from '../lib/commands';
   import { sentence } from '../lib/format';
 
@@ -13,21 +16,61 @@
   let tab = $state<Tab>(wanted());
   let version = $state('');
   let error = $state('');
+  let status = $state.raw<Status | null>(null);
+  let offer = $state.raw<UpdateOffer | null>(null);
+  let checking = $state(false);
+  /** What came of it, unless it is an update. */
+  let answer = $state('');
+  const playing = $derived(!!status && !['waiting', 'paused'].includes(status.state));
 
   const PARTS = [
-    { name: 'OBS Studio', use: 'records picture and sound', licence: 'GPL 2 or later' },
-    { name: 'FFmpeg', use: 'cuts and exports clips', licence: 'GPL 3 or later' },
-    { name: 'Inter', use: 'typeface, © 2016 The Inter Project Authors', licence: 'SIL OFL 1.1' },
-    { name: 'JetBrains Mono', use: 'typeface, © 2020 The JetBrains Mono Project Authors', licence: 'SIL OFL 1.1' },
+    { name: 'OBS Studio', use: 'records picture and sound', license: 'GPL 2 or later' },
+    { name: 'FFmpeg', use: 'cuts and exports clips', license: 'GPL 3 or later' },
+    { name: 'Inter', use: 'typeface, © 2016 The Inter Project Authors', license: 'SIL OFL 1.1' },
+    { name: 'JetBrains Mono', use: 'typeface, © 2020 The JetBrains Mono Project Authors', license: 'SIL OFL 1.1' },
   ];
 
   onMount(() => {
     api.appInfo().then((info) => (version = info.version), (e) => (error = sentence(e)));
+    void api.onStatus((s) => (status = s));
+    void api.onUpdate((u) => (offer = u));
+    api.getUpdate().then((u) => (offer ??= u), () => {});
+    // First, so that it does not ask while CS2 runs.
+    api.getStatus().then((s) => (status ??= s), () => {}).finally(asked);
   });
+
+  /** The Help menu wants to know, see `openUpdates`. */
+  function asked() {
+    if (!localStorage.getItem('check-update')) return;
+    localStorage.removeItem('check-update');
+    void check();
+  }
+
+  async function check() {
+    if (checking || playing) return;
+    checking = true;
+    answer = '';
+    try {
+      offer = await api.checkUpdate();
+      if (!offer) answer = 'You have the newest version.';
+    } catch (e) {
+      answer = sentence(e);
+    } finally {
+      checking = false;
+    }
+  }
+
+  const install = () => api.installUpdate().catch((e) => (answer = sentence(e)));
 </script>
 
 <!-- The menu of the main window chooses the tab, also while this window is open. -->
-<svelte:window onstorage={() => (tab = wanted())} onkeydown={(e) => e.key === 'Escape' && api.win.close()} />
+<svelte:window
+  onstorage={() => {
+    tab = wanted();
+    asked();
+  }}
+  onkeydown={(e) => e.key === 'Escape' && api.win.close()}
+/>
 
 <div class="window">
   <TitleBar title="About Skulltape" fixed />
@@ -45,6 +88,17 @@
             <h2>Skulltape</h2>
             Version {version}
           </div>
+          <div class="update">
+            {#if offer && !playing}
+              <UpdateButton {offer} {install} />
+              <span role="status">{answer || `Version ${offer.version} is ready.`}</span>
+            {:else}
+              <button type="button" class="button" disabled={checking || playing} onclick={check}>
+                {checking ? 'Checking' : answer ? 'Check again' : 'Check for updates'}
+              </button>
+              <span role="status">{playing ? 'Close CS2 to check.' : answer}</span>
+            {/if}
+          </div>
         </div>
         {#if error}<p class="error">{error}</p>{/if}
         <p>Automatic clips of your CS2 rounds.</p>
@@ -53,9 +107,9 @@
         </p>
         <h3>Made with</h3>
         <dl>
-          {#each PARTS as { name, use, licence } (name)}
+          {#each PARTS as { name, use, license } (name)}
             <dt>{name}</dt>
-            <dd><span>{use}</span><span>{licence}</span></dd>
+            <dd><span>{use}</span><span>{license}</span></dd>
           {/each}
         </dl>
       {:else}
@@ -136,6 +190,18 @@
     gap: 14px;
     margin-bottom: 14px;
     color: var(--text-2);
+  }
+
+  .update {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .update span:empty {
+    display: none;
   }
 
   h2 {

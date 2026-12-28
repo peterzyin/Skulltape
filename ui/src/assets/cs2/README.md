@@ -1,7 +1,7 @@
 # CS2's icons
 
 These pictures come from Counter-Strike 2 and are © Valve Corporation. They are **not** under Skulltape's
-GPL-3.0 licence, and Skulltape cannot license them to you. They are here only to show players the
+GPL-3.0 license, and Skulltape cannot license them to you. They are here only to show players the
 weapons and kills they know from the game. Skulltape is not affiliated with or endorsed by Valve.
 
 If you pass on Skulltape or a version of your own, decide for yourself whether to keep them. The app builds

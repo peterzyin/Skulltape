@@ -17,7 +17,7 @@ Play CS2. Skulltape saves a clip of every round in which you get a kill.
 - **Montages.** Drag clips into one timeline and export one video.
 - **Effects.** Slow motion, zoom, shake, motion blur and more, on your kills or the whole clip. Your pressed keys can be
   shown too.
-- **Themes.** Six to choose from, or your own two colours.
+- **Themes.** Six to choose from, or your own two colors.
 
 ![Four clips in one montage, with effects beside it](docs/images/montage.png)
 
@@ -47,9 +47,9 @@ Skulltape is young and has not been through long everyday use yet. [Known limits
 - [Use it with an AI agent](docs/AGENTS-INTERFACE.md): off until you switch it on
 - [Build it or help](CONTRIBUTING.md), [how it works](docs/ARCHITECTURE.md)
 
-## Licence
+## License
 
 [GPL-3.0-only](LICENSE). It uses OBS Studio and FFmpeg, see [third-party software](docs/THIRD-PARTY.md).
 
 Skulltape is not affiliated with or endorsed by Valve. CS2's weapon and kill icons are © Valve Corporation and are not
-covered by Skulltape's licence: [ui/src/assets/cs2](ui/src/assets/cs2/README.md).
+covered by Skulltape's license: [ui/src/assets/cs2](ui/src/assets/cs2/README.md).

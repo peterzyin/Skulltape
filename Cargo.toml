@@ -4,7 +4,7 @@ members = ["crates/*"]
 exclude = ["src-tauri"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "GPL-3.0-only"
 publish = false
@@ -23,6 +23,6 @@ tracing = { version = "0.1", default-features = false, features = ["std"] }
 [profile.release]
 debug = 1
 
-# Loops over pixels are too slow to test or preview without optimisation.
+# Loops over pixels are too slow to test or preview without optimization.
 [profile.dev.package.skulltape-effects]
 opt-level = 3

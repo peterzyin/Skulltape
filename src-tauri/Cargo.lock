@@ -3337,7 +3337,7 @@ checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
 
 [[package]]
 name = "skulltape"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clipboard-win",
@@ -3366,7 +3366,7 @@ dependencies = [
 
 [[package]]
 name = "skulltape-control"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3379,7 +3379,7 @@ dependencies = [
 
 [[package]]
 name = "skulltape-effects"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ab_glyph",
  "ab_glyph_rasterizer",
@@ -3388,7 +3388,7 @@ dependencies = [
 
 [[package]]
 name = "skulltape-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3405,7 +3405,7 @@ dependencies = [
 
 [[package]]
 name = "skulltape-library"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "serde",
@@ -3417,7 +3417,7 @@ dependencies = [
 
 [[package]]
 name = "skulltape-media"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "serde_json",
@@ -3429,7 +3429,7 @@ dependencies = [
 
 [[package]]
 name = "skulltape-types"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",

@@ -39,7 +39,7 @@ export function clipMenu(clip: Clip): Entries {
   const clips = several ? app.pickedClips.toSorted((a, b) => a.startedAt - b.startedAt) : [clip];
   // Keys belong to what is open or selected, which may be another clip.
   const keys = (id: CommandId) => (several || (clip.id === app.selectedId && !app.picked.size) ? COMMANDS[id].keys : undefined);
-  const favourite = clips.every((c) => c.favourite);
+  const favorite = clips.every((c) => c.favorite);
   const extending = app.extending !== null;
   return [
     ...(several ? [] : [{ label: 'Open', disabled: extending, run: () => void app.open(clip.id, false) }]),
@@ -59,7 +59,7 @@ export function clipMenu(clip: Clip): Entries {
             },
           },
         ]),
-    { label: 'Favourite', keys: keys('favourite'), checked: favourite, run: () => clips.forEach(({ id }) => app.edit({ favourite: !favourite }, id)) },
+    { label: 'Favorite', keys: keys('favorite'), checked: favorite, run: () => clips.forEach(({ id }) => app.edit({ favorite: !favorite }, id)) },
     ...(several
       ? [{ label: 'Export each', disabled: busy, run: () => void app.exportEach(clips) }]
       : [

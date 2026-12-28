@@ -62,29 +62,29 @@
       {#if clip.name}{@render which()}{/if}
       <span class="length">{length(clip.durationMs)}</span>
       <span class="weapons" title={used.map((w) => w.title).join(', ')}>
-        <!-- There is room for one name at most; the others are in the tooltip. -->
-        {#each used as { title, weapon }, i (title)}
+        <!-- The names are in the tooltip, and above the video. -->
+        {#each used as { title, weapon } (title)}
           <span class="weapon">
             <GameIcon url={weaponIcon(weapon)} height={12} />
-            {#if !weaponIcon(weapon)}{title}{:else if i === 0 && used.length < 3 && !clip.name}<span class="name">{title}</span>{:else}<span class="sr">{title}</span>{/if}
+            {#if weaponIcon(weapon)}<span class="sr">{title}</span>{:else}{title}{/if}
           </span>
         {/each}
       </span>
     </div>
   </div>
-  {#if clip.favourite}<span class="sr">Favourite</span>{/if}
+  {#if clip.favorite}<span class="sr">Favorite</span>{/if}
   <!-- Only for the mouse: an option in a list cannot hold a button. The key S and the Edit menu do the same. -->
   <span class="icon-button add" aria-hidden="true" title="Add to the timeline" onpointerdown={(e) => e.stopPropagation()} onclick={() => void app.add([clip])}>
     <Icon name="plus" />
   </span>
   <span
-    class={['icon-button', { on: clip.favourite }]}
+    class={['icon-button', { on: clip.favorite }]}
     aria-hidden="true"
-    title={clip.favourite ? 'Remove from favourites (S)' : 'Add to favourites (S)'}
+    title={clip.favorite ? 'Remove from favorites (S)' : 'Add to favorites (S)'}
     onpointerdown={(e) => e.stopPropagation()}
-    onclick={() => app.edit({ favourite: !clip.favourite }, clip.id)}
+    onclick={() => app.edit({ favorite: !clip.favorite }, clip.id)}
   >
-    <Icon name={clip.favourite ? 'starred' : 'star'} />
+    <Icon name={clip.favorite ? 'starred' : 'star'} />
   </span>
 </div>
 
@@ -193,15 +193,10 @@
   }
 
   .weapon {
-    margin-right: 6px;
+    margin-right: 8px;
   }
 
   @container list (width < 264px) {
-    /* The icon says it; the text stays for screen readers. */
-    .name {
-      font-size: 0;
-    }
-
     .weapon {
       margin-right: 3px;
     }

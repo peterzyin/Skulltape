@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { columns, correction, isSilent, nextKill, peaks, playFrom, previousKill, reachesEnd, spread, waveHeight } from './logic';
+import { beforeKill, columns, correction, isSilent, nextKill, peaks, playFrom, previousKill, reachesEnd, spread, waveHeight } from './logic';
 
 describe('correction', () => {
   it('leaves noise alone', () => {
@@ -59,7 +59,8 @@ describe('jumping between kills', () => {
     expect(nextKill(8400, kills)).toBeNull();
     expect(nextKill(0, [])).toBeNull();
   });
-  it('never goes before the start', () => expect(nextKill(-1000, [400])).toBe(0));
+  it('never goes before the start', () => expect([nextKill(-1000, [400]), beforeKill(400)]).toEqual([0, 0]));
+  it('lands in the same place from a marker as from the keys', () => expect(kills.map(beforeKill)).toEqual([5000, 8000, 8400]));
 });
 
 describe('peaks', () => {
@@ -105,7 +106,7 @@ describe('spread', () => {
     expect(spread([50, 52], 18, 100)).toEqual([42, 60]);
     expect(spread([50, 50, 50], 18, 200)).toEqual([32, 50, 68]);
   });
-  it('makes room for a pushed neighbour too', () => {
+  it('makes room for a pushed neighbor too', () => {
     const at = spread([50, 52, 62], 18, 200);
     expect(at[1] - at[0]).toBeCloseTo(18);
     expect(at[2] - at[1]).toBeCloseTo(18);

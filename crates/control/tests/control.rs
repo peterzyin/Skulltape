@@ -160,7 +160,7 @@ fn list() {
     assert_eq!(find(json!({"map": "de_mirage", "min_kills": 2})), "m1_r14");
     assert_eq!(find(json!({"weapon": "AK-47"})), "m1_r14 m1_r3");
     assert_eq!(find(json!({"min_headshots": 5})), "m2_r7");
-    assert_eq!(find(json!({"favourites": true})), "");
+    assert_eq!(find(json!({"favorites": true})), "");
     // Local days, whatever the time zone of this PC.
     let day = |i: usize| all["clips"][i]["when"].as_str().unwrap()[..10].to_owned();
     assert_eq!(find(json!({"until": day(1)})), "m1_r14 m1_r3");
@@ -230,7 +230,7 @@ fn trim_by_kills() {
     assert_eq!(two.get("note"), None);
     let first = trim(json!({"first_kill": 1, "last_kill": 1, "before": 1, "after": 0.5}));
     assert_eq!(first["trim"], json!({"start": 5.0, "end": 6.5}));
-    // Also the neighbour that is caught by a long lead.
+    // Also the neighbor that is caught by a long lead.
     assert_eq!(
         trim(json!({"first_kill": 2, "before": 4}))["kills_inside"],
         json!([1, 2, 3])
@@ -355,7 +355,7 @@ fn extend() {
 }
 
 #[test]
-fn tracks_and_favourite() {
+fn tracks_and_favorite() {
     let host = Fake::default();
     // An old clip may lack a track.
     host.change("m2_r7", |c| c.mix.retain(|m| m.track != Track::Mic))
@@ -382,12 +382,12 @@ fn tracks_and_favourite() {
 
     ok(
         &host,
-        "set_favourite",
-        json!({"clip": "m1_r3", "favourite": true}),
+        "set_favorite",
+        json!({"clip": "m1_r3", "favorite": true}),
     );
-    let list = ok(&host, "list_clips", json!({"favourites": true}));
+    let list = ok(&host, "list_clips", json!({"favorites": true}));
     assert_eq!(
-        (ids(&list), &list["clips"][0]["favourite"]),
+        (ids(&list), &list["clips"][0]["favorite"]),
         (vec!["m1_r3"], &json!(true))
     );
 }
@@ -460,7 +460,7 @@ fn effects() {
     );
     assert_eq!(set["effects"]["zoom"]["amount"], 20.0);
     assert_eq!(set["effects"]["blur"], Value::Null, "switched off");
-    assert_eq!(set["effects"]["colour"]["saturation"], 108.0);
+    assert_eq!(set["effects"]["color"]["saturation"], 108.0);
     ok(
         &host,
         "set_effects",

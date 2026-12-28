@@ -59,8 +59,8 @@
     {/key}
   {:else if param.kind === 'switch'}
     <span class="end"><Toggle {id} on={value as boolean} label={name} {describedby} change={(on) => set(on)} /></span>
-  {:else if param.kind === 'colour'}
-    <span class="colour">
+  {:else if param.kind === 'color'}
+    <span class="color">
       <input
         {id}
         type="color"
@@ -102,7 +102,7 @@
 
   .wide,
   .end,
-  .colour {
+  .color {
     grid-column: 2 / 4;
   }
 
@@ -111,7 +111,7 @@
   }
 
   .end,
-  .colour {
+  .color {
     display: flex;
     justify-content: flex-end;
   }

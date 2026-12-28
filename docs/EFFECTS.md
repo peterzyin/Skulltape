@@ -46,7 +46,7 @@ Always on `Effects::effective()`, which limits the values and works in the stren
 3. RGB split
 4. Sharpen
 5. Glow
-6. Colour
+6. Color
 7. Vignette
 8. Flash
 9. Black bars
@@ -55,7 +55,7 @@ Always on `Effects::effective()`, which limits the values and works in the stren
 ## Formulas
 
 `t` is the time in the finished video, in ms. `H` is the height of the finished picture; `px = H / 1080`.
-Colours run from 0 to 1 as stored in the video (sRGB-like, not linear). `clamp` is to 0..1.
+Colors run from 0 to 1 as stored in the video (sRGB-like, not linear). `clamp` is to 0..1.
 `smooth(x) = x*x*(3 - 2*x)` with `x` clamped.
 
 **Kills.** `timing.onKills` picks them: all, only headshots, or only the last one. Each is moved by
@@ -76,11 +76,11 @@ Where several kills overlap, the largest value counts.
 to `q + holdMs`, and returns to 1 over `easeMs` on each side with `smooth`. Where kills overlap, the slowest
 counts. The finished time is the integral of `1 / speed(u)`.
 
-**Motion blur.** The shutter is open for `amount` percent of a frame of the finished video, centred on the frame.
+**Motion blur.** The shutter is open for `amount` percent of a frame of the finished video, centered on the frame.
 With `x` from 0 (opens) to 1 (closes), the weight of a moment is 1 (*Even*), `exp(-((x - 0.5) / 0.25)^2 / 2)`
 (*Soft*) or `0.1 + 0.9 * x` (*Trail*).
 
-**Zoom.** `scale = 1 + amount/100 * hold(d, inMs, holdMs, outMs)`, around the centre, where the crosshair is.
+**Zoom.** `scale = 1 + amount/100 * hold(d, inMs, holdMs, outMs)`, around the center, where the crosshair is.
 
 **Shake.** With `s = amount * px * fall(d, lengthMs)` and `p = 2*pi * speed * t/1000`:
 
@@ -97,7 +97,7 @@ scale is also multiplied by 1 + 2*s/H, so that no edge shows
 **Glow.** `b = blur(max(0, c - T) / (1 - T))` with `T = threshold/100` (at most 0.99) and a Gaussian of
 `sigma = size/100 * H`. Then `1 - (1 - c) * (1 - amount/100 * b)`.
 
-**Colour.** Per channel, then across them:
+**Color.** Per channel, then across them:
 
 ```
 c = c * 2^(exposure / 2.2) * white     white = 1 + 0.2*temperature/100 (red)
@@ -109,11 +109,11 @@ L = 0.2126 R + 0.7152 G + 0.0722 B
 c = clamp(L + saturation/100 * (c - L))
 ```
 
-**Vignette.** `r` is the distance from the centre, 1 in the corners of the picture (an ellipse, like CSS
+**Vignette.** `r` is the distance from the center, 1 in the corners of the picture (an ellipse, like CSS
 `farthest-corner`). `inner = 0.95 * (1 - size/100)`. The picture is multiplied by
 `1 - amount/100 * smooth((r - inner) / (1 - inner))`.
 
-**Flash.** Mixes in the colour by `amount/100 * fall(d, lengthMs)`.
+**Flash.** Mixes in the color by `amount/100 * fall(d, lengthMs)`.
 
 **Frame.** Shapes keep the full height and cut the sides, to an even width: 9:16, 4:5 or 1:1. Bars cover
 `bars/2` percent of the height above and below.
@@ -134,7 +134,7 @@ player in `ui/src/components/keys` with `ui/src/lib/effects/keys.ts` and `keycap
 - *Writing*: `textSize` for one letter, `wordSize` for more, made smaller where they do not fit. The fonts are in
   `crates/effects/assets`, without kerning tables, so that the browser and the export set the same text; `spacing` is
   added between letters. Inter has the letters that another font lacks. With *Auto*, a pressed key has black letters on a
-  light colour (`L > 0.45`), white ones otherwise.
+  light color (`L > 0.45`), white ones otherwise.
 - *Without fill and outline* the letters glow instead of the key, the mouse becomes M1 and M2, and the space bar a line.
 - *Light*: a key is lit from its press to its release, at least 90 ms, then goes dark over `fadeMs`, linearly. Pressed and
   not pressed fade into each other. `offsetMs` moves the keys later. Keys follow the slow motion.

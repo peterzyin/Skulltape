@@ -3,11 +3,11 @@ import type { KeyAction } from '../bindings/KeyAction';
 import type { Keys } from '../bindings/Keys';
 import type { KeyBox } from './keys';
 
-type Colour = [number, number, number];
+type Color = [number, number, number];
 /** Letters of `size` that begin at `x`, on a line at `y`. */
 export type Writing = { text: string; size: number; x: number; y: number; spacing: number };
-/** A shape or some letters in one colour. With `blur`, in units, it is a glow. */
-export type Paint = { id: string; colour: Colour; opacity: number; blur: number } & ({ d: string } | { writing: Writing });
+/** A shape or some letters in one color. With `blur`, in units, it is a glow. */
+export type Paint = { id: string; color: Color; opacity: number; blur: number } & ({ d: string } | { writing: Writing });
 
 /** Measures the chosen font, for letters of size 1. */
 export type Pen = { capital: number; width: (text: string) => number };
@@ -19,11 +19,11 @@ const FAINT = 40;
 const n = (v: number) => Number(v.toFixed(4));
 const part = (v: number) => v / 100;
 
-export const rgb = (colour: string): Colour => [1, 3, 5].map((i) => (parseInt(colour.slice(i, i + 2), 16) || 0) / 255) as Colour;
-export const css = (c: Colour) => `rgb(${c.map((v) => n(v * 255)).join(' ')})`;
+export const rgb = (color: string): Color => [1, 3, 5].map((i) => (parseInt(color.slice(i, i + 2), 16) || 0) / 255) as Color;
+export const css = (c: Color) => `rgb(${c.map((v) => n(v * 255)).join(' ')})`;
 
-/** Dark writing on a light colour. */
-export const isLight = ([r, g, b]: Colour) => 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45;
+/** Dark writing on a light color. */
+export const isLight = ([r, g, b]: Color) => 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45;
 
 type Corners = [number, number, number, number];
 
@@ -83,7 +83,7 @@ export function paints(keys: Keys, k: KeyBox, label: string, level: number, pen:
   const face = (by: number) => rounded(x + by, y + by + down, w - 2 * by, h - 2 * by, smaller(by));
 
   const [fill, pressed, text] = [rgb(keys.fill), rgb(keys.pressedFill), rgb(keys.text)];
-  const pressedText: Colour = !keys.autoText ? rgb(keys.pressedText) : keys.pressedFillOpacity >= FAINT && isLight(pressed) ? rgb('#0b0d10') : [1, 1, 1];
+  const pressedText: Color = !keys.autoText ? rgb(keys.pressedText) : keys.pressedFillOpacity >= FAINT && isLight(pressed) ? rgb('#0b0d10') : [1, 1, 1];
 
   const middle: [number, number] = [mx, my - depth / 2 + down];
   const way = keys.labels === 'arrows' && k.action ? WAYS[k.action] : undefined;
@@ -97,9 +97,9 @@ export function paints(keys: Keys, k: KeyBox, label: string, level: number, pen:
   })();
 
   const all: Paint[] = [];
-  const add = (id: string, shape: { d: string } | { writing: Writing }, colour: Colour, percent: number, share: number, blur = 0) => {
+  const add = (id: string, shape: { d: string } | { writing: Writing }, color: Color, percent: number, share: number, blur = 0) => {
     const opacity = part(percent) * share;
-    if (opacity > 0.002) all.push({ id, ...shape, colour, opacity, blur });
+    if (opacity > 0.002) all.push({ id, ...shape, color, opacity, blur });
   };
   const filled = keys.pressedFillOpacity >= FAINT;
   if (filled) add('glow', { d: face(-0.05) }, pressed, keys.glow, on, part(keys.glowSize));
@@ -107,7 +107,7 @@ export function paints(keys: Keys, k: KeyBox, label: string, level: number, pen:
   if (depth > 0) {
     const lift = depth * 0.4;
     const side = { d: rounded(x, y + lift, w, h + depth - lift, corners as Corners) };
-    const darker = (c: Colour, by: number) => c.map((v) => v * by) as Colour;
+    const darker = (c: Color, by: number) => c.map((v) => v * by) as Color;
     add('side', side, darker(fill, 0.5), keys.fillOpacity, off);
     add('pressed side', side, darker(pressed, 0.55), keys.pressedFillOpacity, on);
   }

@@ -68,7 +68,7 @@ pub fn clip(
         round_file: Some(format!(r"C:\rounds\{round}.mp4").into()),
         round_started_at: Some(started_at - 10_000),
         round_duration_ms: Some(60_000),
-        favourite: false,
+        favorite: false,
         kept: false,
         trim: None,
         mix: default_mix(),
@@ -174,6 +174,7 @@ impl Host for Fake {
             state: RecordingState::Waiting,
             map: None,
             round: None,
+            match_id: None,
             kills: 0,
             keeping: false,
             voice_app: Some("Mumble".into()),
@@ -194,7 +195,7 @@ impl Host for Fake {
             if let Some(name) = &patch.name {
                 c.name = name.as_deref().and_then(tidy_name);
             }
-            c.favourite = patch.favourite.unwrap_or(c.favourite);
+            c.favorite = patch.favorite.unwrap_or(c.favorite);
             c.mix = patch.mix.clone().unwrap_or(c.mix.clone());
             c.trim = patch.trim.unwrap_or(c.trim);
             c.effects = patch.effects.clone().unwrap_or(c.effects.clone());

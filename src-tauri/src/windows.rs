@@ -166,13 +166,13 @@ pub fn is_gone_within(app: &AppHandle, name: &str, time: Duration) -> bool {
 }
 
 /// Without a system frame: the page draws its own title bar with the menus in it.
-fn page<'a>(
+pub fn page<'a>(
     app: &'a AppHandle,
     label: &str,
     title: &str,
     url: &str,
 ) -> WebviewWindowBuilder<'a, Wry, AppHandle> {
-    // So that a window does not flash in another colour before its page is there.
+    // So that a window does not flash in another color before its page is there.
     let settings = app.try_state::<App>().map(|a| a.engine.settings());
     let [red, green, blue] = settings.unwrap_or_default().background();
     let page = WebviewWindowBuilder::new(app, label, WebviewUrl::App(url.into()))

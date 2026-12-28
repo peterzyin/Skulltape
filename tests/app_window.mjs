@@ -180,12 +180,12 @@ async function main() {
   await page.run(`${VIDEO}.paused`) || (await page.key(' ', 'Space', 32));
   check(await until(() => page.run(`${VIDEO}.paused`)), 'space pauses');
   // Kills at 10.0, 15.0 and 23.9 s in a round of which the clip begins at 4 s.
-  for (const [i, want] of [[0, 6], [2, 11], [4, 19.9]]) {
+  for (const [i, want] of [[0, 5], [2, 10], [4, 18.9]]) {
     await page.run(`document.querySelectorAll('.kill')[${i}].setAttribute('data-test', '${i}')`);
     const { width, height } = await page.click(`[data-test="${i}"]`);
     await sleep(500);
     const at = await videoTime();
-    check(Math.abs(at - want) < 0.05, `marker ${i + 1} jumps to its kill: ${at.toFixed(2)} s, wanted ${want}`);
+    check(Math.abs(at - want) < 0.05, `marker ${i + 1} jumps to a second before its kill: ${at.toFixed(2)} s, wanted ${want}`);
     if (i === 0) check(width >= 24 && height >= 20, `markers are easy to hit: ${width} x ${height} px`);
   }
 
@@ -205,7 +205,7 @@ async function main() {
     const clip = aceFile();
     return clip.trim && !clip.mix[0].on ? clip : null;
   });
-  check(saved && Math.abs(saved.trim.startMs - 11000) < 50 && Math.abs(saved.trim.endMs - 19900) < 50, `trim and a muted track are saved: ${JSON.stringify(saved?.trim)}`);
+  check(saved && Math.abs(saved.trim.startMs - 10000) < 50 && Math.abs(saved.trim.endMs - 18900) < 50, `trim and a muted track are saved: ${JSON.stringify(saved?.trim)}`);
 
   // ---- Keys
   await page.key('k', 'KeyK', 75);

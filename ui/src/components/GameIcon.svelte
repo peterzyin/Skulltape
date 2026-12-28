@@ -1,5 +1,5 @@
 <script lang="ts">
-  // An icon of CS2 in the colour of the text.
+  // An icon of CS2 in the color of the text.
   let { url, height }: { url: string | undefined; height: number } = $props();
 </script>
 

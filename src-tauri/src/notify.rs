@@ -228,7 +228,7 @@ pub mod tests {
             round_file: None,
             round_started_at: None,
             round_duration_ms: None,
-            favourite: false,
+            favorite: false,
             kept: false,
             trim: None,
             mix: default_mix(),

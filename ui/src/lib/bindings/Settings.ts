@@ -41,6 +41,10 @@ stretch: boolean,
  */
 keepHotkey: string, 
 /**
+ * Say over CS2 what the hotkey did.
+ */
+hotkeyNote: boolean, 
+/**
  * Where exports and copies go. `None` is `exports` in `folder`.
  */
 exportFolder: string | null, 
@@ -65,7 +69,7 @@ agentControl: boolean,
  */
 theme: string, 
 /**
- * The user's own colours, kept while another theme is in use.
+ * The user's own colors, kept while another theme is in use.
  */
 customTheme: Theme, 
 /**

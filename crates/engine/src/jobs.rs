@@ -401,7 +401,7 @@ impl Worker {
                 round_file: Some(std::path::absolute(&round_file)?),
                 round_started_at: Some(job.started_at),
                 round_duration_ms: Some(duration),
-                favourite: false,
+                favorite: false,
                 kept: r.kept,
                 trim: None,
                 mix: default_mix(),

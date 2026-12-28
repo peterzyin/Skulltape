@@ -6,22 +6,23 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import { mount } from 'svelte';
 import './app.css';
 import { app } from './lib/app.svelte';
-import { colours } from './lib/colours.svelte';
+import { colors } from './lib/colors.svelte';
 import AboutWindow from './windows/AboutWindow.svelte';
 import MainWindow from './windows/MainWindow.svelte';
+import NoteWindow from './windows/NoteWindow.svelte';
 import SettingsWindow from './windows/SettingsWindow.svelte';
 
 // Before anything is drawn.
-colours.follow();
+colors.follow();
 
 const name = new URLSearchParams(location.search).get('window');
 if (!name) void app.start();
 
-const page = name === 'settings' ? SettingsWindow : name === 'about' ? AboutWindow : MainWindow;
+const page = { settings: SettingsWindow, about: AboutWindow, note: NoteWindow }[name ?? ''] ?? MainWindow;
 mount(page, { target: document.querySelector('#app')! });
 
 // The settings window leads.
-if (name !== 'settings') addEventListener('storage', () => colours.follow());
+if (name !== 'settings') addEventListener('storage', () => colors.follow());
 
 // Like any program: no browser menu.
 addEventListener('contextmenu', (e) => e.preventDefault());

@@ -1,6 +1,6 @@
 [package]
 name = "skulltape"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "GPL-3.0-only"
 publish = false
@@ -25,7 +25,7 @@ tracing = { version = "0.1", default-features = false, features = ["std"] }
 tracing-subscriber = { version = "0.3", default-features = false, features = ["chrono", "fmt", "registry", "std"] }
 windows = { version = "0.62", features = ["UI_Notifications"] }
 windows-registry = "0.6"
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Console", "Win32_UI_WindowsAndMessaging"] }
 skulltape-types = { path = "../crates/types" }
 skulltape-media = { path = "../crates/media" }
 skulltape-library = { path = "../crates/library" }

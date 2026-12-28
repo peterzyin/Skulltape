@@ -182,7 +182,7 @@ pub fn find(a: &Luma, b: &Luma, pool: &Pool) -> Camera {
     }
 }
 
-/// Steps to a better neighbour until there is none, first by a pixel and then by less.
+/// Steps to a better neighbor until there is none, first by a pixel and then by less.
 #[inline(always)]
 fn improve(a: &Plane, b: &Plane, camera: &mut Camera, step: usize) -> f32 {
     let mut fit = misfit(a, b, camera, step);

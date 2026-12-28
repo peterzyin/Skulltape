@@ -1,5 +1,7 @@
 //! What the UI may ask for. Errors reach the user, so they are plain sentences.
-use crate::{apply, exports, logs, motion, notify, register_hotkey, system, update, windows, App};
+use crate::{
+    apply, exports, logs, motion, note, notify, register_hotkey, system, update, windows, App,
+};
 use anyhow::{bail, Context, Result};
 use skulltape_library::Paths;
 use skulltape_media as media;
@@ -60,10 +62,12 @@ pub fn handler() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         open_notification_settings,
         test_notification,
         requested_clip,
+        get_note,
         agent_info,
         recent_sessions,
         open_logs_folder,
         get_update,
+        check_update,
         install_update,
         update_failed
     ]
@@ -430,10 +434,22 @@ fn app_info() -> serde_json::Value {
     serde_json::json!({ "version": env!("CARGO_PKG_VERSION") })
 }
 
+/// What the note over CS2 says. The event `note` tells of every change.
+#[tauri::command]
+fn get_note(handle: AppHandle) -> Option<Kept> {
+    note::current(&handle)
+}
+
 /// The newer version that can be installed now. The event `update` tells of every change.
 #[tauri::command]
 fn get_update(handle: AppHandle) -> Option<UpdateOffer> {
     update::offered(&handle)
+}
+
+/// Asks now, because the user wants to know. Also with `Settings::check_updates` off.
+#[tauri::command]
+async fn check_update(handle: AppHandle) -> Answer<Option<UpdateOffer>> {
+    say(update::check(&handle).await)
 }
 
 /// Ends Skulltape when all goes well. Does nothing when there is no newer version, or CS2 runs.

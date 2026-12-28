@@ -1,7 +1,7 @@
 <script lang="ts">
   // The waveform of one track, or of the part of it that a montage keeps.
   import type { Track } from '../lib/bindings/Track';
-  import { colours } from '../lib/colours.svelte';
+  import { colors } from '../lib/colors.svelte';
   import { columns, waveHeight } from '../lib/player/logic';
 
   let { track, peaks, on, gain, from = 0, to = 1 }: {
@@ -28,8 +28,8 @@
     const wide = (canvas.width = Math.round(width * scale));
     const high = (canvas.height = Math.round(height * scale));
     if (!peaks) return;
-    // Its colours are read once, so it is drawn again when they change.
-    void colours.now;
+    // Its colors are read once, so it is drawn again when they change.
+    void colors.now;
     const context = canvas.getContext('2d')!;
     context.fillStyle = getComputedStyle(canvas).getPropertyValue(on ? `--wave-${track}` : '--rail');
     const middle = high / 2;

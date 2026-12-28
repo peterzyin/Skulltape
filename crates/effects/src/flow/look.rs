@@ -12,20 +12,20 @@ pub type Inner<T> = [[T; BLOCK]; BLOCK];
 /// Ways that the pixels of a block may move: standing still, the four squares over it, and with the world.
 pub const WAYS: usize = 6;
 
-/// Colours are told apart in 16 steps of brightness and 4 of tint.
-pub const COLOURS: usize = 64;
+/// Colors are told apart in 16 steps of brightness and 4 of tint.
+pub const COLORS: usize = 64;
 
 #[inline(always)]
-pub fn colour(a: &Luma, i: usize) -> usize {
+pub fn color(a: &Luma, i: usize) -> usize {
     usize::from(a.full[i] >> 4) * 4 + usize::from(a.tint[i] >> 6)
 }
 
-/// Proof that pixels of each colour are in front, and that they are not. A stroke that runs along the motion
-/// looks the same either way, and the strokes across, of the same colour, decide for it.
+/// Proof that pixels of each color are in front, and that they are not. A stroke that runs along the motion
+/// looks the same either way, and the strokes across, of the same color, decide for it.
 #[derive(Clone, Copy)]
 pub struct Proof {
-    pub stays: [i16; COLOURS],
-    pub moves: [i16; COLOURS],
+    pub stays: [i16; COLORS],
+    pub moves: [i16; COLORS],
 }
 
 /// How badly the best of several ways fits each pixel, in quarters of a level, and which one it is.
@@ -50,7 +50,7 @@ pub struct Seen {
     /// Proof that pixels are in front, and that they are not.
     pub stays: f32,
     pub moves: f32,
-    pub colours: Proof,
+    pub colors: Proof,
     /// How badly the best motion fits, and how much there is to see.
     pub misfit: f32,
     pub detail: f32,
@@ -87,9 +87,9 @@ impl Seen {
         alone_with_world: [[0; BLOCK]; BLOCK],
         stays: 0.0,
         moves: 0.0,
-        colours: Proof {
-            stays: [0; COLOURS],
-            moves: [0; COLOURS],
+        colors: Proof {
+            stays: [0; COLORS],
+            moves: [0; COLORS],
         },
         misfit: 0.0,
         detail: 0.0,
@@ -284,7 +284,7 @@ pub fn look(i: &Inputs, column: usize, row: usize) -> Seen {
     }
 
     let (mut stays, mut moves, mut misfit) = (0i32, 0i32, 0i32);
-    let mut colours = Seen::NOTHING.colours;
+    let mut colors = Seen::NOTHING.colors;
     for n in 0..BLOCK * BLOCK {
         let (px, py) = (n % BLOCK, n / BLOCK);
         let (front, world) = (front.misfit[py][px], world.misfit[py][px]);
@@ -296,11 +296,11 @@ pub fn look(i: &Inputs, column: usize, row: usize) -> Seen {
         misfit += i32::from(world.min(front));
         let (x, y) = (column * BLOCK + px, row * BLOCK + py);
         if stay + moved > 0 && x < i.a.width && y < i.a.height {
-            let c = colour(i.a, y * i.a.width + x);
-            colours.stays[c] += stay as i16;
+            let c = color(i.a, y * i.a.width + x);
+            colors.stays[c] += stay as i16;
             // One that has not changed proves nothing: the ones beside it did.
             let changed = alone[py][px] > 8;
-            colours.moves[c] += if changed { moved as i16 } else { 0 };
+            colors.moves[c] += if changed { moved as i16 } else { 0 };
         }
     }
     let pixels = (BLOCK * BLOCK) as f32;
@@ -313,7 +313,7 @@ pub fn look(i: &Inputs, column: usize, row: usize) -> Seen {
         alone_with_world,
         stays: stays as f32 / 32.0,
         moves: moves as f32 / 32.0,
-        colours,
+        colors,
         misfit: misfit as f32 / 4.0 / pixels,
         detail: detail(i.a, column, row),
     }

@@ -10,7 +10,7 @@ export type ClipPatch = {
 /**
  * `Some(None)` takes the name away. It is saved as `tidy_name` gives it back.
  */
-name?: string | null, favourite?: boolean, mix?: Array<TrackMix>, 
+name?: string | null, favorite?: boolean, mix?: Array<TrackMix>, 
 /**
  * `Some(None)` clears the trim.
  */

@@ -210,14 +210,14 @@ fn the_limit_never_takes_a_clip_out_of_a_montage() {
         .save_montage(montage("x", vec![part(1, &used, None)]))
         .unwrap()
         .id;
-    assert_eq!(lib.usage().favourites_bytes >> 30, 2);
+    assert_eq!(lib.usage().favorites_bytes >> 30, 2);
     let swept = lib.sweep(NOW, &settings(1, 30)).unwrap();
     // Its full round is not part of it.
     assert_eq!((swept.rounds, swept.clips), (2, 1));
     assert!(used.file.exists() && !other.file.exists());
 
     lib.delete_montage(&id).unwrap();
-    assert_eq!(lib.usage().favourites_bytes, 0);
+    assert_eq!(lib.usage().favorites_bytes, 0);
     assert_eq!(lib.sweep(NOW, &settings(1, 30)).unwrap().clips, 1);
     assert!(!used.file.exists());
 }

@@ -321,11 +321,11 @@ impl Shape {
              :flags=bicubic+accurate_rnd+full_chroma_int,format=yuv420p"
         );
         if (w, h) != self.size {
-            // Even, or the colours would move against the brightness.
+            // Even, or the colors would move against the brightness.
             let (x, y) = ((width - w) / 4 * 2, (height - h) / 4 * 2);
             out += &format!(",pad={width}:{height}:{x}:{y}");
         }
-        // What a source says about its colours would otherwise go into the headers of its part.
+        // What a source says about its colors would otherwise go into the headers of its part.
         out +=
             ",setsar=1,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709";
         // The last picture stays when the source has one less than its length says.

@@ -3,6 +3,6 @@
   "effects": {
     "blur": { "on": true, "amount": 50 },
     "zoom": { "on": true, "amount": 6, "inMs": 90, "holdMs": 40, "outMs": 400 },
-    "colour": { "on": true, "contrast": 6, "saturation": 108 }
+    "color": { "on": true, "contrast": 6, "saturation": 108 }
   }
 }

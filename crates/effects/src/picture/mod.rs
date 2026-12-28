@@ -45,7 +45,7 @@ impl Painter {
         let overlay = keys
             .filter(|_| e.keys.on)
             .and_then(|log| Overlay::new(&e.keys, log, kept, rows));
-        let grade = e.colour.on.then(|| Grade::new(&e.colour));
+        let grade = e.color.on.then(|| Grade::new(&e.color));
         Self {
             size: (width, height),
             kept: (left as usize, kept as usize, rows as usize),
@@ -103,7 +103,7 @@ impl Painter {
         }
     }
 
-    /// Glow, colour, vignette, flash and bars, rounded once at the end.
+    /// Glow, color, vignette, flash and bars, rounded once at the end.
     fn tone(&self, t: f64, out: &mut [u8], pool: &Pool) {
         let (width, height) = self.size();
         let e = &self.effects;
@@ -115,13 +115,13 @@ impl Painter {
         } else {
             0.0
         };
-        let colour = rgb(&e.flash.colour).unwrap_or([255; 3]).map(f32::from);
+        let color = rgb(&e.flash.color).unwrap_or([255; 3]).map(f32::from);
         let bar = grade::bar(e.frame.bars, height as u32) as usize;
         let same = glow.is_none() && self.grade.is_none() && vignette.is_none() && flash < 0.001;
         if same && bar == 0 {
             return;
         }
-        // Squares of the distances from the centre. The corners are 1 away.
+        // Squares of the distances from the center. The corners are 1 away.
         let square = |i: usize, length: usize| {
             let d = (2.0 * i as f32 + 1.0) / length as f32 - 1.0;
             d * d / 2.0
@@ -155,15 +155,15 @@ impl Painter {
                         }
                     }
                     if let Some(grade) = &self.grade {
-                        colours(grade, &mut line);
+                        colors(grade, &mut line);
                     }
                     if let Some(vignette) = vignette {
                         darken(vignette, &across, square(y, height), &mut line);
                     }
                     if flash >= 0.001 {
-                        for (line, colour) in line.iter_mut().zip(colour) {
+                        for (line, color) in line.iter_mut().zip(color) {
                             for c in line.iter_mut() {
-                                *c += (colour / 255.0 - *c) * flash;
+                                *c += (color / 255.0 - *c) * flash;
                             }
                         }
                     }
@@ -195,7 +195,7 @@ fn write([r, g, b]: &Line, out: &mut [[u8; 4]]) {
 }
 
 #[inline(always)]
-fn colours(grade: &Grade, [r, g, b]: &mut Line) {
+fn colors(grade: &Grade, [r, g, b]: &mut Line) {
     for ((r, g), b) in r.iter_mut().zip(g).zip(b) {
         [*r, *g, *b] = grade.apply([*r, *g, *b]);
     }

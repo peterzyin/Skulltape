@@ -55,7 +55,7 @@ pub struct Luma {
     pub width: usize,
     pub height: usize,
     pub full: Vec<u8>,
-    /// Greener than grey above 128, redder or bluer below. A crosshair can be as bright as the wall behind it.
+    /// Greener than gray above 128, redder or bluer below. A crosshair can be as bright as the wall behind it.
     pub tint: Vec<u8>,
     /// How much brighter each pixel is than those around it. Thin letters keep that while the wall behind them
     /// shines through.

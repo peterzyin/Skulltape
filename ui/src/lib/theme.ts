@@ -1,4 +1,4 @@
-// A theme is a background and an accent. The other colours of app.css follow from these two, and are moved
+// A theme is a background and an accent. The other colors of app.css follow from these two, and are moved
 // until they can be read, so that no choice makes the window unusable.
 import type { Settings } from './bindings/Settings';
 import type { Theme } from './bindings/Theme';
@@ -7,7 +7,7 @@ import themes from './bindings/themes.json';
 export const THEMES: { name: string; theme: Theme }[] = themes.map(({ name, ...theme }) => ({ name, theme }));
 /** Stands for the user's own, as in crates/types/src/theme.rs. */
 export const CUSTOM = 'Custom';
-/** app.css has its colours, a little finer than they would be worked out here. */
+/** app.css has its colors, a little finer than they would be worked out here. */
 const STANDARD = THEMES[0].theme;
 
 export const themeOf = ({ theme, customTheme }: Pick<Settings, 'theme' | 'customTheme'>): Theme =>
@@ -29,7 +29,7 @@ function contrastOf(a: Rgb, b: Rgb): number {
   return (high + 0.05) / (low + 0.05);
 }
 
-/** 1 for the same colour, 21 for black on white. Text needs about 4.5. */
+/** 1 for the same color, 21 for black on white. Text needs about 4.5. */
 export const contrast = (a: string, b: string) => contrastOf(read(a), read(b));
 
 const WHITE: Rgb = [255, 255, 255];
@@ -42,22 +42,22 @@ export function themeVars(theme: Theme): Record<string, string> {
   const dark = contrastOf(WHITE, base) >= contrastOf(BLACK, base);
   const ink = dark ? WHITE : BLACK;
 
-  /** `colour`, moved towards the ink until it stands out this much from the background. */
-  const readable = (colour: Rgb, least: number): Rgb => {
+  /** `color`, moved towards the ink until it stands out this much from the background. */
+  const readable = (color: Rgb, least: number): Rgb => {
     let t = 0;
-    while (t < 1 && contrastOf(mix(colour, ink, t), base) < least) t += 0.04;
-    return mix(colour, ink, Math.min(t, 1));
+    while (t < 1 && contrastOf(mix(color, ink, t), base) < least) t += 0.04;
+    return mix(color, ink, Math.min(t, 1));
   };
   const up = (t: number) => mix(base, ink, t);
 
-  // A button in the colour of its panel would not be seen.
+  // A button in the color of its panel would not be seen.
   const accent = readable(chosen, 1.7);
   const strong = readable(up(0.92), 7);
   const amber = readable(read(dark ? '#e0a63a' : '#8f5d00'), 4.5);
   /** The accent over the background, but never so much of it that the row cannot be read. */
   const row = (share: number): Rgb => {
     let t = share;
-    /** On a grey in the middle, text is hard to read already without it. */
+    /** On a gray in the middle, text is hard to read already without it. */
     const lost = () => {
       const under = mix(base, accent, t);
       return contrastOf(strong, under) < Math.min(5, contrastOf(strong, base) * 0.8) || contrastOf(amber, under) < 3;
@@ -66,7 +66,7 @@ export function themeVars(theme: Theme): Record<string, string> {
     return mix(base, accent, t);
   };
 
-  const colours: Record<string, Rgb> = {
+  const colors: Record<string, Rgb> = {
     gap: mix(base, BLACK, dark ? 0.75 : 0.16),
     panel: base,
     raised: up(0.1),
@@ -105,10 +105,10 @@ export function themeVars(theme: Theme): Record<string, string> {
     'lane-none': up(0.02),
   };
   for (const [track, hex] of Object.entries(TRACKS)) {
-    colours[`lane-${track}`] = mix(base, read(hex), dark ? 0.32 : 0.28);
-    colours[`wave-${track}`] = mix(read(hex), ink, dark ? 0.3 : 0.4);
+    colors[`lane-${track}`] = mix(base, read(hex), dark ? 0.32 : 0.28);
+    colors[`wave-${track}`] = mix(read(hex), ink, dark ? 0.3 : 0.4);
   }
-  return { ...Object.fromEntries(Object.entries(colours).map(([name, c]) => [`--${name}`, write(c)])), 'color-scheme': dark ? 'dark' : 'light' };
+  return { ...Object.fromEntries(Object.entries(colors).map(([name, c]) => [`--${name}`, write(c)])), 'color-scheme': dark ? 'dark' : 'light' };
 }
 
 /** For the root of a page, or a part of it that shows another theme. */

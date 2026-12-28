@@ -6,7 +6,7 @@ import { isSilent, peaks } from './logic';
 export type TrackAudio = { track: Track; peaks: Float32Array; silent: boolean };
 export type TrackFile = { track: Track; url: string };
 
-/** More than a maximised window on a 4K screen has columns. */
+/** More than a maximized window on a 4K screen has columns. */
 const PEAKS = 8000;
 
 export async function readTrack(audio: BaseAudioContext, { track, url }: TrackFile, signal?: AbortSignal): Promise<{ buffer: AudioBuffer; look: TrackAudio }> {

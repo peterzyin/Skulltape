@@ -102,7 +102,7 @@ async function prepare(path: string) {
   if (clip) {
     const source = inside(library, `${clip}.mp4`);
     if (!source) return;
-    // Something like it: a mix of neighbours, more of them for more blur.
+    // Something like it: a mix of neighbors, more of them for more blur.
     const mix = `tmix=frames=${2 + Math.round(Number(amount) / 12)},scale=-2:540,tpad=stop=-1:stop_mode=clone`;
     await make([join(extras, path)], ([part]) => [
       '-ss', second, '-i', source, '-an', '-vf', mix, '-frames:v', frames,

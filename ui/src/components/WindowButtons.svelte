@@ -6,18 +6,18 @@
   // Settings and About have a fixed size.
   let { fixed = false, closeHint = 'Close' }: { fixed?: boolean; closeHint?: string } = $props();
 
-  let maximised = $state(false);
-  const label = $derived(maximised ? 'Restore' : 'Maximise');
+  let maximized = $state(false);
+  const label = $derived(maximized ? 'Restore' : 'Maximize');
   onMount(() => {
-    if (!fixed) win.onMaximised((now) => (maximised = now));
+    if (!fixed) win.onMaximized((now) => (maximized = now));
   });
 </script>
 
 <div>
-  <button type="button" tabindex="-1" title="Minimise" aria-label="Minimise" onclick={() => win.minimise()}><Icon name="minimise" /></button>
+  <button type="button" tabindex="-1" title="Minimize" aria-label="Minimize" onclick={() => win.minimize()}><Icon name="minimize" /></button>
   {#if !fixed}
-    <button type="button" tabindex="-1" title={label} aria-label={label} onclick={() => win.toggleMaximise()}>
-      <Icon name={maximised ? 'restore' : 'maximise'} />
+    <button type="button" tabindex="-1" title={label} aria-label={label} onclick={() => win.toggleMaximize()}>
+      <Icon name={maximized ? 'restore' : 'maximize'} />
     </button>
   {/if}
   <button type="button" tabindex="-1" class="close" title={closeHint} aria-label="Close" onclick={() => win.close()}><Icon name="close" /></button>

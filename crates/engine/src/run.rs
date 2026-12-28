@@ -21,7 +21,7 @@ use skulltape_library::Usage;
 use skulltape_types::{
     now_ms,
     recorder::{Command, Config, Event, Health, Keys},
-    voice_name, RecordingState, SessionStats, Status, Warning,
+    voice_name, Kept, RecordingState, SessionStats, Status, Warning,
 };
 use std::{
     collections::HashMap,
@@ -242,7 +242,12 @@ impl Loop {
             // From a recorder we have given up on.
             Msg::Recorder(..) | Msg::RecorderGone(_) => {}
             Msg::Keep => {
-                self.tracker.keep();
+                let round = self.tracker.keep();
+                if self.game_since.is_some() {
+                    // Without a recording there will be no clip either.
+                    let round = round.filter(|_| self.state() == RecordingState::Recording);
+                    self.shared.emit(EngineEvent::Kept(Kept { round }));
+                }
             }
             Msg::Hotkey(problem) => self.hotkey_problem = problem,
             Msg::Pause(paused) => self.paused = paused,
@@ -631,6 +636,7 @@ impl Loop {
             state: self.state(),
             map: round.map(|r| r.info.map.clone()),
             round: round.map(|r| r.number),
+            match_id: self.tracker.match_id().map(Into::into),
             kills: round.map_or(0, |r| r.total()),
             keeping: round.is_some_and(|r| r.kept),
             voice_app: self

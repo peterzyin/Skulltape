@@ -9,6 +9,7 @@ import type { Effects } from './bindings/Effects';
 import type { ExportProgress } from './bindings/ExportProgress';
 import type { ExportRequest } from './bindings/ExportRequest';
 import type { ExportResult } from './bindings/ExportResult';
+import type { Kept } from './bindings/Kept';
 import type { KeyLog } from './bindings/KeyLog';
 import type { Montage } from './bindings/Montage';
 import type { MontageExport } from './bindings/MontageExport';
@@ -33,13 +34,13 @@ export type Backend = {
 };
 
 type WindowControls = {
-  minimise(): Promise<void>;
-  toggleMaximise(): Promise<void>;
+  minimize(): Promise<void>;
+  toggleMaximize(): Promise<void>;
   /** Asks the `onClose` handler first, as Alt+F4 does. */
   close(): Promise<void>;
   /** `mayClose` runs before the window goes away and can keep it open. */
   onClose(mayClose: () => Promise<boolean>): void;
-  onMaximised(handler: (maximised: boolean) => void): void;
+  onMaximized(handler: (maximized: boolean) => void): void;
   setFullscreen(on: boolean): Promise<void>;
 };
 
@@ -48,14 +49,14 @@ const tauri: Backend = {
   on: (event, handler) => listen(event, (e) => handler(e.payload)),
   url: convertFileSrc,
   window: {
-    minimise: () => getCurrentWindow().minimize(),
-    toggleMaximise: () => getCurrentWindow().toggleMaximize(),
+    minimize: () => getCurrentWindow().minimize(),
+    toggleMaximize: () => getCurrentWindow().toggleMaximize(),
     close: () => getCurrentWindow().close(),
     onClose: (mayClose) =>
       void getCurrentWindow().onCloseRequested(async (e) => {
         if (!(await mayClose())) e.preventDefault();
       }),
-    onMaximised: (handler) => {
+    onMaximized: (handler) => {
       const report = async () => handler(await getCurrentWindow().isMaximized());
       void getCurrentWindow().onResized(report);
       void report();
@@ -118,6 +119,14 @@ export function openSettings(section: SettingsSection) {
   return openWindow('settings');
 }
 
+/** The about window opens and asks for a newer version. */
+export function openUpdates() {
+  localStorage.setItem('about-tab', 'about');
+  // Another value each time, so that a window that is already open hears of it.
+  localStorage.setItem('check-update', String(Date.now()));
+  return openWindow('about');
+}
+
 export const appInfo = () => call<{ version: string }>('app_info');
 /** Ends the recording too. */
 export const quit = () => call<void>('quit');
@@ -129,6 +138,8 @@ export const recentSessions = () => call<SessionStats[]>('recent_sessions');
 export const closeSettings = () => call<boolean>('close_settings');
 /** The clip that something outside the window asked to show. Answers only once. */
 export const requestedClip = () => call<string | null>('requested_clip');
+/** What the note over CS2 says. */
+export const getNote = () => call<Kept | null>('get_note');
 export const notificationsAllowed = () => call<boolean>('notifications_allowed');
 export const openNotificationSettings = () => call<void>('open_notification_settings');
 export const testNotification = () => call<void>('test_notification');
@@ -136,6 +147,8 @@ export const agentInfo = () => call<{ cli: string }>('agent_info');
 
 /** A newer version that can be installed now. */
 export const getUpdate = () => call<UpdateOffer | null>('get_update');
+/** Asks now. `null` when this is the newest version. */
+export const checkUpdate = () => call<UpdateOffer | null>('check_update');
 /** Downloads and installs it. Skulltape ends and starts again when that works. */
 export const installUpdate = () => call<void>('install_update');
 /** Why the last update was not installed. Answers only once. */
@@ -150,6 +163,7 @@ export const onOpenClip = on<string>('open-clip');
 export const onMotionPart = on<string>('motion-part');
 export const onExportProgress = on<ExportProgress>('export-progress');
 export const onUpdate = on<UpdateOffer | null>('update');
+export const onNote = on<Kept | null>('note');
 
 /** What the page can load a file from. */
 export const fileUrl = (path: string) => backend.url(path);

@@ -117,7 +117,7 @@ pub const OPS: &[Op] = &[
             Arg::optional("min_kills", Kind::Whole(1, 50), "Only rounds with at least this many kills; 5 for aces."),
             Arg::optional("min_headshots", Kind::Whole(1, 50), "Only rounds with at least this many headshots."),
             Arg::optional("weapon", Kind::Text, "Only rounds with a kill by this weapon, for example `awp` or `ak47`."),
-            Arg::optional("favourites", Kind::Flag, "true: only favourites."),
+            Arg::optional("favorites", Kind::Flag, "true: only favorites."),
             Arg::optional("since", Kind::Text, "`today`, `yesterday`, `2026-12-23` or `2026-12-23 19:05`."),
             Arg::optional("until", Kind::Text, "Same forms as since; a day counts to its end."),
         ],
@@ -206,20 +206,20 @@ pub const OPS: &[Op] = &[
         run: rename_clip,
     },
     Op {
-        name: "set_favourite",
-        cli: "favourite",
-        title: "Mark as favourite",
-        what: "Marks a clip as a favourite, or not. Favourites are never deleted to make room.",
+        name: "set_favorite",
+        cli: "favorite",
+        title: "Mark as favorite",
+        what: "Marks a clip as a favorite, or not. Favorites are never deleted to make room.",
         effect: Effect::Set,
-        args: &[CLIP, Arg::required("favourite", Kind::Flag, "true or false.")],
-        run: set_favourite,
+        args: &[CLIP, Arg::required("favorite", Kind::Flag, "true or false.")],
+        run: set_favorite,
     },
     Op {
         name: "list_effects",
         cli: "presets",
         title: "Presets and effects",
         what: "What an export can look like: the presets, and the effects such as motion blur, slow motion, zoom on \
-               kills, colour or a key overlay. Give effect for its values with their limits.",
+               kills, color or a key overlay. Give effect for its values with their limits.",
         effect: Effect::Read,
         args: &[Arg::optional("effect", Kind::Text, "One effect, for example `zoom`.")],
         run: list_effects,
@@ -361,7 +361,7 @@ fn list_clips(call: &mut Call) -> Result<Answer> {
                     .is_none_or(|w| c.kills.iter().any(|k| plain(&k.weapon).contains(w)))
                 && c.kill_count() as usize >= at_least("min_kills")
                 && c.headshots() >= at_least("min_headshots")
-                && (c.favourite || args.flag("favourites") != Some(true))
+                && (c.favorite || args.flag("favorites") != Some(true))
                 && since.is_none_or(|(start, _)| c.started_at >= start)
                 && until.is_none_or(|(_, end)| c.started_at < end)
         })
@@ -580,16 +580,16 @@ fn rename_clip(call: &mut Call) -> Result<Answer> {
     Ok(json!({"id": c.id, "title": title(&c), "name": c.name, "name_before": before.name}).into())
 }
 
-fn set_favourite(call: &mut Call) -> Result<Answer> {
+fn set_favorite(call: &mut Call) -> Result<Answer> {
     let c = clip(call)?;
     let c = call.host.patch(
         &c.id,
         &ClipPatch {
-            favourite: call.args.flag("favourite"),
+            favorite: call.args.flag("favorite"),
             ..ClipPatch::default()
         },
     )?;
-    Ok(json!({"id": c.id, "title": title(&c), "favourite": c.favourite}).into())
+    Ok(json!({"id": c.id, "title": title(&c), "favorite": c.favorite}).into())
 }
 
 fn list_effects(call: &mut Call) -> Result<Answer> {
@@ -632,7 +632,7 @@ fn values(s: &Section) -> Vec<Value> {
         let possible = match p.kind {
             effects::Kind::Number { min, max, unit, .. } => format!("{min} to {max} {unit}"),
             effects::Kind::Switch => "on, off".into(),
-            effects::Kind::Colour => "#rrggbb".into(),
+            effects::Kind::Color => "#rrggbb".into(),
             effects::Kind::Keys => "none, or names such as `use reload`: forward, back, left, right, jump, duck, walk, \
                                     use, reload, fire, altFire"
                 .into(),
@@ -963,8 +963,8 @@ fn line(c: &Clip) -> Value {
         "when": time::show(c.started_at), "seconds": seconds(c.duration_ms),
         "kills": c.kill_count(), "headshots": c.headshots(), "weapons": weapons.join(", "),
     })));
-    if c.favourite {
-        out.insert("favourite".into(), true.into());
+    if c.favorite {
+        out.insert("favorite".into(), true.into());
     }
     out.into()
 }
@@ -1006,7 +1006,7 @@ fn details(host: &dyn Host, c: &Clip) -> Map<String, Value> {
     out.insert("tracks".into(), tracks(c));
     out.insert("effects".into(), effects_of(c));
     out.insert("keys_recorded".into(), c.keys.is_some().into());
-    out.insert("favourite".into(), c.favourite.into());
+    out.insert("favorite".into(), c.favorite.into());
     let can_extend =
         room(c).map(|(before, after)| json!({"before": seconds(before), "after": seconds(after)}));
     out.insert("can_extend".into(), json!(can_extend));

@@ -106,7 +106,7 @@ pub(crate) fn encode_video(c: &mut Command, quality: Quality) {
     c.args(["-preset", preset, "-crf", crf]).args(BT709);
 }
 
-/// Says how the colours are stored.
+/// Says how the colors are stored.
 pub(crate) const BT709: [&str; 6] = [
     "-colorspace",
     "bt709",

@@ -3,7 +3,8 @@
 ## Can I get banned for it?
 
 Skulltape records the CS2 window the way Windows lets any program do. It puts nothing into the game, does not read its
-memory and needs no launch option, so it works with Trusted Mode. It learns about rounds and kills from Game State
+memory and needs no launch option, so it works with Trusted Mode. The note after the hotkey is a window of its own on top of
+CS2, and can be turned off. It learns about rounds and kills from Game State
 Integration, a feed that CS2 offers for this.
 
 Nobody at Valve has approved it. If your league has its own anti-cheat, ask there first, above all about recording keys.

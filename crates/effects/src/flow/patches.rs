@@ -208,7 +208,7 @@ pub fn search(a: &Luma, b: &Luma, camera: &Camera, pool: &Pool) -> Grid {
     known.expect("there is always a level")
 }
 
-/// Rows of squares that one thread does in a row. Neighbours above are only asked within them, so that the
+/// Rows of squares that one thread does in a row. Neighbors above are only asked within them, so that the
 /// result does not depend on which thread is faster.
 const BAND: usize = 6;
 

@@ -22,7 +22,8 @@ use serde::Deserialize;
 use skulltape_library::{load_settings, save_settings, Library, Paths, Usage};
 use skulltape_media::Tools;
 use skulltape_types::{
-    default_folder, Clip, ClipPatch, Montage, RecordingState, SessionStats, Settings, Span, Status,
+    default_folder, Clip, ClipPatch, Kept, Montage, RecordingState, SessionStats, Settings, Span,
+    Status,
 };
 use std::{
     path::PathBuf,
@@ -87,6 +88,8 @@ impl Targets {
 pub enum EngineEvent {
     Status(Status),
     LibraryChanged,
+    /// The hotkey was pressed while CS2 runs. Automatic clips never send this.
+    Kept(Kept),
 }
 
 /// How often and how long. Tests use shorter times.
@@ -235,6 +238,7 @@ impl Engine {
                 state: RecordingState::Waiting,
                 map: None,
                 round: None,
+                match_id: None,
                 kills: 0,
                 keeping: false,
                 voice_app: None,
@@ -389,8 +393,8 @@ impl Engine {
     /// Changes a clip as the user or an agent asked.
     pub fn patch(&self, clip_id: &str, patch: &ClipPatch) -> Result<Clip> {
         let clip = self.library().patch(clip_id, patch)?;
-        if patch.favourite.is_some() {
-            // Favourites count against the limit.
+        if patch.favorite.is_some() {
+            // Favorites count against the limit.
             self.refresh_usage();
         }
         Ok(clip)

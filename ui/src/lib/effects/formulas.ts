@@ -1,5 +1,5 @@
 // How the live picture is drawn: the formulas of docs/EFFECTS.md, without a browser. Values are always
-// `effective`. Times are ms, colours run from 0 to 1.
+// `effective`. Times are ms, colors run from 0 to 1.
 import type { Effects } from '../bindings/Effects';
 import type { Shape } from '../bindings/Shape';
 import type { Span } from '../bindings/Span';
@@ -53,12 +53,12 @@ export function shake({ shake: k }: Effects, t: number, kills: number[], height:
 export const split = ({ split: s }: Effects, t: number, kills: number[], height: number) =>
   s.on ? ((s.amount * height) / 1080) * (s.always ? 1 : strongest(t, kills, (d) => fall(d, s.lengthMs))) : 0;
 
-/** How much of the flash colour is mixed in. */
+/** How much of the flash color is mixed in. */
 export const flash = ({ flash: f }: Effects, t: number, kills: number[]) =>
   f.on ? (f.amount / 100) * strongest(t, kills, (d) => fall(d, f.lengthMs)) : 0;
 
 /** Exposure, white balance, contrast and fade in one step, as nothing is cut off between them: `c * slope + intercept`. */
-export function levels({ colour: c }: Effects): { slope: Rgb; intercept: number } {
+export function levels({ color: c }: Effects): { slope: Rgb; intercept: number } {
   const gain = 2 ** (c.exposure / 2.2);
   const white = [1 + (0.2 * c.temperature) / 100, 1 - (0.1 * c.tint) / 100, 1 - (0.2 * c.temperature) / 100];
   const contrast = 1 + c.contrast / 100;
@@ -71,21 +71,21 @@ export function levels({ colour: c }: Effects): { slope: Rgb; intercept: number 
 
 const LUMA: Rgb = [0.2126, 0.7152, 0.0722];
 
-/** The rows of the matrix that keeps the luma and scales the colour. */
-export function saturation({ colour: c }: Effects): Rgb[] {
+/** The rows of the matrix that keeps the luma and scales the color. */
+export function saturation({ color: c }: Effects): Rgb[] {
   const s = c.saturation / 100;
   return [0, 1, 2].map((row) => LUMA.map((l, column) => l * (1 - s) + (row === column ? s : 0)) as Rgb);
 }
 
-/** One pixel through all of the colour effect. The browser does the same with filters. */
-export function colour(effects: Effects, pixel: Rgb): Rgb {
-  if (!effects.colour.on) return pixel;
+/** One pixel through all of the color effect. The browser does the same with filters. */
+export function color(effects: Effects, pixel: Rgb): Rgb {
+  if (!effects.color.on) return pixel;
   const { slope, intercept } = levels(effects);
   const c = pixel.map((v, i) => clamp(v * slope[i] + intercept));
   return saturation(effects).map((row) => clamp(row[0] * c[0] + row[1] * c[1] + row[2] * c[2])) as Rgb;
 }
 
-/** What the picture is multiplied by, `r` from the centre; 1 is in the corners. */
+/** What the picture is multiplied by, `r` from the center; 1 is in the corners. */
 export function vignette({ vignette: v }: Effects, r: number): number {
   if (!v.on) return 1;
   const inner = 0.95 * (1 - v.size / 100);

@@ -14,7 +14,7 @@ import type { Status } from './bindings/Status';
 import type { Track } from './bindings/Track';
 import type { TrackMix } from './bindings/TrackMix';
 import type { UpdateOffer } from './bindings/UpdateOffer';
-import { colours } from './colours.svelte';
+import { colors } from './colors.svelte';
 import { starts } from './effects/formulas';
 import { Look } from './effects/look.svelte';
 import { Motion } from './effects/motion.svelte';
@@ -22,7 +22,7 @@ import { effective, isPlain } from './effects/table';
 import { timeMap, type TimeMap } from './effects/time';
 import { clipTitle, sentence } from './format';
 import { Layout } from './layout.svelte';
-import { ALL, between, changes, killTimes, moveEnd, neighbour, readFilter, replaceClip, visible, withoutClips, type Filter } from './library';
+import { ALL, between, changes, killTimes, moveEnd, neighbor, readFilter, replaceClip, visible, withoutClips, type Filter } from './library';
 import { placeAt } from './montage';
 import { SoundCard } from './player/card';
 import { nextKill, previousKill, recordedTracks, shownTracks, type Sound } from './player/logic';
@@ -250,7 +250,7 @@ export class App {
 
   #use(settings: Settings) {
     this.settings = settings;
-    colours.show(themeOf(settings));
+    colors.show(themeOf(settings));
   }
 
   /** Left by the settings window, which may be open without this one. */
@@ -306,7 +306,7 @@ export class App {
     // The clip under the playhead is gone, but others of the montage are there.
     if (this.reel.blocks.length) return void this.openMontage(this.reel.openId!);
     this.close();
-    const first = neighbour(this.shown, null, 0);
+    const first = neighbor(this.shown, null, 0);
     if (first) void this.open(first.id, false);
   }
 
@@ -369,7 +369,7 @@ export class App {
     const montages = this.reel.all.map((m) => m.id);
     const at = this.reel.openId ? montages.indexOf(this.reel.openId) : montages.length + this.shown.flatMap((g) => g.clips).findIndex((c) => c.id === this.selectedId);
     if (montages[at + step] && at + step !== at) return this.openMontage(montages[at + step]);
-    const next = neighbour(this.shown, this.selectedId, step);
+    const next = neighbor(this.shown, this.selectedId, step);
     if (next && next.id !== this.selectedId) await this.open(next.id, this.playerState.playing || this.#playNext);
   }
 
@@ -922,7 +922,7 @@ export class App {
     const open = this.selectedId;
     const left = (step: 1 | -1) => {
       for (let i = step; ; i += step) {
-        const next = neighbour(this.shown, open, i);
+        const next = neighbor(this.shown, open, i);
         if (!next || !gone.has(next.id)) return next;
       }
     };
@@ -942,7 +942,7 @@ export class App {
     if (montage.id !== this.reel.openId) return this.#takeAway({ clips: [], montage });
     this.close();
     this.#takeAway({ clips: [], montage });
-    const first = neighbour(this.shown, null, 0);
+    const first = neighbor(this.shown, null, 0);
     if (first) await this.open(first.id, false);
   }
 
@@ -957,7 +957,7 @@ export class App {
     if (this.job?.phase === 'done') this.job = null;
     if (this.reel.blocks.length) return this.#rejoin(before);
     this.close();
-    const first = neighbour(this.shown, null, 0);
+    const first = neighbor(this.shown, null, 0);
     if (first) void this.open(first.id, false);
   }
 

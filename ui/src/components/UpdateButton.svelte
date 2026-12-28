@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { app } from '../lib/app.svelte';
+  import type { UpdateOffer } from '../lib/bindings/UpdateOffer';
   import { updateButton } from '../lib/update';
 
-  const button = $derived(app.update && updateButton(app.update, app.jobRunning));
-  const progress = $derived(app.update?.progress ?? null);
+  let { offer, exporting = false, install }: { offer: UpdateOffer | null; exporting?: boolean; install: () => void } = $props();
+
+  const button = $derived(offer && updateButton(offer, exporting));
+  const progress = $derived(offer?.progress ?? null);
 </script>
 
 {#if button}
@@ -13,7 +15,7 @@
     style:--done={progress === null ? null : `${progress * 100}%`}
     title={button.hint}
     disabled={button.disabled}
-    onclick={() => app.installUpdate()}
+    onclick={install}
   >
     {button.label}
   </button>
@@ -33,7 +35,7 @@
   /* At work, not switched off. */
   .running {
     min-width: 112px;
-    /* Two colours that the same text can be read on, in any theme. */
+    /* Two colors that the same text can be read on, in any theme. */
     background: linear-gradient(to right, var(--selected) var(--done), var(--raised) var(--done));
     color: var(--text-strong);
     font-variant-numeric: tabular-nums;

@@ -149,13 +149,13 @@ fn patch_changes_only_what_is_given_and_is_saved() {
     lib.patch(
         &c.id,
         &ClipPatch {
-            favourite: Some(true),
+            favorite: Some(true),
             ..Default::default()
         },
     )
     .unwrap();
     let saved = Library::open(&t.0).unwrap().clip(&c.id).unwrap();
-    assert_eq!((saved.favourite, saved.trim), (true, Some(trim)));
+    assert_eq!((saved.favorite, saved.trim), (true, Some(trim)));
     let cleared = lib
         .patch(
             &c.id,
@@ -165,7 +165,7 @@ fn patch_changes_only_what_is_given_and_is_saved() {
             },
         )
         .unwrap();
-    assert_eq!((cleared.favourite, cleared.trim), (true, None));
+    assert_eq!((cleared.favorite, cleared.trim), (true, None));
 }
 
 #[test]
@@ -190,7 +190,7 @@ fn a_name_is_saved_and_leaves_the_files_alone() {
     assert_eq!((&saved.file, &saved.keys), (&c.file, &c.keys));
     assert!(c.file.exists());
     let other = ClipPatch {
-        favourite: Some(true),
+        favorite: Some(true),
         ..Default::default()
     };
     assert!(lib.patch(&c.id, &other).unwrap().name.is_some());
@@ -258,11 +258,11 @@ fn over_the_limit_rounds_go_first_then_the_oldest_clips() {
     let t = Temp::new("limit");
     let lib = Library::open(&t.0).unwrap();
     let m = a_match("m1", 1);
-    let favourite = add(&lib, &m, 1, 5, 2);
+    let favorite = add(&lib, &m, 1, 5, 2);
     lib.patch(
-        &favourite.id,
+        &favorite.id,
         &ClipPatch {
-            favourite: Some(true),
+            favorite: Some(true),
             ..Default::default()
         },
     )
@@ -277,7 +277,7 @@ fn over_the_limit_rounds_go_first_then_the_oldest_clips() {
 
     let swept = lib.sweep(NOW, &settings(5, 30)).unwrap();
     assert_eq!((swept.rounds, swept.clips), (1, 1));
-    assert!(favourite.file.exists() && newer.file.exists());
+    assert!(favorite.file.exists() && newer.file.exists());
     for file in [
         &older.file,
         older.thumbnail.as_ref().unwrap(),
@@ -287,7 +287,7 @@ fn over_the_limit_rounds_go_first_then_the_oldest_clips() {
     }
 
     lib.sweep(NOW, &settings(1, 30)).unwrap();
-    assert!(favourite.file.exists() && !newer.file.exists());
+    assert!(favorite.file.exists() && !newer.file.exists());
     assert_eq!(lib.groups()[0].clips.len(), 1);
     assert!(lib.usage().used_bytes >= 2 << 30);
     assert!(lib.usage().free_bytes > 0);

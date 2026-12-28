@@ -197,8 +197,8 @@ impl Library {
         if let Some(name) = &patch.name {
             c.name = name.as_deref().and_then(tidy_name);
         }
-        if let Some(favourite) = patch.favourite {
-            c.favourite = favourite;
+        if let Some(favorite) = patch.favorite {
+            c.favorite = favorite;
         }
         if let Some(mix) = &patch.mix {
             c.mix = mix.clone();

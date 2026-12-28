@@ -148,10 +148,17 @@ impl Tracker {
         self.pending.iter().chain(&self.current)
     }
 
-    /// The hotkey. After the last round of a match it still means that round.
-    pub fn keep(&mut self) -> bool {
-        let round = self.current.as_mut().or(self.pending.as_mut());
-        round.map(|r| r.kept = true).is_some()
+    /// The match being played, by its id.
+    pub fn match_id(&self) -> Option<&str> {
+        let game = self.game.as_ref().filter(|_| self.in_match)?;
+        Some(&game.info.id)
+    }
+
+    /// The hotkey. After the last round of a match it still means that round. Gives the number of the round.
+    pub fn keep(&mut self) -> Option<u32> {
+        let round = self.current.as_mut().or(self.pending.as_mut())?;
+        round.kept = true;
+        Some(round.number)
     }
 
     /// Call often: splits and finished rounds become due without a new update.
